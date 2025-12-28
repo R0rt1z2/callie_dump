@@ -1,0 +1,14 @@
+[Unit]
+Description=HDCP-TEST
+
+[Service]
+DynamicUser=yes
+Group=tee
+ExecStart=/vendor/usr/bin/hdcp-test
+Type=simple
+StandardOutput=tty
+StandardError=tty
+
+[Install]
+Alias=hdmi_hdcp
+WantedBy=multi-user.target

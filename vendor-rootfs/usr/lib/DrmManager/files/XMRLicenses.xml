@@ -1,0 +1,4120 @@
+<RightsPool>
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="50712 Simple"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Copy"
+  >
+    <PlayEnablerGUIDList>
+      <PlayEnablerGUID guid="{786627D8-C2A6-44BE-8F88-08AE255B01A7}"/>
+      <PlayEnablerGUID guid="{B621D91F-EDCC-4035-8D4B-DC71760D43E9}"/>
+      <PlayEnablerGUID guid="{D685030B-0F4F-43A6-BBAD-356F1EA0049A}"/>
+      <PlayEnablerGUID guid="{002F9772-38A0-43E5-9F79-0F6361DCC62A}"/>
+      <PlayEnablerGUID guid="{A340C256-0941-4D4C-AD1D-0B6735C0CB24}"/>
+      <PlayEnablerGUID guid="{1B4542E3-B5CF-4C99-B3BA-829AF46C92F8}"/>
+      <PlayEnablerGUID guid="{5ABF0F0D-DC29-4B82-9982-FD8E57525BFC}"/>
+    </PlayEnablerGUIDList>
+  </LicenseRights>
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="11579 Leaf"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-10s"
+    EmbedLicense="Copy"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="11579 Simple"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{65227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Copy"
+  />
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="115790 Leaf"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-10s"
+    EmbedLicense="Copy"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="115790 Simple"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{65227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Copy"
+  />
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root01Base"
+    AllowPlay="TRUE"
+    KID="Acl2BY3ITE0qe11DalmK0D=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="LicenseWithRemovalDate10SecsInPast"
+    AllowPlay="TRUE"
+    KID="lFmb2gxg0Cr5bfEnJXgJeA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    RemovalDate="-10s"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="LicenseWithRemovalDate1000SecsInFuture"
+    AllowPlay="TRUE"
+    KID="lFmb2gxg0Cr5bfEnJXgJeA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    RemovalDate="1000s"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="KID02LicenseWithRemovalDate10SecsInPast"
+    AllowPlay="TRUE"
+    KID="RemovalDateTestKID02aa=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    RemovalDate="-10s"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="KID02LicenseWithRemovalDate1000SecsInFuture"
+    AllowPlay="TRUE"
+    KID="RemovalDateTestKID02aa=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    RemovalDate="1000s"
+  />
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf with random LID with -500s IssueDate"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-500s"
+    EmbedLicense="Copy"
+  />
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf with fixed LID with -10s IssueDate"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-10s"
+    EmbedLicense="Copy"
+  />
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf with fixed LID with -5s IssueDate"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{65227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-5s"
+    EmbedLicense="Copy"
+  />
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf with fixed LID with -10s IssueDate n2"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-10s"
+    EmbedLicense="Copy"
+  />
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf with fixed LID with -5s IssueDate n2"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{65227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-5s"
+    EmbedLicense="Copy"
+  />
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf with fixed LID with -1000s IssueDate"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{75227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-1000s"
+    EmbedLicense="Copy"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleWithExpiration50sRealTime"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="50s"
+    RealTimeExpiration="true"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleWithExpireFirstPlay50sRealTime"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationAfterFirstPlay="50s"
+    RealTimeExpiration="true"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="InMemLicenseWithExpiration50s"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    LID="NONCE"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="50s"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="InMemLicenseNoExpiration"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    LID="NONCE"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="InMemLicenseWithExpiration50sRealTime"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    LID="NONCE"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="50s"
+    RealTimeExpiration="true"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="InMemLicenseWithExpireFirstPlay50s"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    LID="NONCE"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationAfterFirstPlay="50s"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="InMemLicenseWithExpireFirstPlay50sRealTime"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    LID="NONCE"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationAfterFirstPlay="50s"
+    RealTimeExpiration="true"
+    CannotPersist="true"
+  />
+
+  <!-- Note: These two licenses will technically have the same LID, but that does not impact the scenario under test. -->
+  <LicenseRights
+    Type="Root"
+    TestCaseID="InMemRoot"
+    AllowPlay="TRUE"
+    KID="Acl2BY3ITE0qe11DalmK0D=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    LID="NONCE"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="InMemLeaf"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    LID="NONCE"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Root"
+    TestCaseID="InMemRoot2"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    LID="NONCE"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="InMemLeaf2"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="NONCE"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="InMemWrongNonce"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    LID="{45227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    CannotPersist="true"
+  />
+
+  <!-- Licenses with OptimizedContentKey objects -->
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="OptimizedContentKeySimple_KID1_OCK1"
+    AllowPlay="TRUE"
+    KID="LqGo+eM3ZEu4mEbKhh8qsg=="
+    OptimizedContentKey2Id="Jvjsx9F8fE20kPeSHkn9aA=="
+    LID="NONCE"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="OptimizedContentKeySimple_KID2_OCK1"
+    AllowPlay="TRUE"
+    KID="WdXMKyKiy0KIpnxX33OmFA=="
+    OptimizedContentKey2Id="Jvjsx9F8fE20kPeSHkn9aA=="
+    LID="NONCE"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="OptimizedContentKeySimple_KID3_OCK2"
+    AllowPlay="TRUE"
+    KID="e1+BabZ2VUW7Jy9lR2i30g=="
+    OptimizedContentKey2Id="x4Ostl5S8UCjvZ85WDALUw=="
+    LID="NONCE"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="OptimizedContentKeyLeaf_KID4"
+    AllowPlay="TRUE"
+    KID="kGTZGVdrUEWb1IgXHudhtA=="
+    UplinkKIDs="Nw9SqERRtkKOwM3z5U/xYQ=="
+    LID="NONCE"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Root"
+    TestCaseID="OptimizedContentKeyRoot_OCK3"
+    AllowPlay="TRUE"
+    KID="Nw9SqERRtkKOwM3z5U/xYQ=="
+    OptimizedContentKey2Id="5ToyyunAm06c7nlNwvzAwA=="
+    LID="NONCE"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="OptimizedContentKeySimple_KID5_OCK3"
+    AllowPlay="TRUE"
+    KID="TwRA6MR4I0Wm8BMa7Pbkog=="
+    OptimizedContentKey2Id="5ToyyunAm06c7nlNwvzAwA=="
+    LID="NONCE"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="OptimizedContentKeySimple_KID6_OCK4"
+    AllowPlay="TRUE"
+    KID="mCdZU715E0yygJikL/S0ig=="
+    OptimizedContentKey2Id="cw+yxYnE60aiuVnOKQplGQ=="
+    LID="NONCE"
+    CannotPersist="true"
+  />
+  <LicenseRights
+    TestCaseID="OptimizedContentKeyRootScalable_OCK5"
+    Type="Root"
+    AllowPlay="TRUE"
+    KID="eJq4pZ64G0+eqqu9JRo8/A=="
+    LID="NONCE"
+    CannotPersist="true"
+    OptimizedContentKey2Id="TT49pydUiUWeuMNP6XZVgw=="
+    >
+    <AuxKey number_of_entries="1">
+      <AuxKeyEntry index="0" location="1"/>
+    </AuxKey>
+  </LicenseRights>
+  <LicenseRights
+    TestCaseID="OptimizedContentKeyLeafScalable_KID7"
+    Type="Leaf"
+    AllowPlay="TRUE"
+    KID="9y/q5pmsx0ebqNfchnx0Dw=="
+    UplinkKIDs="eJq4pZ64G0+eqqu9JRo8/A=="
+    LID="NONCE"
+    CannotPersist="true"
+    >
+    <UplinkX number_of_entries="1">
+      <AuxKeyEntry index="0" location="1"/>
+    </UplinkX>
+  </LicenseRights>
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="OptimizedContentKeySimple_KID8_OCK5"
+    AllowPlay="TRUE"
+    KID="1KwZMxdCgkSRJnF9bRIlXw=="
+    OptimizedContentKey2Id="TT49pydUiUWeuMNP6XZVgw=="
+    LID="NONCE"
+    CannotPersist="true"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple01Base"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    MinimumSecurityLevel="150"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple02Base"
+    AllowPlay="TRUE"
+    KID="eFY0IjQSNBISNBI0VniavA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple03SecLevel100"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    MinimumSecurityLevel="100"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple04SecLevel200"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    MinimumSecurityLevel="200"
+  />
+
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple05RandomKid"
+    AllowPlay="TRUE"
+    KID="*"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple06KnownLid"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    LID="+cAF9MSRKkShgiNKU23FmQ=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple07KnownLid"
+    AllowPlay="TRUE"
+    KID="lFmb2gxg0Cr5bfEnJXgJeA=="
+    LID="svuzrMfYqkKp97kMGHgccA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple08KnownLidExpired"
+    AllowPlay="TRUE"
+    KID="AH+03juKbUGbHl1V/QIwVQ=="
+    LID="OhDORQgHZEGDnE4g7qNWBQ=="
+    ExpirationDate="-1000s"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple09KnownLidWithRivPlusOne"
+    AllowPlay="TRUE"
+    KID="lFmb2gxg0Cr5bfEnJXgJeA=="
+    LID="{D52E05C4-5D2F-4F60-872E-49A92CF3AF76}"
+    RevInfoVersion="PR_REVINFO2_CRL_VERSION_PLUS1"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple10KnownLidWithRivMinusOne"
+    AllowPlay="TRUE"
+    KID="lFmb2gxg0Cr5bfEnJXgJeA=="
+    LID="{D52E05C4-5D2F-4F60-872E-49A92CF3AF76}"
+    RevInfoVersion="PR_REVINFO2_CRL_VERSION_MINUS1"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple11Base"
+    AllowPlay="TRUE"
+    KID="AXMR000ITE0qe11DalmK0D=="
+    ServerSeed="300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple12Base"
+    AllowPlay="TRUE"
+    KID="!XMR000oVg4eXCzWqPU!BA=="
+    ServerSeed="300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple13Base"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple14ExpireInTwoYears"
+    AllowPlay="TRUE"
+    KID="AXMR000ITE0qe11DalmK0D=="
+    ExpirationDate="2y"
+    ServerSeed="300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple15BeginIn100s"
+    AllowPlay="TRUE"
+    KID="KQNXs2nvVdiUypvlgcROrA=="
+    BeginDate="100s"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple16ExpireIn100s"
+    AllowPlay="TRUE"
+    KID="KQNXs2nvVdiUypvlgcROrA=="
+    ExpirationDate="100s"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple17ExpireIn500s"
+    AllowPlay="TRUE"
+    KID="KQNXs2nvVdiUypvlgcROrA=="
+    ExpirationDate="500s"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple18BeginIn100sExpireIn400s"
+    AllowPlay="TRUE"
+    KID="KQNXs2nvVdiUypvlgcROrA=="
+    BeginDate="100s"
+    ExpirationDate="400s"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple19KnownLidExpireIn180s"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{6E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    ExpirationDate="180s"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="MoveIfDomain"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple20KnownLidExpireIn180s"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{6E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    ExpirationDate="180s"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="MoveIfDomain"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple21KnownLidBeginIn1500sExpireIn1800s"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{6E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    BeginDate="1500s"
+    ExpirationDate="1800s"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="MoveIfDomain"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple22KnownLidBeginIn1501sExpireIn1801s"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{7E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    BeginDate="1501s"
+    ExpirationDate="1801s"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple23KnownLidBeginIn1500sExpireIn1800s"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{6E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    BeginDate="1500s"
+    ExpirationDate="1800s"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="MoveIfDomain"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple24KnownLidBeginIn1501sExpireIn1801s"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{7E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    BeginDate="1501s"
+    ExpirationDate="1801s"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple25BeginIn1500s"
+    AllowPlay="TRUE"
+    KID="lFmb2gxg0Cr5bfEnJXgJeA=="
+    BeginDate="1500s"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple26UncompressedDigitalVideo400"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UnCompressedDigitalVideo="400"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple27UncompressedDigitalVideo300"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UnCompressedDigitalVideo="300"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple28UncompressedDigitalVideo250"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UnCompressedDigitalVideo="250"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple29AnalogVideo200"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    AnalogVideo="200"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple30AnalogVideo200UncompressedDigitalVideo270CompressedDigitalAudio300"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    AnalogVideo="200"
+    UnCompressedDigitalVideo="270"
+    CompressedDigitalAudio="300"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple31AnalogVideo150"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    AnalogVideo="150"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple32CompressedDigitalAudio200"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    CompressedDigitalAudio="200"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple33UncompressedDigitalAudio270"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UnCompressedDigitalAudio="270"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple34CompressedDigitalVideo500"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    CompressedDigitalVideo="500"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple35CopyCountOf2"
+    AllowPlay="TRUE"
+    KID="lFmb2gxg0Cr5bfEnJXgJeA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    AllowCopy="TRUE"
+    CopyCount2="2"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple36ExtensibleRightNoPlay"
+    AllowPlay="FALSE"
+    KID="lFmb2gxg0Cr5bfEnJXgJeA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    AllowExecute="TRUE"
+    >
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple37SourceID3"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    SourceID="3"
+    >
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple38RestrictedSourceID20WithAnalogVideoExtensionDataNull"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    SourceID="20"
+    RestrictedSourceID="TRUE"
+    >
+    <AnalogVideoExtensions>
+      <EXTENSIONLIST>
+        <EXTENSION guid="BwUAAAcAEACAAACqAG0upA=="   />
+      </EXTENSIONLIST>
+    </AnalogVideoExtensions>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple39RestrictedSourceID20WithAnalogVideoExtensionDataBE2"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    SourceID="20"
+    RestrictedSourceID="TRUE"
+    >
+    <AnalogVideoExtensions>
+      <EXTENSIONLIST>
+        <EXTENSION guid="BwUAAAUAEACAAACqAG0upA==" value="33554432"   />
+      </EXTENSIONLIST>
+    </AnalogVideoExtensions>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple40RestrictedSourceID20WithAnalogVideoExtensionDataBE1"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    SourceID="20"
+    RestrictedSourceID="TRUE"
+    >
+    <AnalogVideoExtensions>
+      <EXTENSIONLIST>
+        <EXTENSION guid="BwUAAAUAEACAAACqAG0upA==" value="16777216"   />
+      </EXTENSIONLIST>
+    </AnalogVideoExtensions>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple41MID"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    MeteringID="pgUadCv6D0KmSrTgf1HV0w=="
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple42MID"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    MeteringID="AAAJCmftO0ij5zVyjmjsfg=="
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple43MID"
+    AllowPlay="TRUE"
+    KID="7KXjZ+qYr5mPiX0BckATYQ=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    MeteringID="AAAJCmftO0ij5zVyjmjsfg=="
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple44KnownLidExpiresIn3600s"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AA}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="MoveIfDomain"
+    ExpirationDate="3600s"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple45ExpireFirstPlay5s"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationAfterFirstPlay="5s"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple46KnownLidWithCopyRight"
+    AllowPlay="TRUE"
+    KID="lFmb2gxg0Cr5bfEnJXgJeA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple47Base"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple48ExpiresIn180s"
+    AllowPlay="TRUE"
+    KID="lFmb2gxg0Cr5bfEnJXgJeA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="180s"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple49ExpiresIn3600s"
+    AllowPlay="TRUE"
+    KID="!3x8NSroVg4eXCzWqPU!BA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="3600s"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple50ExpiresIn7200s"
+    AllowPlay="TRUE"
+    KID="!3x8NSroVg4eXCzWqPU!BA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="7200s"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple51Base"
+    AllowPlay="TRUE"
+    KID="Acl2BY3ITE0qe11DalmK0D=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding01"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AA}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding02"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AA}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding03"
+    AllowPlay="TRUE"
+    KID="!3x8NSroVg4eXCzWqPU!BA=="
+    LID="{48227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding04"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{48227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding05"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{49227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding06"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{48227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding07"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{49227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding08"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C68BFCC3-08F1-4090-A8E5-F56809A732AA}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding09"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C78BFCC3-08F1-4090-A8E5-F56809A732AA}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding10"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AA}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding11"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C68BFCC3-08F1-4090-A8E5-F56809A732AA}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding12"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C78BFCC3-08F1-4090-A8E5-F56809A732AA}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding13"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{45227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Ignore"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding14"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{928103DD-A882-4b2f-A09F-93242DE2E06C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding15"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{3EFAE5FA-A923-4afc-A747-F728EFA4D4F6}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Copy"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding16"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{4DDB605F-0022-48ad-BE2B-20A09B43710A}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Ignore"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding17"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{45227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Ignore"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding18"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{928103DD-A882-4b2f-A09F-93242DE2E06C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding19"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{3EFAE5FA-A923-4afc-A747-F728EFA4D4F6}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Copy"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding20"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{4DDB605F-0022-48ad-BE2B-20A09B43710A}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Ignore"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding21"
+    AllowPlay="TRUE"
+    KID="AH+03juKbUGbHl1V/QIwVQ=="
+    LID="{45227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Ignore"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding22"
+    AllowPlay="TRUE"
+    KID="qy9f0gaY/U2G65avQC/0ag=="
+    LID="{928103DD-A882-4b2f-A09F-93242DE2E06C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding23"
+    AllowPlay="TRUE"
+    KID="RVGm0ay2nk2pr4xtltmZlQ=="
+    LID="{3EFAE5FA-A923-4afc-A747-F728EFA4D4F6}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Copy"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding24"
+    AllowPlay="TRUE"
+    KID="mI7gkrapwEeLhHSF7f+oEw=="
+    LID="{4DDB605F-0022-48ad-BE2B-20A09B43710A}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding25"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{7E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding26"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{7E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding27"
+    AllowPlay="TRUE"
+    KID="56MpA2dbUGNpW+SlSZr4Sw=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AA}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="MoveIfDomain"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding28"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{6E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="MoveIfDomain"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding29"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{6E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="MoveIfDomain"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding30"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A0}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding31"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A1}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding32"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A2}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding33"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A3}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding34"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A4}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding35"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A5}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding36"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A6}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding37"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A7}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding38"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A8}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding39"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A9}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding40"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AB}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding41"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AC}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding42"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AD}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding43"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AE}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding44"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AF}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding45"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B0}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding46"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B1}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding47"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B4}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding48"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B5}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding49"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B6}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding50"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B7}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding51"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B8}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding52"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B9}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding53"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B2}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding54"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{45227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding55"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Copy"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding56"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{65227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Ignore"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding60"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A0}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding61"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A1}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding62"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A2}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding63"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A3}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding64"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A4}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding65"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A5}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding66"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A6}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding67"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A7}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding68"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A8}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding69"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732A9}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding70"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AB}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding71"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AC}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding72"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AD}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding73"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AE}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding74"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AF}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding75"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B0}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding76"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B1}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding77"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B4}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding78"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B5}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding79"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B6}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding80"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B7}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding81"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B8}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding82"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B9}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding83"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B2}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding84WithCopy"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AA}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    IssueDate="0s"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding85ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{65227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="YVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="500s"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding86ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="ZVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="500s"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding87ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{45227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="500s"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding88ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{45227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="500s"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding89ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{45227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="500s"
+  />
+
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding90ExpiresIn60s"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AA}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="60s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding91ExpiresIn60s"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AA}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="60s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding92"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{03227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding93"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{06227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding94"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{22227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="SimpleEmbedding95"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{40227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf01Base"
+    AllowPlay="TRUE"
+    KID="0qqx5q4y2kOTJDJTZSnwUw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf02Base"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf03Base"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="pgUadCv6D0KmSrTgf1HV0w=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf04Base"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="AH+03juKbUGbHl1V/QIwRA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf05Base"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="lFmb2gxg0Cr5bfEnJXgJeA=="
+    EmbedLicense="Move"
+    MinimumSecurityLevel="150"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf06Base"
+    AllowPlay="TRUE"
+    KID="KQNXs2nvVdiUypvlgcROrA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf07Base"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="lFmb2gxg0Cr5bfEnJXgJeA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf08Base"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="lFmb2gxg0Cr5bfEnJXgJeA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf09ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="KQNXs2nvVdiUypvlgcROrA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf10ExpiresIn3600s"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="pgUadCv6D0KmSrTgf1HV0w=="
+    ExpirationDate="3600s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf11SecLevel200"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="lFmb2gxg0Cr5bfEnJXgJeA=="
+    MinimumSecurityLevel="200"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf12SecLevel100"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="lFmb2gxg0Cr5bfEnJXgJeA=="
+    MinimumSecurityLevel="100"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf13ExpireFirstPlay3600s"
+    AllowPlay="TRUE"
+    KID="0qqx5q4y2kOTJDJTZSnwUw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationAfterFirstPlay="3600s"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf14ExpireFirstPlay3600s"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="pgUadCv6D0KmSrTgf1HV0w=="
+    ExpirationAfterFirstPlay="3600s"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf15UncompressedDigitalVideo400"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="AH+03juKbUGbHl1V/QIwRA=="
+    UnCompressedDigitalVideo="400"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf16UncompressedDigitalVideo250"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="AH+03juKbUGbHl1V/QIwRA=="
+    UnCompressedDigitalVideo="250"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf17SourceID2"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    SourceID="2"
+    >
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf18KnownLidExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="W+t79PQsZkaEOcVVtG7jXA=="
+    LID="{4D5D4960-B464-4A34-9594-68044BC45E8C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="UReJ2sl/MEGfC2plZ/PE+g=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf19KnownLidExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="SLS41ezHIU20T6tLtN0ppg=="
+    LID="{76CE2048-67B5-47B5-BAAF-B2FF8516F757}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="UReJ2sl/MEGfC2plZ/PE+g=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf20KnownLidExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="SLS41ezHIU20T6tLtN0ppg=="
+    LID="{FDAF81B0-626E-40D8-B9A0-C882F02701FD}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="UReJ2sl/MEGfC2plZ/PE+g=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf21KnownLidExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="W+t79PQsZkaEOcVVtG7jXA=="
+    LID="{99B302BA-4C0C-4F92-82D4-092B73531AC7}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="UReJ2sl/MEGfC2plZ/PE+g=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf22KnownLidExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{65227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Bcl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf23KnownLidExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Ccl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf24KnownLidExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{65227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Bcl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf25KnownLidExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Ccl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf26Mid"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="!3x8NSroVg4eXCzWqPU!BA=="
+    MeteringID="pgUadCv6D0KmSrTgf1HV0w=="
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf27Mid"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="!3x8NSroVg4eXCzWqPU!BA=="
+    MeteringID="abcadCv6D0KmSrTgf1HV0Q=="
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf28Base"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="!3x8NSroVg4eXCzWqPU!BA=="
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf30PastIssue400s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{01227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-400s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf31PastIssue390s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{02227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-390s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf32PastIssue380s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{03227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-380s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf33PastIssue370s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{04227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-370s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf34PastIssue360s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{05227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-360s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf35PastIssue350s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{06227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-350s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf36PastIssue340s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{07227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-340s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf37PastIssue330s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{08227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-330s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf38PastIssue320s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{09227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-320s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf39PastIssue310s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{10227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-310s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf40PastIssue300s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{11227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-300s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf41PastIssue290s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{12227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-290s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf42PastIssue280s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{13227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-280s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf43PastIssue270s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{14227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-270s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf44PastIssue260s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{15227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-260s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf45PastIssue250s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{16227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-250s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf46PastIssue240s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{17227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-240s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf47PastIssue230s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{18227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-230s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf48PastIssue220s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{19227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-220s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf49PastIssue210s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{20227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-210s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf50PastIssue200s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{21227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-200s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf51PastIssue190s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{22227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-190s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf52PastIssue180s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{23227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-180s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf53PastIssue170s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{24227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-170s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf54PastIssue160s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{25227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-160s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf55PastIssue150s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{26227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-150s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf56PastIssue140s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{27227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-140s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf57PastIssue130s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{28227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-130s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf58PastIssue120s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{29227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-120s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf59PastIssue110s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{30227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-110s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf60PastIssue100s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{31227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-100s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf61PastIssue90s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{32227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-90s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf62PastIssue80s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{33227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-80s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf63PastIssue70s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{34227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-70s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf64PastIssue60s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{35227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-60s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf65PastIssue50s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{36227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-50s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf66PastIssue40s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{37227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-40s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf67PastIssue30s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{38227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-30s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf68PastIssue20s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{39227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-20s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf69PastIssue10s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{EFED4E19-9459-A4B2-7696-DE1761089146}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    IssueDate="-10s"
+    EmbedLicense="Move"
+    ForceRightsObject="TRUE"
+    AllowCopy="TRUE"
+    >
+    <CopyEnablerGUIDList>
+      <CopyEnablerGUID guid="{6848955D-516B-4EB0-90E8-8F6D5A77B85F}"/>
+    </CopyEnablerGUIDList>
+  </LicenseRights>
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding01"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="lFmb2gxg0Cr5bfEnJXgJeA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding02"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="lFmb2gxg0Cr5bfEnJXgJeA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding03"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732AA}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="lFmb2gxg0Cr5bfEnJXgJeA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding04"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{01227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding05"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{5E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="lFmb2gxg0Cr5bfEnJXgJeA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding06"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{6E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="mFmb2gxg0Cr5bfEnJXgJeA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding07"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{5E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="lFmb2gxg0Cr5bfEnJXgJeA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding08"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{6E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="mFmb2gxg0Cr5bfEnJXgJeA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding09"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{6E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="lFmb2gxg0Cr5bfEnJXgJeA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding10"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{6E45CBCC-BF55-4144-AA5D-588221F46A1C}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="lFmb2gxg0Cr5bfEnJXgJeA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding11"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{F1539FC5-2274-4CEF-9104-13F2694C9BC0}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="AH+03juKbUGbHl1V/QIwVQ=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding12"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{F1539FC5-2274-4CEF-9104-13F2694C9BC0}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="AH+03juKbUGbHl1V/QIwVQ=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding13"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B3}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="AH+03juKbUGbHl1V/QIwVQ=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding14"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{DB3DB663-836A-43e7-B0C3-F7D16187172F}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="g4igeNrthkuY6sPanDBfJA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding15"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{DB3DB663-836A-43e7-B0C3-F7D16187172F}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="g4igeNrthkuY6sPanDBfJA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding16"
+    AllowPlay="TRUE"
+    KID="/Oy3aHW+H0O0zR0Afrfn9g=="
+    LID="{DB3DB663-836A-43e7-B0C3-F7D16187172F}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="g4igeNrthkuY6sPanDBfJA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding17"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{C58BFCC3-08F1-4090-A8E5-F56809A732B3}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="AH+03juKbUGbHl1V/QIwVQ=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding21"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{02227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding22"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{03227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding23"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{04227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding24"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{05227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding25"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{06227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding26"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{07227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding27"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{08227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding28"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{09227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding29"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{10227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding30"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{11227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding31"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{12227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding32"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{13227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding33"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{14227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding34"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{15227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding35"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{16227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding36"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{17227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding37"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{18227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding38"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{19227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding39"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{20227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding40"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{21227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding41"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{22227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding42"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{23227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding43"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{24227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding44"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{25227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding45"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{26227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding46"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{27227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding47"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{28227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding48"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{29227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding49"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{30227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding50"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{31227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding51"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{32227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding52"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{33227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding53"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{34227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding54"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{35227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding55"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{36227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding56"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{37227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding57"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{38227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding58"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{39227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding59"
+    AllowPlay="TRUE"
+    KID="NKQu3mhKRcy10AHia/h7/A=="
+    LID="{40227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding60ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{45227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding61ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{45227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding62ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{45227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding63ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="BVhTknNlJOjo7F6b7HeNxg=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding64ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="CVhTknNlJOjo7F6b7HeNxg=="
+    LID="{65227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding65ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="DVhTknNlJOjo7F6b7HeNxg=="
+    LID="{75227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding66ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding67ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="AVhTknNlJOjo7F6b7HeNxg=="
+    LID="{65227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding68ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding69ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{65227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding70ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{45227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding71ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{55227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding72ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="MKQu3mhKRcy10AHia/h7/A=="
+    LID="{65227A28-3FEE-4EB5-AF13-F77A5258A919}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="Acl2BY3ITE0qe11DalmK0D=="
+    ExpirationDate="500s"
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="LeafEmbedding73"
+    AllowPlay="TRUE"
+    KID="OWjhtr3u9k+rdo1ILY0rag=="
+    LID="{DB3DB663-836A-43e7-B0C3-F7D16187172F}"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UplinkKIDs="g4igeNrthkuY6sPanDBfJA=="
+    EmbedLicense="Move"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root02Base"
+    AllowPlay="TRUE"
+    KID="UReJ2sl/MEGfC2plZ/PE+g=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root03Base"
+    AllowPlay="TRUE"
+    KID="lFmb2gxg0Cr5bfEnJXgJeA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    MinimumSecurityLevel="150"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root04Base"
+    AllowPlay="TRUE"
+    KID="mFmb2gxg0Cr5bfEnJXgJeA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root05Base"
+    AllowPlay="TRUE"
+    KID="AH+03juKbUGbHl1V/QIwVQ=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root06Base"
+    AllowPlay="TRUE"
+    KID="pgUadCv6D0KmSrTgf1HV0w=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root07Base"
+    AllowPlay="TRUE"
+    KID="AH+03juKbUGbHl1V/QIwRA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root08Base"
+    AllowPlay="TRUE"
+    KID="Bcl2BY3ITE0qe11DalmK0D=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root09Base"
+    AllowPlay="TRUE"
+    KID="Ccl2BY3ITE0qe11DalmK0D=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root10ExpiresIn500s"
+    AllowPlay="TRUE"
+    KID="Acl2BY3ITE0qe11DalmK0D=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="500s"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root11ExpiresIn2000s"
+    AllowPlay="TRUE"
+    KID="pgUadCv6D0KmSrTgf1HV0w=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationDate="2000s"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root12ExpireFirstPlay3600s"
+    AllowPlay="TRUE"
+    KID="Acl2BY3ITE0qe11DalmK0D=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationAfterFirstPlay="3600s"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root13ExpireFirstPlay1000s"
+    AllowPlay="TRUE"
+    KID="pgUadCv6D0KmSrTgf1HV0w=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    ExpirationAfterFirstPlay="1000s"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root14UncompressedDigitalVideo400"
+    AllowPlay="TRUE"
+    KID="AH+03juKbUGbHl1V/QIwRA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UnCompressedDigitalVideo="400"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root15UncompressedDigitalVideo300"
+    AllowPlay="TRUE"
+    KID="AH+03juKbUGbHl1V/QIwRA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    UnCompressedDigitalVideo="300"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root16SecLevel200"
+    AllowPlay="TRUE"
+    KID="lFmb2gxg0Cr5bfEnJXgJeA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    MinimumSecurityLevel="200"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root17SecLevel100"
+    AllowPlay="TRUE"
+    KID="lFmb2gxg0Cr5bfEnJXgJeA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    MinimumSecurityLevel="100"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root18SourceID1"
+    AllowPlay="TRUE"
+    KID="Acl2BY3ITE0qe11DalmK0D=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    SourceID="1"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root19SourceID3"
+    AllowPlay="TRUE"
+    KID="Acl2BY3ITE0qe11DalmK0D=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    SourceID="3"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root20Mid"
+    AllowPlay="TRUE"
+    KID="!3x8NSroVg4eXCzWqPU!BA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    MeteringID="pgUadCv6D0KmSrTgf1HV0w=="
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root21Base"
+    AllowPlay="TRUE"
+    KID="!3x8NSroVg4eXCzWqPU!BA=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+</RightsPool>
+

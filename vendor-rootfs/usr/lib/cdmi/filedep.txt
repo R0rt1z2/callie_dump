@@ -1,0 +1,6 @@
+cdmi.pk.txt
+cdmilacq.xml
+$(_DRM_OEM_FILES)\devcerttemplate.dat
+$(_DRM_OEM_FILES)\bgroupcert.dat
+$(_DRM_OEM_FILES)\zgpriv_protected.dat
+files\JsonFuzz.js

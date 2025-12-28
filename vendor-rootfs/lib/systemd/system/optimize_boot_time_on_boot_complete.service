@@ -1,0 +1,18 @@
+[Unit]
+Description=Boot Time Improve Service on Boot Complete
+After=multi-user.target
+
+[Service]
+User=system
+Group=system
+AmbientCapabilities=CAP_SYS_MODULE CAP_SYS_ADMIN
+Type=oneshot
+StandardOutput=tty
+StandardError=tty
+ExecStartPre=+/bin/chgrp system /sys/block/mmcblk0/queue/read_ahead_kb
+ExecStartPre=+/bin/chmod 664 /sys/block/mmcblk0/queue/read_ahead_kb
+ExecStartPre=+/usr/bin/chsmack -a "System" /sys/block/mmcblk0/queue/read_ahead_kb
+ExecStart=-/bin/sh /vendor/usr/share/boot-improve/bootimp on_boot_complete
+
+[Install]
+WantedBy=multi-user.target

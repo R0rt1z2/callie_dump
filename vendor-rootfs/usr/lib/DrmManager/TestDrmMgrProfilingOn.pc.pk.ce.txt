@@ -1,0 +1,562 @@
+1887:PERF:Add 10001 leaf Licenses to HDS and 1 Root license and 1001 simple domain bound
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+TestManagerSetRights(Play)
+TestManagerAddXMRLicense( lFmb2gxg0Cr5bfEnJXgJeA==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, ROOT )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddXMRLicense( 7KXjZ+qYr5mPiX0BckATYQ==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, lFmb2gxg0Cr5bfEnJXgJeA== )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddManyXMRLicenses( 5000, RANDOM, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, lFmb2gxg0Cr5bfEnJXgJeA== )
+TestManagerAddManyXMRLicenses( 5000, RANDOM, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, lFmb2gxg0Cr5bfEnJXgJeA== )
+GenerateDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR, HelloWorld, 2, NjU0MzIxMDk4NzY1NDMyMQ==, AH+03juKbUGbHl1V/QIwRA==, pubkey2.dat, 5, 0x45a2db00, "qsvqMkfM/LdfprO42rOBT1hAMLQjbkZy+oMgGdD3LZg=", 0x45a03800, "ercDEr7JUw3IU+hRQwC9M4cQ+8ACYM36c90Qe9hupEk=", 0x459d9500, "DOB4Eclbzex72jutbaCnGd5MrXK8L/fXZX2UT6faWMM=", 0x459af200, "8tA7hrpMroHJibgBoedBPjTjvtabuM6H9OqK+WLogbU=", 0x45984f00, "mpYLdZ8Y2XIV0NxvwXeJDzGiisJgorsmsrxtj+KAr1M=" )
+ProcessDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR )=DRM_S_MORE_DATA
+TestManagerAddXMRLicense( AVhTknNlJOjo7F6b7HeNxg==, {C58BFCC3-08F1-4090-A8E5-F56809A732AA}, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, AES_128_CTR, NULL, NjU0MzIxMDk4NzY1NDMyMQ==  )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddManyXMRLicenses(1000, RANDOM, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, AES_128_CTR, NULL, NjU0MzIxMDk4NzY1NDMyMQ==  )
+SaveDeviceStore(InitialStore)
+
+1917:PERF:Add 1 Root license and 1001 simple domain bound
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+TestManagerSetRights(Play)
+TestManagerAddXMRLicense( lFmb2gxg0Cr5bfEnJXgJeA==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, AES_128_ECB )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddXMRLicense( 7KXjZ+qYr5mPiX0BckATYQ==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, lFmb2gxg0Cr5bfEnJXgJeA==, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, AES_128_CTR )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+GenerateDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR, HelloWorld, 2, NjU0MzIxMDk4NzY1NDMyMQ==, AH+03juKbUGbHl1V/QIwRA==, pubkey2.dat, 5, 0x45a2db00, "qsvqMkfM/LdfprO42rOBT1hAMLQjbkZy+oMgGdD3LZg=", 0x45a03800, "ercDEr7JUw3IU+hRQwC9M4cQ+8ACYM36c90Qe9hupEk=", 0x459d9500, "DOB4Eclbzex72jutbaCnGd5MrXK8L/fXZX2UT6faWMM=", 0x459af200, "8tA7hrpMroHJibgBoedBPjTjvtabuM6H9OqK+WLogbU=", 0x45984f00, "mpYLdZ8Y2XIV0NxvwXeJDzGiisJgorsmsrxtj+KAr1M=" )
+ProcessDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR )=DRM_S_MORE_DATA
+TestManagerAddXMRLicense( AVhTknNlJOjo7F6b7HeNxg==, {C58BFCC3-08F1-4090-A8E5-F56809A732AA}, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, AES_128_CTR, NULL, NjU0MzIxMDk4NzY1NDMyMQ==  )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddManyXMRLicenses(1000, RANDOM, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, AES_128_CTR, NULL, NjU0MzIxMDk4NzY1NDMyMQ==  )
+SaveDeviceStore(InitialStore)
+
+
+10443:PERF:Add 1K licenses and metering data to store
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+'adding 100 chained xmr with root having expiry
+TestManagerAddXMRLicense(!3x9NSroVg4eXCzWqPU!BA==,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,ROOT,NULL,NULL,NULL,300,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddManyXMRLicenses(100,RANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,!3x9NSroVg4eXCzWqPU!BA==,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+
+'adding 100 chained xmr with root having expiry, each leaf having sooner expiry
+TestManagerAddXMRLicense(!3x6NSroVg4eXCzWqPU!BA==,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,ROOT,NULL,NULL,NULL,300,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddManyXMRLicenses(100,RANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,!3x6NSroVg4eXCzWqPU!BA==,NULL,NULL,NULL,200,NULL,NULL,NULL,NULL)
+
+'adding rest of xmr licenses
+TestManagerAddManyXMRLicenses(800,RANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerAddManyMeteringData(pIKx8Wsy5aYRQN8LLIIcTQ==,250)
+
+TestManagerAddXMRLicense( lFmb2gxg0Cr5bfEnJXgJeA==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, ROOT )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddXMRLicense( 7KXjZ+qYr5mPiX0BckATYQ==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, lFmb2gxg0Cr5bfEnJXgJeA== )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+GenerateDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR, HelloWorld, 2, NjU0MzIxMDk4NzY1NDMyMQ==, AH+03juKbUGbHl1V/QIwRA==, pubkey2.dat, 5, 0x45a2db00, "qsvqMkfM/LdfprO42rOBT1hAMLQjbkZy+oMgGdD3LZg=", 0x45a03800, "ercDEr7JUw3IU+hRQwC9M4cQ+8ACYM36c90Qe9hupEk=", 0x459d9500, "DOB4Eclbzex72jutbaCnGd5MrXK8L/fXZX2UT6faWMM=", 0x459af200, "8tA7hrpMroHJibgBoedBPjTjvtabuM6H9OqK+WLogbU=", 0x45984f00, "mpYLdZ8Y2XIV0NxvwXeJDzGiisJgorsmsrxtj+KAr1M=" )
+ProcessDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR )=DRM_S_MORE_DATA
+TestManagerAddXMRLicense( AVhTknNlJOjo7F6b7HeNxg==, {C58BFCC3-08F1-4090-A8E5-F56809A732AA}, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, OMIT, NULL, AES_128_CTR, NULL, NjU0MzIxMDk4NzY1NDMyMQ==  )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+SaveDeviceStore(InitialStore)
+
+
+
+10445:PERF:Add 3K licenses and metering data to store
+SkipTestIf( !LicAcqSupported )
+
+Test_SetRandomSeed( RANDOM RandomSeedType )
+'adding 300 chained xmr with root having expiry
+TestManagerAddXMRLicense(!3x9NSroVg4eXCzWqPU!BA==,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,ROOT,NULL,NULL,NULL,300,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddManyXMRLicenses(300,RANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,!3x9NSroVg4eXCzWqPU!BA==,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+
+'adding 300 chained xmr with root having expiry, each leaf having sooner expiry
+TestManagerAddXMRLicense(!3x6NSroVg4eXCzWqPU!BA==,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,ROOT,NULL,NULL,NULL,300,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddManyXMRLicenses(300,RANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,!3x6NSroVg4eXCzWqPU!BA==,NULL,NULL,NULL,200,NULL,NULL,NULL,NULL)
+
+'adding rest of xmr/xml licenses
+TestManagerAddManyXMRLicenses(2400,RANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerAddManyMeteringData(pIKx8Wsy5aYRQN8LLIIcTQ==,250)
+
+TestManagerAddXMRLicense( lFmb2gxg0Cr5bfEnJXgJeA==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, ROOT )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddXMRLicense( 7KXjZ+qYr5mPiX0BckATYQ==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, lFmb2gxg0Cr5bfEnJXgJeA== )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+GenerateDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR, HelloWorld, 2, NjU0MzIxMDk4NzY1NDMyMQ==, AH+03juKbUGbHl1V/QIwRA==, pubkey2.dat, 5, 0x45a2db00, "qsvqMkfM/LdfprO42rOBT1hAMLQjbkZy+oMgGdD3LZg=", 0x45a03800, "ercDEr7JUw3IU+hRQwC9M4cQ+8ACYM36c90Qe9hupEk=", 0x459d9500, "DOB4Eclbzex72jutbaCnGd5MrXK8L/fXZX2UT6faWMM=", 0x459af200, "8tA7hrpMroHJibgBoedBPjTjvtabuM6H9OqK+WLogbU=", 0x45984f00, "mpYLdZ8Y2XIV0NxvwXeJDzGiisJgorsmsrxtj+KAr1M=" )
+ProcessDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR )=DRM_S_MORE_DATA
+TestManagerAddXMRLicense( AVhTknNlJOjo7F6b7HeNxg==, {C58BFCC3-08F1-4090-A8E5-F56809A732AA}, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, OMIT, NULL, AES_128_CTR, NULL, NjU0MzIxMDk4NzY1NDMyMQ==  )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+SaveDeviceStore(InitialStore)
+
+10504:PERF:Add 10K licenses and metering data to store
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+'adding 1000 chained xmr with root having expiry
+TestManagerAddXMRLicense(!3x9NSroVg4eXCzWqPU!BA==,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,ROOT,NULL,NULL,NULL,300,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddManyXMRLicenses(1000,RANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,!3x9NSroVg4eXCzWqPU!BA==,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+
+'adding 1000 chained xmr with root having expiry, each leaf having sooner expiry
+TestManagerAddXMRLicense(!3x6NSroVg4eXCzWqPU!BA==,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,ROOT,NULL,NULL,NULL,300,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddManyXMRLicenses(1000,RANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,!3x6NSroVg4eXCzWqPU!BA==,NULL,NULL,NULL,200,NULL,NULL,NULL,NULL)
+
+'adding rest of xmr licenses
+TestManagerAddManyXMRLicenses(8000,RANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerAddManyMeteringData(pIKx8Wsy5aYRQN8LLIIcTQ==,250)
+
+TestManagerAddXMRLicense( lFmb2gxg0Cr5bfEnJXgJeA==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, ROOT )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddXMRLicense( 7KXjZ+qYr5mPiX0BckATYQ==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, lFmb2gxg0Cr5bfEnJXgJeA== )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+GenerateDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR, HelloWorld, 2, NjU0MzIxMDk4NzY1NDMyMQ==, AH+03juKbUGbHl1V/QIwRA==, pubkey2.dat, 5, 0x45a2db00, "qsvqMkfM/LdfprO42rOBT1hAMLQjbkZy+oMgGdD3LZg=", 0x45a03800, "ercDEr7JUw3IU+hRQwC9M4cQ+8ACYM36c90Qe9hupEk=", 0x459d9500, "DOB4Eclbzex72jutbaCnGd5MrXK8L/fXZX2UT6faWMM=", 0x459af200, "8tA7hrpMroHJibgBoedBPjTjvtabuM6H9OqK+WLogbU=", 0x45984f00, "mpYLdZ8Y2XIV0NxvwXeJDzGiisJgorsmsrxtj+KAr1M=" )
+ProcessDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR )=DRM_S_MORE_DATA
+TestManagerAddXMRLicense( AVhTknNlJOjo7F6b7HeNxg==, {C58BFCC3-08F1-4090-A8E5-F56809A732AA}, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, OMIT, NULL, AES_128_CTR, NULL, NjU0MzIxMDk4NzY1NDMyMQ==  )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+SaveDeviceStore(InitialStore)
+
+
+10508:PERF:GetLicenseData and Process lic response for chained XMR License in the store with 1K initial licenses
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+GenerateRandomHeader(300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,ERdtAxucAFKJnAWxuFQYuyVd3BAFR7N!PO8vPJWRPzxV0MaUNCXrSQ==,http://www.contoso.com,files\randomheader.xml,1)
+TestManagerSetHeader(NORMAL,randomheader.xml,UTF-16)
+TestManagerAddXMRLicense(!3x8NSroVg4eXCzWqPU!BA==,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddXMRLicense(PREGENERATEDRANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,!3x8NSroVg4eXCzWqPU!BA==,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+StartProfiling(10508.dat)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerClearHDSCaches
+StopProfiling
+
+
+10509:PERF:GetLicenseData and Process lic response for simple XMR License in the store with 1K initial licenses
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+GenerateRandomHeader(300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,ERdtAxucAFKJnAWxuFQYuyVd3BAFR7N!PO8vPJWRPzxV0MaUNCXrSQ==,http://www.contoso.com,files\randomheader.xml,1)
+TestManagerSetHeader(NORMAL,randomheader.xml,UTF-16)
+TestManagerAddXMRLicense(PREGENERATEDRANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+StartProfiling(10509.dat)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerClearHDSCaches
+StopProfiling
+
+
+10511:PERF:generate challenge having the right of playback for V4 header
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights(Play)
+TestManagerSetHeader(NORMAL,header1V4.xml)
+StartProfiling(10511.dat)
+TestManagerGenerateChallenge(Dump,NULL,0,NULL,0,NULL,0,http://www.contoso.com/licenseacq.asp,37,http://www.contoso.com/licenseuiacq.asp,39,NULL,0,0)
+StopProfiling
+
+
+10512:PERF:generate challenge having the right of playback V2 header
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights(Play)
+TestManagerSetHeader(NORMAL,header1.xml)
+StartProfiling(10512.dat)
+TestManagerGenerateChallenge(Dump,NULL,0,NULL,0,NULL,0,http://www.contoso.com/licenseacq.asp,37,http://www.contoso.com/licenseacq.asp,37,NULL,0,0)
+StopProfiling
+
+
+10525:PERF:Process V4 chained license response and Bind to XMR License, 1K initial licenses in store
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights( Play )
+GenerateRandomHeader(300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,ERdtAxucAFKJnAWxuFQYuyVd3BAFR7N!PO8vPJWRPzxV0MaUNCXrSQ==,http://www.contoso.com,files\randomheader.xml,1)
+TestManagerSetHeader(NORMAL,randomheader.xml,UTF-16)
+TestManagerAddXMRLicense(!3x8NSroVg4eXCzWqPU!BA==,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,ROOT,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddXMRLicense(PREGENERATEDRANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,!3x8NSroVg4eXCzWqPU!BA==,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerClearHDSCaches
+StartProfiling(10525.dat)
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback )
+TestManagerCommit 
+StopProfiling
+
+
+10537:PERF:Process V4 license response and Bind to extensible right with extensible restrictions in XMR license (1234), 1K initial licenses 'in store
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights( 1234 )
+GenerateRandomHeader(300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,ERdtAxucAFKJnAWxuFQYuyVd3BAFR7N!PO8vPJWRPzxV0MaUNCXrSQ==,http://www.contoso.com,files\randomheader.xml,1)
+TestManagerSetHeader(NORMAL,randomheader.xml,UTF-16)
+TestManagerAddXMRLicense(!3x8NSroVg4eXCzWqPU!BA==,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerSetExtensiblePolicy( TRUE, 1234, TRUE, 1 XMR_OBJECT_TYPE_OUTER_CONTAINER, 6 XMR_FLAGS_CONTAINER | XMR_FLAGS_ALLOW_EXTERNAL_PARSE )
+TestManagerSetExtensiblePolicy( FALSE, 1000, TRUE, 1234, 20 XMR_FLAGS_HAS_SECURE_STATE | XMR_FLAGS_ALLOW_EXTERNAL_PARSE, 4 XMR_EXTENSIBLE_RESTRICTON_STATE_BYTEARRAY, EkVVY3E=, AAAABQI= )
+TestManagerAddXMRLicense(PREGENERATEDRANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,!3x8NSroVg4eXCzWqPU!BA==,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, TRUE, NULL, NULL)
+StartProfiling(10537.dat)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerClearHDSCaches
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback function )
+TestManagerCommit 
+StopProfiling
+
+
+10538:PERF:Process V4 license response and bind to existing Play right with extensible restrictions, 1K initial licenses 'in store
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights( Play )
+GenerateRandomHeader(300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,ERdtAxucAFKJnAWxuFQYuyVd3BAFR7N!PO8vPJWRPzxV0MaUNCXrSQ==,http://www.contoso.com,files\randomheader.xml,1)
+TestManagerSetHeader(NORMAL,randomheader.xml,UTF-16)
+TestManagerSetExtensiblePolicy( FALSE, 1000, TRUE, 4 PlayRight, 20 XMR_FLAGS_HAS_SECURE_STATE | XMR_FLAGS_ALLOW_EXTERNAL_PARSE, 2 XMR_EXTENSIBLE_RESTRICTON_STATE_COUNT, 145, AAAABQI= )
+TestManagerAddXMRLicense(PREGENERATEDRANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, NULL, NULL)
+StartProfiling(10538.dat)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerClearHDSCaches
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback function )
+TestManagerCommit 
+StopProfiling
+
+
+10549:PERF:Process V4 license response and Bind to extensible right with extensible restrictions in XMR license (1235)
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights( 1235 )
+LoadResponseFromFile( extlicense.response )
+StartProfiling(10549.dat)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerClearHDSCaches
+TestManagerSetKID( lFmb2gxg0Cr5bfEnJXgJeA== )
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback function )
+TestManagerCommit
+StopProfiling
+
+10550:PERF:Process V4 license response and bind to existing Play right with extensible restrictions
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights( Play )
+LoadResponseFromFile( extlicense.response )
+StartProfiling(10550.dat)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerClearHDSCaches
+TestManagerSetKID( lFmb2gxg0Cr5bfEnJXgJeA== )
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback function )
+TestManagerCommit 
+StopProfiling
+
+10555:PERF:Check the size of license acquisition challenge for content with V4 header.
+TestManagerSetRights(Play)
+TestManagerSetHeader(NORMAL,header1V4.xml)
+StartProfiling(10555.dat)
+TestManagerGenerateChallenge(Dump,NULL,0,NULL,0,NULL,0,http://www.contoso.com/licenseacq.asp,37,http://www.contoso.com/licenseuiacq.asp,39,NULL,0,0,NULL,NULL,7368)
+StopProfiling
+
+
+10556:PERF:Check the size of license acquisition challenge for content with V2 header.
+TestManagerSetRights(Play)
+TestManagerSetHeader(NORMAL,header1.xml)
+StartProfiling(10556.dat)
+TestManagerGenerateChallenge(Dump,NULL,0,NULL,0,NULL,0,http://www.contoso.com/licenseacq.asp,37,http://www.contoso.com/licenseacq.asp,37,NULL,0,0,NULL,NULL,22248)
+StopProfiling
+
+
+10561:PERF:Process V4 license response and Bind to Simple XMR License
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights( Play )
+GenerateRandomHeader(300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,ERdtAxucAFKJnAWxuFQYuyVd3BAFR7N!PO8vPJWRPzxV0MaUNCXrSQ==,http://www.contoso.com,files\randomheader.xml,1)
+TestManagerSetHeader(NORMAL,randomheader.xml,UTF-16)
+TestManagerAddXMRLicense(PREGENERATEDRANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerClearHDSCaches
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+StartProfiling(10561.dat)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback )
+TestManagerCommit 
+StopProfiling
+
+
+10562:PERF:Test GetLicenseMID with single MID for simple XMR license, 1K initial licenses in store
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights( Play )
+GenerateRandomHeader(300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,ERdtAxucAFKJnAWxuFQYuyVd3BAFR7N!PO8vPJWRPzxV0MaUNCXrSQ==,http://www.contoso.com,files\randomheader.xml,1)
+TestManagerSetHeader(NORMAL,randomheader.xml,UTF-16)
+TestManagerAddXMRLicense(PREGENERATEDRANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,NULL,NULL,pgUadCv6D0KmSrTgf1HV0w==,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerClearHDSCaches
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+StartProfiling(10562.dat)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback )
+TestManagerGetLicenseMID(1, "pgUadCv6D0KmSrTgf1HV0w==")
+TestManagerCommit 
+StopProfiling
+
+
+10563:PERF:Test GetLicenseMID with single MID for chained XMR license, 1K initial licenses in store
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights( Play )
+GenerateRandomHeader(300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,ERdtAxucAFKJnAWxuFQYuyVd3BAFR7N!PO8vPJWRPzxV0MaUNCXrSQ==,http://www.contoso.com,files\randomheader.xml,1)
+TestManagerSetHeader(NORMAL,randomheader.xml,UTF-16)
+TestManagerAddXMRLicense(!3x8NSroVg4eXCzWqPU!BA==,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,ROOT,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddXMRLicense(PREGENERATEDRANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,!3x8NSroVg4eXCzWqPU!BA==,NULL,pgUadCv6D0KmSrTgf1HV0w==,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerClearHDSCaches
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+StartProfiling(10563.dat)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback )
+TestManagerGetLicenseMID(1, "pgUadCv6D0KmSrTgf1HV0w==")
+TestManagerCommit 
+StopProfiling
+
+
+10564:PERF:Test GetLicenseMID with multiple MIDs for chained XMR license, 1K initial licenses in store
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights( Play )
+GenerateRandomHeader(300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,ERdtAxucAFKJnAWxuFQYuyVd3BAFR7N!PO8vPJWRPzxV0MaUNCXrSQ==,http://www.contoso.com,files\randomheader.xml,1)
+TestManagerSetHeader(NORMAL,randomheader.xml,UTF-16)
+TestManagerAddXMRLicense(!3x8NSroVg4eXCzWqPU!BA==,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,ROOT,NULL,pgUadCv6D0KmSrTgf1HV0w==,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddXMRLicense(PREGENERATEDRANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,!3x8NSroVg4eXCzWqPU!BA==,NULL,abcadCv6D0KmSrTgf1HV0Q==,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerClearHDSCaches
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+StartProfiling(10564.dat)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback )
+TestManagerGetLicenseMID(2,"abcadCv6D0KmSrTgf1HV0Q==","pgUadCv6D0KmSrTgf1HV0w==")
+TestManagerCommit 
+StopProfiling
+
+
+10566:PERF:Process V4 Simple license response with expiry restriction and Bind to XMR License (Play)
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights( Play )
+GenerateRandomHeader(300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,ERdtAxucAFKJnAWxuFQYuyVd3BAFR7N!PO8vPJWRPzxV0MaUNCXrSQ==,http://www.contoso.com,files\randomheader.xml,1)
+TestManagerSetHeader(NORMAL,randomheader.xml,UTF-16)
+TestManagerAddXMRLicense(PREGENERATEDRANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,NULL,NULL,NULL,NULL,NULL,300,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerClearHDSCaches
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+StartProfiling(10566.dat)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback )
+TestManagerCommit 
+StopProfiling
+
+
+10568:PERF:Process V4 chained license response with expiry restriction and Bind to XMR License (Play)
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights( Play )
+GenerateRandomHeader(300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,ERdtAxucAFKJnAWxuFQYuyVd3BAFR7N!PO8vPJWRPzxV0MaUNCXrSQ==,http://www.contoso.com,files\randomheader.xml,1)
+TestManagerSetHeader(NORMAL,randomheader.xml,UTF-16)
+TestManagerAddXMRLicense(!3x8NSroVg4eXCzWqPU!BA==,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,ROOT,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddXMRLicense(PREGENERATEDRANDOM,RANDOM,300RGKoeuuIsIX04ZRKnNVZVP3fFXjykdp0o2hRG,NULL,!3x8NSroVg4eXCzWqPU!BA==,NULL,NULL,NULL,NULL,300,NULL,NULL,NULL)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerClearHDSCaches
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+StartProfiling(10568.dat)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback )
+TestManagerCommit 
+StopProfiling
+
+
+10569:PERF:Bind to a Simple Domain-Bound license (XMR) 
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+TestManagerSetRights( Play )
+TestManagerSetHeader( NORMAL, music1V4header.xml )
+ProcessDomainJoinResponse( 0, XMRDomJoin.dat )=2 ( DRM_S_MORE_DATA )
+TestManagerAddXMRLicense( nz/NueNnHDgdPwHsbrQhIw==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NjU0MzIxMDk4NzY1NDMyMQ== )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback function)
+TestManagerCommit
+
+
+10572:PERF:Bind to a Simple Domain-Bound license with Expiration Date(XMR)
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+TestManagerSetRights( Play )
+TestManagerSetHeader( NORMAL, music1V4header.xml )
+ProcessDomainJoinResponse( 0, XMRDomJoin.dat )=2 ( DRM_S_MORE_DATA )
+TestManagerAddXMRLicense( nz/NueNnHDgdPwHsbrQhIw==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, NULL, NULL, NULL, NULL, NULL, 3600, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NjU0MzIxMDk4NzY1NDMyMQ== )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback function)
+TestManagerCommit
+
+
+10573:PERF:Bind to a Chained Domain-Bound license (XMR)
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+TestManagerSetRights( Play )
+TestManagerSetHeader( NORMAL, music1V4header.xml )
+ProcessDomainJoinResponse( 0, XMRDomJoin.dat )=2 ( DRM_S_MORE_DATA )
+TestManagerAddXMRLicense( nz/NueNnHDgdPwHsbrQhIw==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, pgUadCv6D0KmSrTgf1HV0w==)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddXMRLicense( pgUadCv6D0KmSrTgf1HV0w==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, ROOT, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NjU0MzIxMDk4NzY1NDMyMQ== )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback function)
+TestManagerCommit
+
+
+10575:PERF:Bind to a Chained Domain-Bound license with Leaf Exp Date (XMR)
+SkipTestIf( !LicAcqSupported )
+Test_SetRandomSeed( RANDOM RandomSeedType )
+TestManagerSetRights( Play )
+TestManagerSetHeader( NORMAL, music1V4header.xml )
+ProcessDomainJoinResponse( 0, XMRDomJoin.dat )=2 ( DRM_S_MORE_DATA )
+TestManagerAddXMRLicense( nz/NueNnHDgdPwHsbrQhIw==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, pgUadCv6D0KmSrTgf1HV0w== , NULL, NULL, NULL, NULL, 3600)
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerAddXMRLicense( pgUadCv6D0KmSrTgf1HV0w==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, ROOT, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NjU0MzIxMDk4NzY1NDMyMQ== )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback function)
+TestManagerCommit
+
+
+1890:PERF:Bind Test -- Simple
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+StartProfiling(20001_1.dat)
+TestManagerReinitialize( Reset, FALSE, TRUE )
+TestManagerSetRights(Play)
+TestManagerOpenEnvelope( EnvelopeContextBuffer, files\EnvelopeForEmbeddingTest.eny )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+TestManagerCloseEnvelope(EnvelopeContextBuffer)
+StopProfiling
+StartProfiling(20001_2.dat)
+TestManagerReinitialize( Reset, FALSE, TRUE )
+TestManagerSetRights(Play)
+TestManagerOpenEnvelope( EnvelopeContextBuffer, files\EnvelopeForEmbeddingTest.eny )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+TestManagerCloseEnvelope(EnvelopeContextBuffer)
+StopProfiling
+
+1893:PERF:Bind Test Simple --- Embedded Licenses.
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+StartProfiling(20002_1.dat)
+TestManagerReinitialize( Reset, FALSE, TRUE )
+TestManagerSetRights(Play)
+TestManagerOpenEnvelope( EnvelopeContextBuffer, files\EnvelopeWithEmbeddedDomain2.eny )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+TestManagerCloseEnvelope(EnvelopeContextBuffer)
+StopProfiling
+StartProfiling(20002_2.dat)
+TestManagerReinitialize( Reset, FALSE, TRUE )
+TestManagerSetRights(Play)
+TestManagerOpenEnvelope( EnvelopeContextBuffer, files\EnvelopeWithEmbeddedDomain2.eny )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+TestManagerCloseEnvelope(EnvelopeContextBuffer)
+StopProfiling
+
+2051:PERF:Bind Test -- Chain
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+StartProfiling(20007_1.dat)
+TestManagerReinitialize( Reset, FALSE, TRUE )
+TestManagerSetRights(Play)
+TestManagerOpenEnvelope( EnvelopeContextBuffer, files\EnvelopeForEmbeddingTest2.eny )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+TestManagerCloseEnvelope(EnvelopeContextBuffer)
+StopProfiling
+StartProfiling(20007_2.dat)
+TestManagerReinitialize( Reset, FALSE, TRUE )
+TestManagerSetRights(Play)
+TestManagerOpenEnvelope( EnvelopeContextBuffer, files\EnvelopeForEmbeddingTest2.eny )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+TestManagerCloseEnvelope(EnvelopeContextBuffer)
+StopProfiling
+
+
+2052:PERF:Bind Test -- Chain --- Embedded Licenses.
+Test_SetRandomSeed( RANDOM RandomSeedType )
+RestoreDeviceStore(InitialStore)
+StartProfiling(20008_1.dat)
+TestManagerReinitialize( Reset, FALSE, TRUE )
+TestManagerSetRights(Play)
+TestManagerOpenEnvelope( EnvelopeContextBuffer, files\EnvelopeWithEmbeddedLeaf2.eny )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+TestManagerCloseEnvelope(EnvelopeContextBuffer)
+StopProfiling
+StartProfiling(20008_2.dat)
+TestManagerReinitialize( Reset, FALSE, TRUE )
+TestManagerSetRights(Play)
+TestManagerOpenEnvelope( EnvelopeContextBuffer, files\EnvelopeWithEmbeddedLeaf2.eny )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+TestManagerCloseEnvelope(EnvelopeContextBuffer)
+StopProfiling
+
+
+'Breaking up the profiling data into two sets to get results of a single bind and aggregate of 2 binds to obtain more accurate readings for bind.
+2054:PERF: Process V4 license response and Bind to extensible right with extensible restrictions in XMR license (EXECUTERIGHT)
+SkipTestIf( !LicAcqSupported )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights( 63 )
+TestManagerSetExtensiblePolicy( TRUE, 63, TRUE, 1 XMR_OBJECT_TYPE_OUTER_CONTAINER, 6 XMR_FLAGS_CONTAINER | XMR_FLAGS_ALLOW_EXTERNAL_PARSE )
+TestManagerSetExtensiblePolicy( FALSE, 1001, TRUE, 63, 20 XMR_FLAGS_HAS_SECURE_STATE | XMR_FLAGS_ALLOW_EXTERNAL_PARSE, 3 XMR_EXTENSIBLE_RESTRICTON_STATE_DATE, 0, AAAABQI= )
+TestManagerAddXMRLicense( lFmb2gxg0Cr5bfEnJXgJeA==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, NULL, NULL, P1zEyiNcMVA074CGwMydbg==, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, TRUE, NULL, NULL, TestCustomData)
+TestManagerProcessResponse( Dump, Dump, 0, 0 ) = 2 DRM_S_MORE_DATA
+TestManagerSetKID( lFmb2gxg0Cr5bfEnJXgJeA== )
+StartProfiling(20010_1.dat)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback function )
+TestManagerCommit
+StopProfiling
+StartProfiling(20010_2.dat)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, Use Callback function )
+TestManagerCommit
+TestManagerReinitialize(Reset)
+TestDRM_Manager_GenerateMeterChallengeV3(NORMAL, files\binmetercert2.dat, "Hello World", NORMAL, NORMAL, NORMAL, "1RNCT1Rw2rgtZBUL7drLPEnQerRAwSRUGSDyQOg6CH4=", "lFmb2gxg0Cr5bfEnJXgJeA==", "63", "2")
+StopProfiling
+
+
+'Breaking up the profiling data into two sets to get results of a single bind and aggregate of 2 binds to obtain more accurate readings for bind.
+20011:PERF: Process V4 license response and Bind to extensible right with expired extensible restrictions in XMR license (EXECUTERIGHT) without extensible handler
+SkipTestIf( !LicAcqSupported )
+RestoreDeviceStore(InitialStore)
+TestManagerSetRights( 63 )
+TestManagerSetExtensiblePolicy( TRUE, 63, TRUE, 1 XMR_OBJECT_TYPE_OUTER_CONTAINER, 6 XMR_FLAGS_CONTAINER | XMR_FLAGS_ALLOW_EXTERNAL_PARSE )
+TestManagerSetExtensiblePolicy( FALSE, 1000, TRUE, 63, 20 XMR_FLAGS_HAS_SECURE_STATE | XMR_FLAGS_ALLOW_EXTERNAL_PARSE, 4 XMR_EXTENSIBLE_RESTRICTON_STATE_BYTEARRAY, EkVVY3E=, AAAABQI= )
+TestManagerAddXMRLicense( lFmb2gxg0Cr5bfEnJXgJeA==, RANDOM, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, NULL, NULL, NULL, P1zEyiNcMVA074CGwMydbg==, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, TRUE, NULL, NULL, TestCustomData)
+TestManagerProcessResponse( Dump, Dump, 0, 0 ) = 2 DRM_S_MORE_DATA
+TestManagerSetKID( lFmb2gxg0Cr5bfEnJXgJeA== )
+StartProfiling(20011_1.dat)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, NULL )
+TestManagerCommit
+StopProfiling
+StartProfiling(20011_2.dat)
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, NULL )
+TestManagerCommit
+TestManagerBind( 0 don't overwrite drmmanager context, Dump, Dump, NULL )
+TestManagerCommit
+StopProfiling
+TestManagerReinitialize(Reset)
+TestDRM_Manager_GenerateMeterChallengeV3(NORMAL, files\binmetercert2.dat, "Hello World", NORMAL, NORMAL, NORMAL, "1RNCT1Rw2rgtZBUL7drLPEnQerRAwSRUGSDyQOg6CH4=", "lFmb2gxg0Cr5bfEnJXgJeA==", "63", "2")
+

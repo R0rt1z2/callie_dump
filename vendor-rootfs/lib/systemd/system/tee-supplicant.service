@@ -1,0 +1,19 @@
+[Unit]
+Description=TEE Supplicant
+[Service]
+User=tee
+Group=tee
+# Takes system supplementary group in order to have rw access
+# to /dev/mmcblk*rpmb nodes
+SupplementaryGroups=system
+# Explicitly run as System smack label
+SmackProcessLabel=System
+# Requires ioctl and raw access to /dev/mmcblk*rpmb nodes
+CapabilityBoundingSet=CAP_SYS_RAWIO
+AmbientCapabilities=CAP_SYS_RAWIO
+EnvironmentFile=-/etc/default/tee-supplicant
+ExecStart=/vendor/usr/sbin/tee-supplicant $OPTARGS
+Restart=on-failure
+RestartSec=500ms
+[Install]
+WantedBy=basic.target

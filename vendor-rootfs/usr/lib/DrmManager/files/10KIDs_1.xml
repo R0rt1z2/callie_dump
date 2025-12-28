@@ -1,0 +1,18 @@
+<WRMHEADER version="4.2.0.0">
+    <DATA>
+        <PROTECTINFO>
+            <KIDS> 
+                <KID ALGID="AESCTR" VALUE="kV37P4qnqI0A/liK4Q5vxg=="></KID>
+                <KID ALGID="AESCTR" VALUE="kV37P4qnqI0A/liK4Q5vxw=="></KID>
+                <KID ALGID="AESCTR" VALUE="kV37P4qnqI0A/liK4Q5vyA=="></KID>
+                <KID ALGID="AESCTR" VALUE="kV37P4qnqI0A/liK4Q5vyQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="kV37P4qnqI0A/liK4Q5vyg=="></KID>
+                <KID ALGID="AESCTR" VALUE="kV37P4qnqI0A/liK4Q5vyw=="></KID>
+                <KID ALGID="AESCTR" VALUE="kV37P4qnqI0A/liK4Q5vzA=="></KID>
+                <KID ALGID="AESCTR" VALUE="kV37P4qnqI0A/liK4Q5vzQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="kV37P4qnqI0A/liK4Q5vzg=="></KID>
+                <KID ALGID="AESCTR" VALUE="kV37P4qnqI0A/liK4Q5vzw=="></KID>
+			</KIDS>                
+        </PROTECTINFO>
+    </DATA>
+</WRMHEADER>

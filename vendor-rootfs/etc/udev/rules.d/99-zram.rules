@@ -1,0 +1,1 @@
+KERNEL=="zram0", ATTR{comp_algorithm}="mzc_hybrid", ATTR{disksize}="512M", TAG+="systemd"

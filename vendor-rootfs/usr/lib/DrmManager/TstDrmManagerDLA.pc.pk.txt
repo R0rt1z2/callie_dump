@@ -1,0 +1,753 @@
+' =============================================================================
+1939:FUNC:Generate and Process Challenge DLA with AES
+SkipTestIf( !EnvelopeSupported, !LicAcqSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    'Override the URL from the header
+    StoreStringInTestVariable( Test_URL , %PKTestServerURI%  )
+    TestManagerSetRights( Play, TRUE )
+    TestManagerOpenEnvelope(EnvelopeBuffer,jazzV4_AES_internal.eny)
+    TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, ChallengeBuffer, "UseAesKey")
+    TestSendChallenge( LICGET, ChallengeBuffer, ResponseBuffer, Test_URL )
+    If( %PKTestServerFeatureCustomDataInResponse% )
+        TestManagerProcessResponse(Dump,Dump,0,0, ResponseBuffer) = DRM_S_MORE_DATA
+    Else
+        TestManagerProcessResponse(Dump,Dump,0,0, ResponseBuffer)
+    EndIf
+    If( %PKTestServerFeatureLicenseAck% )
+        TestManagerGenerateLicenseAck(ChallengeBuffer)
+        TestSendChallenge( LICACK, ChallengeBuffer, ResponseBuffer, Test_URL )
+        If( %PKTestServerFeatureCustomDataInAckResponse% )
+            TestManagerProcessLicenseAckResponse( ResponseBuffer ) = DRM_S_MORE_DATA
+        Else
+            TestManagerProcessLicenseAckResponse( ResponseBuffer )
+        EndIf
+    EndIf
+    TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+    TestManagerBind( 0, Dump, Dump, Use Callback function )
+    TestManagerInitializeEnvelopeRead( EnvelopeBuffer )
+    TestManagerReadEnvelope( EnvelopeBuffer, jazz.wma )
+    TestManagerCloseEnvelope( EnvelopeBuffer )
+    TestManagerClose()
+    TestManagerReinitialize(Reset,TRUE)
+EndOfLoop
+
+
+' =============================================================================
+60002:FUNC:Generate and Process Challenge DLA, with Domains ( try LA Before Joining )
+SkipTestIf( !DomainSupported, !EnvelopeSupported, !LicAcqSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    If( %PKTestServerFeatureDomains% )
+        'Override the URL from the header
+        StoreStringInTestVariable( Test_URL, %PKTestServerURIDomains%  )
+        TestManagerSetRights( Play, TRUE )
+        TestManagerOpenEnvelope(4,jazzV4_AES_internal.eny)
+        TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, 1, "UseDomainCert")
+        TestSendChallenge( LICGET, 1, 2, Test_URL )
+        TestManagerProcessResponse(Dump,Dump,0,0, 2, 0x8004C605 DRM_E_SERVER_DOMAIN_REQUIRED)
+        TestProcessAdditionalData( 2, 5, REDIRECT_URL )
+        TestProcessAdditionalData( 2, CustomData, CUSTOM )
+        SetDomainID( 0 )
+        GenerateDomainJoinChallenge( 1, 0, "HelloWorld", "My Phone" )
+        TestSendChallenge( JOIN, 1, 2, Test_URL )
+        ProcessDomainJoinResponse( 2 ) = DRM_S_MORE_DATA
+        TestManagerCloseEnvelope(4)
+        TestManagerOpenEnvelope(4,jazzV4_AES_internal.eny)
+        TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, 1, "UseDomainCert")
+        TestSendChallenge( LICGET, 1, 2, Test_URL )
+        If( %PKTestServerFeatureCustomDataInResponseDomains% )
+            TestManagerProcessResponse( Dump, Dump, 0, 0, 2) = DRM_S_MORE_DATA
+        Else
+            TestManagerProcessResponse( Dump, Dump, 0, 0, 2)
+        EndIf
+        If( %PKTestServerFeatureLicenseAckDomains% )
+            TestManagerGenerateLicenseAck( 1 )
+            TestSendChallenge( LICACK, 1, 2, Test_URL )
+            If( %PKTestServerFeatureCustomDataInAckResponseDomains% )
+                TestManagerProcessLicenseAckResponse( 2 ) = DRM_S_MORE_DATA
+            Else
+                TestManagerProcessLicenseAckResponse( 2 )
+            EndIf
+        EndIf
+        TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+        TestManagerBind( 0, Dump, Dump, Use Callback function )
+        TestManagerInitializeEnvelopeRead(4)
+        TestManagerReadEnvelope(4,jazz.wma)
+        TestManagerCloseEnvelope( 4 )
+        TestManagerClose()
+        GenerateDomainLeaveChallenge( 1, 0, "HelloWorld" )
+        TestSendChallenge( LEAVE, 1, 2, Test_URL )
+        ProcessDomainLeaveResponse( 2 ) = DRM_S_MORE_DATA
+    EndIf
+EndOfLoop
+
+
+' =============================================================================
+60003:FUNC:Generate and Process Challenge DLA w/ AES, with Domains ( Join Domain before LA )
+SkipTestIf( !DomainSupported, !EnvelopeSupported, !LicAcqSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    If( %PKTestServerFeatureDomains% )
+        'Override the URL from the header
+        StoreStringInTestVariable( Test_URL, %PKTestServerURIDomains%  )
+        SetDomainID( 0 )
+        GenerateDomainJoinChallenge( 1, 0, "HelloWorld", "My Phone" )
+        TestSendChallenge( JOIN, 1, 2, Test_URL )
+        ProcessDomainJoinResponse( 2 ) = DRM_S_MORE_DATA
+        TestManagerSetRights(Play, TRUE)
+        TestManagerOpenEnvelope(4,jazzV4_AES_internal.eny)
+        TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, 1, "UseDomainCert UseAesKey")
+        TestSendChallenge( LICGET, 1, 2, Test_URL )
+        If( %PKTestServerFeatureCustomDataInResponseDomains% )
+            TestManagerProcessResponse( Dump, Dump, 0, 0, 2) = DRM_S_MORE_DATA
+        Else
+            TestManagerProcessResponse( Dump, Dump, 0, 0, 2)
+        EndIf
+        If( %PKTestServerFeatureLicenseAckDomains% )
+            TestManagerGenerateLicenseAck( 1 )
+            TestSendChallenge( LICACK,1,2, Test_URL )
+            If( %PKTestServerFeatureCustomDataInAckResponseDomains% )
+                TestManagerProcessLicenseAckResponse( 2 ) = DRM_S_MORE_DATA
+            Else
+                TestManagerProcessLicenseAckResponse( 2 )
+            EndIf
+        EndIf
+        TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+        TestManagerBind( 0, Dump, Dump, Use Callback function )
+        TestManagerInitializeEnvelopeRead(4)
+        TestManagerReadEnvelope(4,jazz.wma)
+        GenerateDomainLeaveChallenge( 1, 0, "HelloWorld" )
+        TestSendChallenge( LEAVE, 1, 2, Test_URL )
+        ProcessDomainLeaveResponse( 2 ) = DRM_S_MORE_DATA
+        TestManagerCloseEnvelope( 4 )
+        TestManagerClose()
+    EndIf
+EndOfLoop
+
+
+' =============================================================================
+60004:FUNC:Generate and Process Challenge DLA w/ AES, with Multiple Domains ( Join Domain before LA )
+SkipTestIf( !DomainSupported, !EnvelopeSupported, !LicAcqSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    If( %PKTestServerFeatureDomains% )
+        'Override the URL from the header
+        StoreStringInTestVariable( Test_URL1 , %PKTestServerURIDomains%  )
+        StoreStringInTestVariable( Test_URL2 , %PKTestServerURIDomains2%  )
+        StoreStringInTestVariable( Service_id   , AH+03juKbUGbHl1V/QIwRA== )
+        StoreStringInTestVariable( Account_id_1 , NjU0MzIxMDk4NzY1NDMyMQ== )
+        StoreStringInTestVariable( Account_id_2 , NeY1NDMyMTA5ODc2NTQzMg== )
+        SetDomainID( Domain_1, Service_id, Account_id_1 )
+        SetDomainID( Domain_2, Service_id, Account_id_2 )
+        TestManagerSetRights(Play, TRUE)
+
+        'Join Domain_1
+        GenerateDomainJoinChallenge( ChallengeBuffer, Domain_1, "HelloWorld", "My Phone" )
+        TestSendChallenge( JOIN, ChallengeBuffer, ResponseBuffer, Test_URL1 )
+        ProcessDomainJoinResponse( ResponseBuffer ) = DRM_S_MORE_DATA
+
+        'Get and use a license in Domain_1
+        TestManagerOpenEnvelope( EnvelopeBuffer,jazzV4_AES_internal.eny)
+        TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, ChallengeBuffer, "UseDomainCert UseAesKey")
+        TestSendChallenge( LICGET, ChallengeBuffer, ResponseBuffer, Test_URL1 )
+        If( %PKTestServerFeatureCustomDataInResponseDomains% )
+            TestManagerProcessResponse(Dump,Dump,0,0, ResponseBuffer) = DRM_S_MORE_DATA
+        Else
+            TestManagerProcessResponse(Dump,Dump,0,0, ResponseBuffer)
+        EndIf
+        If( %PKTestServerFeatureLicenseAckDomains% )
+            TestManagerGenerateLicenseAck( ChallengeBuffer)
+            TestSendChallenge( LICACK, ChallengeBuffer, ResponseBuffer, Test_URL1 )
+            If( %PKTestServerFeatureCustomDataInAckResponseDomains% )
+                TestManagerProcessLicenseAckResponse( ResponseBuffer ) = DRM_S_MORE_DATA
+            Else
+                TestManagerProcessLicenseAckResponse( ResponseBuffer )
+            EndIf
+        EndIf
+        TestManagerPrepareOPLCallback( 100, 100, 100, 100, 100, 0, 0, NULL, NULL, TRUE )
+        TestManagerBind( 0, Dump, Dump, Use Callback function )
+        TestManagerInitializeEnvelopeRead(EnvelopeBuffer)
+        TestManagerReadEnvelope(EnvelopeBuffer,jazz.wma)
+        TestManagerCloseEnvelope(EnvelopeBuffer)
+        TestManagerClose()
+
+        'Leave Domain_1
+        GenerateDomainLeaveChallenge( ChallengeBuffer, Domain_1, "HelloWorld" )
+        TestSendChallenge( LEAVE, ChallengeBuffer, ResponseBuffer, Test_URL1 )
+        ProcessDomainLeaveResponse( ResponseBuffer ) = DRM_S_MORE_DATA
+
+        'Join Domain_2
+        GenerateDomainJoinChallenge( ChallengeBuffer, Domain_2, "HelloWorld", "My Phone" )
+        TestSendChallenge( JOIN, ChallengeBuffer, ResponseBuffer, Test_URL2 )
+        ProcessDomainJoinResponse( ResponseBuffer ) = DRM_S_MORE_DATA
+
+        'Get and use a License in Domain_2
+        TestManagerOpenEnvelope( EnvelopeBuffer,jazzV4_AES_internal.eny)
+        TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, ChallengeBuffer, "UseDomainCert UseAesKey")
+        TestSendChallenge( LICGET, ChallengeBuffer, ResponseBuffer, Test_URL2 )
+        If( %PKTestServerFeatureCustomDataInResponseDomains% )
+            TestManagerProcessResponse( Dump, Dump, 0, 0, ResponseBuffer ) = DRM_S_MORE_DATA
+        Else
+            TestManagerProcessResponse( Dump, Dump, 0, 0, ResponseBuffer )
+        EndIf
+        If( %PKTestServerFeatureLicenseAckDomains% )
+            TestManagerGenerateLicenseAck( ChallengeBuffer )
+            TestSendChallenge( LICACK, ChallengeBuffer, ResponseBuffer, Test_URL2 )
+            If( %PKTestServerFeatureCustomDataInAckResponseDomains% )
+                TestManagerProcessLicenseAckResponse( ResponseBuffer ) = DRM_S_MORE_DATA
+            Else
+                TestManagerProcessLicenseAckResponse( ResponseBuffer )
+            EndIf
+        EndIf
+
+        TestManagerPrepareOPLCallback( 100, 100, 100, 100, 100, 0, 0, NULL, NULL, TRUE )
+        TestManagerBind( 0, Dump, Dump, Use Callback function )
+        TestManagerInitializeEnvelopeRead(EnvelopeBuffer)
+        TestManagerReadEnvelope(EnvelopeBuffer,jazz.wma)
+        TestManagerCloseEnvelope(EnvelopeBuffer)
+        TestManagerClose()
+
+        'leave Domain_2
+        GenerateDomainLeaveChallenge( ChallengeBuffer, Domain_2, "HelloWorld" )
+        TestSendChallenge( LEAVE, ChallengeBuffer, ResponseBuffer, Test_URL2 )
+        ProcessDomainLeaveResponse( ResponseBuffer ) = DRM_S_MORE_DATA
+
+        'rejoin Domain_1 and try to use the content
+        GenerateDomainJoinChallenge( ChallengeBuffer, Domain_1, "HelloWorld", "My Phone" )
+        TestSendChallenge( JOIN, ChallengeBuffer, ResponseBuffer, Test_URL1 )
+        ProcessDomainJoinResponse( ResponseBuffer ) = DRM_S_MORE_DATA
+        TestManagerOpenEnvelope( EnvelopeBuffer,jazzV4_AES_internal.eny)
+        TestManagerPrepareOPLCallback( 100, 100, 100, 100, 100, 0, 0, NULL, NULL, TRUE )
+        TestManagerBind( 0, Dump, Dump, Use Callback function )
+        TestManagerInitializeEnvelopeRead(EnvelopeBuffer)
+        TestManagerReadEnvelope(EnvelopeBuffer,jazz.wma)
+        TestManagerCloseEnvelope(EnvelopeBuffer)
+        TestManagerClose()
+    EndIf
+EndOfLoop
+
+
+' =============================================================================
+60005:FUNC:Generate and Process Challenge DLA w/ AES, with Domains ( Join Domain before LA, Domain Expired )
+SkipTestIf( !DomainSupported, !EnvelopeSupported, !LicAcqSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    If( %PKTestServerFeatureDomains% )
+        'Override the URL from the header
+        StoreStringInTestVariable( Test_URL , %PKTestServerURIDomains%  )
+        StoreStringInTestVariable( Test_URL_Expired , %PKTestServerURIDomainsExpired%  )
+        SetDomainID( 0 )
+        GenerateDomainJoinChallenge( 1, 0, "HelloWorld", "My Phone" )
+        TestSendChallenge( JOIN, 1, 2, Test_URL )
+        ProcessDomainJoinResponse( 2 ) = DRM_S_MORE_DATA
+        TestManagerSetRights(Play, TRUE)
+        TestManagerOpenEnvelope(4,jazzV4_AES_internal.eny)
+        TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, 1, "UseDomainCert UseAesKey DomainCertExpired")
+        TestSendChallenge( LICGET, 1, 2, Test_URL_Expired )
+        TestManagerProcessResponse(Dump,Dump,0,0, 2, 0x8004C606 DRM_E_SERVER_RENEW_DOMAIN)
+        If( %PKTestServerFeatureDomainsExpiredData% )
+            TestProcessAdditionalData( 2, 7, REDIRECT_URL )
+            TestProcessAdditionalData( 2, 5, SERVICE_ID )
+            TestProcessAdditionalData( 2, 6, ACCOUNT_ID )
+        Else
+            TestProcessAdditionalData( 2, 7, REDIRECT_URL )=DRM_E_SOAPXML_DATA_NOT_FOUND
+            TestProcessAdditionalData( 2, 5, SERVICE_ID )=DRM_E_SOAPXML_DATA_NOT_FOUND
+            TestProcessAdditionalData( 2, 6, ACCOUNT_ID )=DRM_E_SOAPXML_DATA_NOT_FOUND
+        EndIf
+
+        'for now don't use the returned url and service/account IDs
+        'SetDomainID( 0, 5, 6 )
+        GenerateDomainJoinChallenge( 1, 0, "HelloWorld WellKnownRevisionExpired", "My Phone" )
+        TestSendChallenge( JOIN, 1, 2, Test_URL )
+        ProcessDomainJoinResponse( 2 ) = DRM_S_MORE_DATA
+
+        TestManagerCloseEnvelope(4)
+        TestManagerOpenEnvelope(4,jazzV4_AES_internal.eny)
+        TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, 1, "UseDomainCert UseAesKey")
+        TestSendChallenge( LICGET, 1, 2, Test_URL )
+        If( %PKTestServerFeatureCustomDataInResponseDomains% )
+            TestManagerProcessResponse( Dump, Dump, 0, 0, 2) = DRM_S_MORE_DATA
+        Else
+            TestManagerProcessResponse( Dump, Dump, 0, 0, 2)
+        EndIf
+        If( %PKTestServerFeatureLicenseAckDomains% )
+            TestManagerGenerateLicenseAck( 1 )
+            TestSendChallenge( LICACK, 1, 2, Test_URL )
+            If( %PKTestServerFeatureCustomDataInAckResponseDomains% )
+                TestManagerProcessLicenseAckResponse( 2 ) = DRM_S_MORE_DATA
+            Else
+                TestManagerProcessLicenseAckResponse( 2 )
+            EndIf
+        EndIf
+        TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+        TestManagerBind( 0, Dump, Dump, Use Callback function )
+        TestManagerInitializeEnvelopeRead( 4 )
+        TestManagerReadEnvelope( 4, jazz.wma )
+        TestManagerCloseEnvelope( 4 )
+        TestManagerClose()
+        GenerateDomainLeaveChallenge( 1, 0, "HelloWorld" )
+        TestSendChallenge( LEAVE, 1, 2, Test_URL )
+        ProcessDomainLeaveResponse( 2 ) = DRM_S_MORE_DATA
+    EndIf
+EndOfLoop
+
+
+' =============================================================================
+60006:FUNC:Generate and Process Challenge DLA w/ AES, with Domains and chained license ( Join Domain before LA )
+SkipTestIf( !DomainSupported, !EnvelopeSupported, !LicAcqSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    If( %PKTestServerFeatureDomains% )
+        'Override the URL from the header
+        StoreStringInTestVariable( Test_URL , %PKTestServerURIDomains%  )
+        SetDomainID( 0 )
+        GenerateDomainJoinChallenge( 1, 0, "HelloWorld", "My Phone" )
+        TestSendChallenge( JOIN, 1, 2, Test_URL )
+        ProcessDomainJoinResponse( 2 ) = DRM_S_MORE_DATA
+        TestManagerSetRights(Play, TRUE)
+        TestManagerOpenEnvelope(4,jazzV4_AES_internal.eny)
+        TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, 1, "UseDomainCert UseAesKey UseChainedLicense")
+        TestSendChallenge( LICGET, 1, 2, Test_URL )
+        If( %PKTestServerFeatureCustomDataInResponseDomains% )
+            TestManagerProcessResponse( Dump, Dump, 0, 0, 2) = DRM_S_MORE_DATA
+        Else
+            TestManagerProcessResponse( Dump, Dump, 0, 0, 2)
+        EndIf
+        If( %PKTestServerFeatureLicenseAckDomains% )
+            TestManagerGenerateLicenseAck( 1 )
+            TestSendChallenge( LICACK,1,2, Test_URL )
+            If( %PKTestServerFeatureCustomDataInAckResponseDomains% )
+                TestManagerProcessLicenseAckResponse( 2 ) = DRM_S_MORE_DATA
+            Else
+                TestManagerProcessLicenseAckResponse( 2 )
+            EndIf
+        EndIf
+        TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+        TestManagerBind( 0, Dump, Dump, Use Callback function )
+        TestManagerInitializeEnvelopeRead( 4 )
+        TestManagerReadEnvelope( 4, jazz.wma )
+        TestManagerCloseEnvelope( 4 )
+        TestManagerClose()
+        GenerateDomainLeaveChallenge( 1, 0, "HelloWorld" )
+        TestSendChallenge( LEAVE, 1, 2, Test_URL )
+        ProcessDomainLeaveResponse( 2 ) = 2 ( DRM_S_MORE_DATA )
+    EndIf
+EndOfLoop
+
+
+' =============================================================================
+60007:FUNC:Acquire over DLA and use extensible policy license, Play right
+SkipTestIf( !EnvelopeSupported, !LicAcqSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    'Override the URL from the header
+    StoreStringInTestVariable( Test_URL, %PKTestServerURI% )
+    TestManagerSetRights(Play, TRUE)
+    TestManagerOpenEnvelope(4,jazzV4_AES_internal.eny)
+    TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, 1, "UseExtensiblePolicy UseAesKey")
+    TestSendChallenge( LICGET, 1, 2, Test_URL )
+    If( %PKTestServerFeatureCustomDataInResponse% )
+        TestManagerProcessResponse( Dump, Dump, 0, 0, 2) = DRM_S_MORE_DATA
+    Else
+        TestManagerProcessResponse( Dump, Dump, 0, 0, 2)
+    EndIf
+    If( %PKTestServerFeatureLicenseAck% )
+        TestManagerGenerateLicenseAck( 1 )
+        TestSendChallenge( LICACK, 1, 2, Test_URL )
+        If( %PKTestServerFeatureCustomDataInAckResponse% )
+            TestManagerProcessLicenseAckResponse( 2 ) = DRM_S_MORE_DATA
+        Else
+            TestManagerProcessLicenseAckResponse( 2 )
+        EndIf
+    EndIf
+    TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+    'Try to Bind to the Play right
+    TestManagerBind( 0, Dump, Dump, Use Callback function )
+    TestManagerInitializeEnvelopeRead(4)
+    TestManagerReadEnvelope(4,jazz.wma)
+    TestManagerCloseEnvelope( 4 )
+    TestManagerClose()
+EndOfLoop
+
+
+' =============================================================================
+60008:FUNC:Acquire over DLA and use extensible policy license, PlaylistBurn right
+SkipTestIf( !EnvelopeSupported, !LicAcqSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    'Override the URL from the header
+    StoreStringInTestVariable( Test_URL , %PKTestServerURI% )
+    TestManagerSetRights( PlaylistBurn, TRUE )
+    TestManagerOpenEnvelope(4,jazzV4_AES_internal.eny)
+    TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, 1, "UseExtensiblePolicy UseAesKey")
+    TestSendChallenge( LICGET, 1, 2, Test_URL )
+    If( %PKTestServerFeatureCustomDataInResponse% )
+        TestManagerProcessResponse( Dump, Dump, 0, 0, 2) = DRM_S_MORE_DATA
+    Else
+        TestManagerProcessResponse( Dump, Dump, 0, 0, 2)
+    EndIf
+    If( %PKTestServerFeatureLicenseAck% )
+        TestManagerGenerateLicenseAck( 1 )
+        TestSendChallenge( LICACK, 1, 2, Test_URL )
+        If( %PKTestServerFeatureCustomDataInAckResponse% )
+            TestManagerProcessLicenseAckResponse( 2 ) = DRM_S_MORE_DATA
+        Else
+            TestManagerProcessLicenseAckResponse( 2 )
+        EndIf
+    EndIf
+    TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+    'Current settings on server have no rights for playlistburn
+    TestManagerBind( 0, Dump, Dump, Use Callback function ) = DRM_E_RIGHTS_NOT_AVAILABLE
+    TestManagerCloseEnvelope(4)
+EndOfLoop
+
+
+' =============================================================================
+60009:FUNC:Set V4 header in context, create challenge, override URL in header, process response, and bind
+SkipTestIf( !LicAcqSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    'Override the URL from the header
+    StoreStringInTestVariable( Test_URL , %PKTestServerURI% )
+    TestManagerSetRights(Play, TRUE)
+    TestManagerSetHeader(NORMAL, V4Header.xml, UTF-16, NULL, V4)
+    TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0, NULL, NULL, NULL, NULL, NULL, 0, 2 Store Challenge, 1, "UseAesKey")
+    TestSendChallenge( LICGET, 1, 2, Test_URL )
+    If( %PKTestServerFeatureCustomDataInResponse% )
+        TestManagerProcessResponse( Dump, Dump, 0, 0, 2) = DRM_S_MORE_DATA
+    Else
+        TestManagerProcessResponse( Dump, Dump, 0, 0, 2)
+    EndIf
+    If( %PKTestServerFeatureLicenseAck% )
+        TestManagerGenerateLicenseAck( 1 )
+        TestSendChallenge( LICACK, 1, 2, Test_URL )
+        If( %PKTestServerFeatureCustomDataInAckResponse% )
+            TestManagerProcessLicenseAckResponse( 2 ) = DRM_S_MORE_DATA
+        Else
+            TestManagerProcessLicenseAckResponse( 2 )
+        EndIf
+    EndIf
+    TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+    TestManagerBind( 0, Dump, Dump, Use Callback function )
+    TestClearHeader
+    TestManagerClose()
+EndOfLoop
+
+
+' =============================================================================
+60010:FUNC:Set V4 header in context, create challenge, send challenge to URL from header, process response, and bind
+SkipTestIf( !LicAcqSupported )
+' There is no looping for this test, as the LA URL intentionally comes from the header.
+TestManagerSetRights(Play)
+TestManagerSetHeader(NORMAL, V4Header2.xml, UTF-16, NULL, V4)
+TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0, NULL, NULL, NULL, NULL, NULL, 0, 2 Store Challenge, 1, "UseAesKey")
+TestSendChallenge( LICGET, 1, 2)
+TestManagerProcessResponse( Dump, Dump, 0, 0, 2 ) = DRM_S_MORE_DATA
+TestManagerGenerateLicenseAck( 1 )
+TestSendChallenge( LICACK, 1, 2, NULL )
+TestManagerProcessLicenseAckResponse( 2 )
+TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+TestManagerBind( 0, Dump, Dump, Use Callback function )
+TestManagerClose()
+
+
+' =============================================================================
+60011:FUNC:Generate and Process Challenge DLA w/ Silverlight License
+SkipTestIf( !EnvelopeSupported, !LicAcqSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    If( %PKTestServerFeatureSilverlight% )
+        'Override the URL from the header
+        StoreStringInTestVariable( Test_URL, %PKTestServerURISimpleNonPersist% )
+        TestManagerSetRights(Play, TRUE)
+        TestManagerOpenEnvelope(EnvelopeBuffer,jazzV4_AES_internal.eny)
+        TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, ChallengeBuffer, "UseSilverlightLicense UseAesKey")
+        TestSendChallenge( LICGET, ChallengeBuffer, ResponseBuffer, Test_URL )
+        If( %PKTestServerFeatureCustomDataInResponseSilverlight% )
+            TestManagerProcessResponse( Dump, Dump, 0, 0, ResponseBuffer ) = DRM_S_MORE_DATA
+        Else
+            TestManagerProcessResponse( Dump, Dump, 0, 0, ResponseBuffer )
+        EndIf
+        TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+        TestManagerBind( 0, Dump, Dump, Use Callback function )
+        TestManagerInitializeEnvelopeRead(EnvelopeBuffer)
+        TestManagerReadEnvelope(EnvelopeBuffer,jazz.wma)
+        TestManagerCloseEnvelope(EnvelopeBuffer)
+        TestManagerClose()
+    EndIf
+EndOfLoop
+
+
+' =============================================================================
+60012:FUNC:Test special characters used in custom data for DLA.
+SkipTestIf( !EnvelopeSupported, !LicAcqSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    'Override the URL from the header
+    StoreStringInTestVariable( Test_URL, %PKTestServerURI% )
+    TestManagerSetRights(Play, TRUE)
+    TestManagerOpenEnvelope(EnvelopeBuffer,jazzV4_AES_internal.eny)
+    TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,6, ChallengeBuffer, "\"&<>'   (1)'\\t'  (2)'\\r\\n' (3)'\\r' hello\"&<>' (4)'\\r\\r' (5)'\\n' ")
+    TestSendChallenge( LICGET, ChallengeBuffer, ResponseBuffer, Test_URL )
+    If( %PKTestServerFeatureCustomDataInResponse% )
+        TestManagerProcessResponse( Dump, Dump, 0, 0, ResponseBuffer ) = DRM_S_MORE_DATA
+    Else
+        TestManagerProcessResponse( Dump, Dump, 0, 0, ResponseBuffer )
+    EndIf
+    If( %PKTestServerFeatureLicenseAck% )
+        TestManagerGenerateLicenseAck( ChallengeBuffer )
+        TestSendChallenge( LICACK, ChallengeBuffer, ResponseBuffer, Test_URL )
+        If( %PKTestServerFeatureCustomDataInAckResponse% )
+            TestManagerProcessLicenseAckResponse( ResponseBuffer ) = DRM_S_MORE_DATA
+        Else
+            TestManagerProcessLicenseAckResponse( ResponseBuffer )
+        EndIf
+    EndIf
+    TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+    TestManagerBind( 0, Dump, Dump, Use Callback function )
+    TestManagerInitializeEnvelopeRead(EnvelopeBuffer)
+    TestManagerReadEnvelope(EnvelopeBuffer,jazz.wma)
+    TestManagerCloseEnvelope(EnvelopeBuffer)
+    TestManagerClose()
+EndOfLoop
+
+
+' =============================================================================
+60013:FUNC:Opt-in signature verification with domains
+SkipTestIf( !DomainSupported, !EnvelopeSupported, !LicAcqSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    If( %PKTestServerFeatureDomains% )
+        'Override the URL from the header
+        StoreStringInTestVariable( Test_URL, %PKTestServerURIDomains% )
+        SetDomainID( 0 )
+        GenerateDomainJoinChallenge( 1, 0, "HelloWorld", "My Phone" )
+        TestSendChallenge( JOIN, 1, 2, Test_URL )
+        ProcessDomainJoinResponse( 2, NULL, 0 ) = 2 ( DRM_S_MORE_DATA )
+        TestManagerSetRights(Play, TRUE)
+        TestManagerOpenEnvelope(4,jazzV4_AES_internal.eny)
+        TestManagerGenerateChallenge(Dump,NULL,0,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, 1, "UseDomainCert UseAesKey")
+        TestSendChallenge( LICGET, 1, 2, Test_URL )
+        If( %PKTestServerFeatureCustomDataInResponseDomains% )
+            TestManagerProcessResponse( Dump, Dump, 0, 0, 2 ) = DRM_S_MORE_DATA
+        Else
+            TestManagerProcessResponse( Dump, Dump, 0, 0, 2 )
+        EndIf
+        If( %PKTestServerFeatureLicenseAckDomains% )
+            TestManagerGenerateLicenseAck( 1 )
+            TestSendChallenge( LICACK,1,2, Test_URL )
+            If( %PKTestServerFeatureCustomDataInAckResponseDomains% )
+                TestManagerProcessLicenseAckResponse( 2 ) = DRM_S_MORE_DATA
+            Else
+                TestManagerProcessLicenseAckResponse( 2 )
+            EndIf
+        EndIf
+        TestManagerPrepareOPLCallback(100,100,100,100,100,0,0)
+        TestManagerBind( 0, Dump, Dump, Use Callback function )
+        TestManagerInitializeEnvelopeRead(4)
+        TestManagerReadEnvelope(4,jazz.wma)
+        TestManagerCloseEnvelope(4)
+        TestManagerClose()
+        GenerateDomainLeaveChallenge( 1, 0, "HelloWorld" )
+        TestSendChallenge( LEAVE, 1, 2, Test_URL )
+        ProcessDomainLeaveResponse( 2 ) = 2 ( DRM_S_MORE_DATA )
+    EndIf
+EndOfLoop
+
+
+' =============================================================================
+60014:FUNC:Expired enrollment cert of license server shall result in rejected domain join response
+SkipTestIf(!DomainSupported)
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    If( %PKTestServerFeatureDomains% )
+        'Override the URL from the header
+        StoreStringInTestVariable( Test_URL , %PKTestServerURIDomains% )
+        SetDomainID( 0 )
+        GenerateDomainJoinChallenge( 1, 0, "HelloWorld", "My Phone" )
+        TestSendChallenge( JOIN, 1, 2, Test_URL )
+        ProcessDomainJoinResponse( 2, NULL, 0 ) = 2 ( DRM_S_MORE_DATA )
+        ' roll clock forward by 2 years
+        Test_ChangeTimeSeconds( 63072000 )
+        ProcessDomainJoinResponse( 2, NULL, 1 )=DRM_E_INVALID_DOMAIN_JOIN_RESPONSE_SIGNATURE 
+        ProcessDomainJoinResponse( 2, NULL, 0 )=DRM_E_INVALID_DOMAIN_JOIN_RESPONSE_SIGNATURE
+        ProcessDomainJoinResponse( 2, NULL, 2 )=DRM_E_INVALIDARG
+        ' roll clock back to current time
+        Test_ChangeTimeSeconds( -63072000 )
+    EndIf
+EndOfLoop
+
+
+' =============================================================================
+60015:FUNC:Use empty v4.1 header to generate license acquistion challenge
+SkipTestIf( !LicAcqSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ForEachItemInFile( servers.xml )
+    'Override the URL from the header
+    StoreStringInTestVariable( Test_URL, %PKTestServerURIKid% )
+    TestManagerSetRights(Play, TRUE)
+    TestManagerSetV41Header( "WRMHeaderString", 0 )=DRM_E_INVALIDARG
+    TestManagerSetV41Header( NULL, 10 )=DRM_E_INVALIDARG
+    TestManagerSetV41Header( NULL, 0 )
+    TestManagerGenerateChallenge(Dump,NULL,NULL,NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,0,2, ChallengeBuffer, "<RightsPool><LicenseRights KeyId=\"Gxb+VIuhg0SPHiJJG8UzFA==\"><Play /></LicenseRights></RightsPool>")
+    TestSendChallenge( LICGET, ChallengeBuffer, ResponseBuffer, Test_URL )
+    If( %PKTestServerFeatureSupportEmptyV41Header% )
+        TestManagerProcessResponse(Dump,Dump,0,0, ResponseBuffer)
+    Else
+        If( %PKTestServerFeatureEmptyV41HeaderErrorLegacy% )
+            TestManagerProcessResponse(Dump,Dump,0,0, ResponseBuffer) = DRM_E_SERVER_INVALID_MESSAGE
+        Else
+            TestManagerProcessResponse(Dump,Dump,0,0, ResponseBuffer) = DRM_E_SERVER_INTERNAL_ERROR
+        EndIf
+    EndIf
+    TestClearHeader()
+EndOfLoop
+
+' =============================================================================
+60017:BVT:Verify that a license response cannot be replayed
+SkipTestIf( !LicAcqSupported, !NetIOSupported )
+StoreStringInTestVariable( LICENSE_URL_VAR_60017_A, "http://test.playready.microsoft.com/directtaps/svc/pr42/rightsmanager.asmx?cfg=(kid:22345678-1234-1234-1234-123456789ABC,per:true)" )
+TestManagerSetRights( Play )
+TestManagerSetHeader( shared, V4Header.xml, UTF-16, NULL, V4 )
+TestManagerGenerateChallenge( shared, NULL, 0, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, 0, 2, LICENSE_CHALLENGE_VAR_60017_A )
+TestSendChallenge( LICGET, LICENSE_CHALLENGE_VAR_60017_A, LICENSE_RESPONSE_VAR_60017_A, LICENSE_URL_VAR_60017_A )
+
+' Response processing modifies the response so make copies
+CopyTestVariable( LICENSE_RESPONSE_VAR_60017_A, LICENSE_RESPONSE_VAR_60017_B )
+CopyTestVariable( LICENSE_RESPONSE_VAR_60017_A, LICENSE_RESPONSE_VAR_60017_C )
+TestManagerProcessResponse( ignored, ignored, 0, 0, LICENSE_RESPONSE_VAR_60017_A )
+
+' Processing the response a second time fails
+TestManagerProcessResponse( ignored, ignored, 0, 0, LICENSE_RESPONSE_VAR_60017_B )=DRM_E_INVALID_LICENSE_RESPONSE_ID
+
+' Wipe the HDS
+TestManagerReinitialize( AppContext, TRUE, TRUE )
+TestManagerSetHeader( shared, V4Header.xml, UTF-16, NULL, V4 )
+TestManagerGenerateChallenge( shared, NULL, 0, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, 0, 2, LICENSE_CHALLENGE_VAR_60017_B )
+
+' Processing the response a second time still fails
+TestManagerProcessResponse( ignored, ignored, 0, 0, LICENSE_RESPONSE_VAR_60017_C )=DRM_E_INVALID_LICENSE_RESPONSE_ID
+
+' =============================================================================
+60016:BVT:Extensively validate Drm_Reader_DecryptMultipleOpaque E2E using both CTR and CBC licenses
+SkipTestIf( !DeviceAssetsSupported, !LicAcqSupported, !NetIOSupported )
+TestManagerSetRights( Play )
+TestManagerSetHeader( SharedAppContext, v4_3_2kid_cbc.xml )
+StoreStringInTestVariable( LICENSE_URL_VAR, "http://test.playready.microsoft.com/directtaps/svc/pr42/rightsmanager.asmx?cfg=(kid:Ik3MZwSoSU6VmMielYwnUg==,per:true),(kid:SIpVQedab0qKACmFUZP4Og==,ckt:AES128BitCBC,per:true)" )
+TestManagerGenerateChallenge( SharedAppContext, NULL, 0, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, 0, 2, LICENSE_CHALLENGE_VAR, NULL, NULL, NULL )
+TestSendChallenge( LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR )
+TestManagerProcessResponse( ignored, ignored, 0, 0, LICENSE_RESPONSE_VAR )
+TestManagerSetHeader( SharedAppContext, NULL, BINARY, NULL, SELECT_KID, NULL, Ik3MZwSoSU6VmMielYwnUg== )
+TestManagerBind( 0x10 save decrypt context, SharedAppContext, DECRYPTOR_FOR_KID_1 )
+TestManagerSetHeader( SharedAppContext, NULL, BINARY, NULL, SELECT_KID, NULL, SIpVQedab0qKACmFUZP4Og== )
+TestManagerBind( 0x10 save decrypt context, SharedAppContext, DECRYPTOR_FOR_KID_2 )
+
+' AES128CTR, 8 byte IVs, Single region, single region mapping, no striping
+TestManagerDecryptOpaque( 0x0, Ik3MZwSoSU6VmMielYwnUg==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_1, 0;0x287 )
+
+' AES128CTR, 8 byte IVs, Single region, multiple region mappings (5 pairs), no striping
+TestManagerDecryptOpaque( 0x0, Ik3MZwSoSU6VmMielYwnUg==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_1, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375 )
+
+' AES128CTR, 8 byte IVs, Single region, single region mapping, striping (90% clear 1/9)
+TestManagerDecryptOpaque( 0x0, Ik3MZwSoSU6VmMielYwnUg==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_1, 0;0x287, NULL, 1;9 )
+
+' AES128CTR, 8 byte IVs, Single region, multiple region mappings (5 pairs), striping (80% clear 2/8)
+TestManagerDecryptOpaque( 0x0, Ik3MZwSoSU6VmMielYwnUg==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_1, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375, NULL, 2;8 )
+
+' AES128CTR, 8 byte IVs, Multiple regions (2 regions - 3 mappings and 2 mappings), multiple region mappings (5 pairs), no striping
+TestManagerDecryptOpaque( 0x0, Ik3MZwSoSU6VmMielYwnUg==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_1, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375, 3;2 )
+
+' AES128CTR, 8 byte IVs, Multiple regions (2 regions - 3 mappings and 2 mappings), multiple region mappings (5 pairs), striping (40% clear 12/8)
+TestManagerDecryptOpaque( 0x0, Ik3MZwSoSU6VmMielYwnUg==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_1, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375, 3;2, 12;8 )
+
+' AES128CTR, 16 byte IVs, Single region, single region mapping, no striping
+TestManagerDecryptOpaque( 0x2, Ik3MZwSoSU6VmMielYwnUg==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_1, 0;0x287 )
+
+' AES128CTR, 16 byte IVs, Single region, multiple region mappings (5 pairs), no striping
+TestManagerDecryptOpaque( 0x2, Ik3MZwSoSU6VmMielYwnUg==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_1, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375 )
+
+' AES128CTR, 16 byte IVs, Single region, single region mapping, striping (90% clear 1/9)
+TestManagerDecryptOpaque( 0x2, Ik3MZwSoSU6VmMielYwnUg==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_1, 0;0x287, NULL, 1;9 )
+
+' AES128CTR, 16 byte IVs, Single region, multiple region mappings (5 pairs), striping (80% clear 2/8)
+TestManagerDecryptOpaque( 0x2, Ik3MZwSoSU6VmMielYwnUg==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_1, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375, NULL, 2;8 )
+
+' AES128CTR, 16 byte IVs, Multiple regions (2 regions - 3 mappings and 2 mappings), multiple region mappings (5 pairs), no striping
+TestManagerDecryptOpaque( 0x2, Ik3MZwSoSU6VmMielYwnUg==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_1, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375, 3;2 )
+
+' AES128CTR, 16 byte IVs, Multiple regions (2 regions - 3 mappings and 2 mappings), multiple region mappings (5 pairs), striping (40% clear 12/8)
+TestManagerDecryptOpaque( 0x2, Ik3MZwSoSU6VmMielYwnUg==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_1, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375, 3;2, 12;8 )
+
+
+' AES128CBC, 8 byte IVs, Single region, single region mapping, no striping
+TestManagerDecryptOpaque( 0x1, SIpVQedab0qKACmFUZP4Og==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_2, 0;0x287 )
+
+' AES128CBC, 8 byte IVs, Single region, multiple region mappings (5 pairs), no striping
+TestManagerDecryptOpaque( 0x1, SIpVQedab0qKACmFUZP4Og==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_2, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375 )
+
+' AES128CBC, 8 byte IVs, Single region, single region mapping, striping (90% clear 1/9)
+TestManagerDecryptOpaque( 0x1, SIpVQedab0qKACmFUZP4Og==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_2, 0;0x287, NULL, 1;9 )
+
+' AES128CBC, 8 byte IVs, Single region, multiple region mappings (5 pairs), striping (80% clear 2/8)
+TestManagerDecryptOpaque( 0x1, SIpVQedab0qKACmFUZP4Og==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_2, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375, NULL, 2;8 )
+
+' AES128CBC, 8 byte IVs, Multiple regions (2 regions - 3 mappings and 2 mappings), multiple region mappings (5 pairs), no striping
+TestManagerDecryptOpaque( 0x1, SIpVQedab0qKACmFUZP4Og==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_2, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375, 3;2 )
+
+' AES128CBC, 8 byte IVs, Multiple regions (2 regions - 3 mappings and 2 mappings), multiple region mappings (5 pairs), striping (40% clear 12/8)
+TestManagerDecryptOpaque( 0x1, SIpVQedab0qKACmFUZP4Og==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_2, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375, 3;2, 12;8 )
+
+' AES128CBC, 16 byte IVs, Single region, single region mapping, no striping
+TestManagerDecryptOpaque( 0x3, SIpVQedab0qKACmFUZP4Og==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_2, 0;0x287 )
+
+' AES128CBC, 16 byte IVs, Single region, multiple region mappings (5 pairs), no striping
+TestManagerDecryptOpaque( 0x3, SIpVQedab0qKACmFUZP4Og==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_2, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375 )
+
+' AES128CBC, 16 byte IVs, Single region, single region mapping, striping (90% clear 1/9)
+TestManagerDecryptOpaque( 0x3, SIpVQedab0qKACmFUZP4Og==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_2, 0;0x287, NULL, 1;9 )
+
+' AES128CBC, 16 byte IVs, Single region, multiple region mappings (5 pairs), striping (80% clear 2/8)
+TestManagerDecryptOpaque( 0x3, SIpVQedab0qKACmFUZP4Og==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_2, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375, NULL, 2;8 )
+
+' AES128CBC, 16 byte IVs, Multiple regions (2 regions - 3 mappings and 2 mappings), multiple region mappings (5 pairs), no striping
+TestManagerDecryptOpaque( 0x3, SIpVQedab0qKACmFUZP4Og==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_2, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375, 3;2 )
+
+' AES128CBC, 16 byte IVs, Multiple regions (2 regions - 3 mappings and 2 mappings), multiple region mappings (5 pairs), striping (40% clear 12/8)
+TestManagerDecryptOpaque( 0x3, SIpVQedab0qKACmFUZP4Og==, XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I, DECRYPTOR_FOR_KID_2, 0x10;0x20;0x0;0x147;0x12;0x33;0x15;0x0;0x7;0x375, 3;2, 12;8 )
+
+' =============================================================================
+60018:FUNC:Verify that an advanced secure stop challenge signature can be created if the TEE supports it
+SkipTestIf( !DeviceAssetsSupported, !ESTSupported, !LicAcqSupported, !SecureStopSupported )
+TestCopyFileIfExists( servers_internal.xml, servers.xml )
+ReadFileToTestVariable( SECURE_STOP_CERTIFICATE_VAR, "files\\playreadymetercert_publictesthandler.dat" )
+TestManagerSetRights( Play )
+
+ForEachItemInFile( servers.xml )
+    If( %PKTestServerFeatureSecureStop% )
+        StoreStringInTestVariable( RMSDK_URL_VAR, %PKTestServerURISecureStop% )
+
+        TestManagerSetHeader( NORMAL, V4Header3.xml, UTF-16, NULL, V4 )
+
+        TestManagerGenerateChallenge( Dump, NULL, 0, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, 0, 2, LIC_CHALLENGE_VAR, "UseAesKey" )
+
+        TestManagerParseNonceTokenFromChallenge( LIC_CHALLENGE_VAR, SESSION_ID_VAR )
+        TestSendChallenge( LICGET, LIC_CHALLENGE_VAR, LIC_RESPONSE_VAR, RMSDK_URL_VAR )
+        TestManagerProcessResponse( Dump, Dump, 0, 0, LIC_RESPONSE_VAR )
+
+        TestManagerBind( 16, Dump, DECRYPTOR_VAR, NULL )
+        TestManagerEncrypt( AES CipherType, 1048570, wp5QSvEGDxkZqGjiUdX2Mw== )
+        TestManagerDecrypt( DECRYPTOR_VAR, 1048570, NORMAL pbData, 0 MisAlignmentBytes, NORMAL )
+        TestManagerEncrypt( AES CipherType, 20, wp5QSvEGDxkZqGjiUdX2Mw== )
+        TestManagerDecrypt( DECRYPTOR_VAR, 20, NORMAL pbData, 0 MisAlignmentBytes, NORMAL )
+        TestManagerClose( DECRYPTOR_VAR )
+
+        TestManagerGenerateSecureStopChallenge( SECURESTOP_CHALLENGE_VAR, SESSION_ID_VAR, SECURE_STOP_CERTIFICATE_VAR )
+        TestSendChallenge( SECURESTOP_POST, SECURESTOP_CHALLENGE_VAR, SECURESTOP_RESPONSE_VAR, RMSDK_URL_VAR )
+        TestManageSecureStopProcessResponse( SESSION_ID_VAR, SECURESTOP_RESPONSE_VAR, SECURE_STOP_CERTIFICATE_VAR, %PKTestServerFeatureSecureStop2% )
+
+        TestManagerClose()
+        TestManagerReinitialize( AppContext, TRUE, TRUE )
+    EndIf
+EndOfLoop
+

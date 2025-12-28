@@ -1,0 +1,27 @@
+<WRMHEADER version="4.2.0.0">
+    <DATA>
+        <LA_URL>http://www.contoso.com/licenseacq.asp</LA_URL>
+        <LUI_URL>http://www.contoso.com/licenseuiacq.asp</LUI_URL>
+        <DS_ID>AH+03juKbUGbHl1V/QIwRA==</DS_ID>
+        <CID>188</CID>
+        <PROTECTINFO>
+            <KIDS> 
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhIw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhJA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhJQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhJg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhJw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhKA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhKQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhKg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhKw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhLA=="></KID>
+                <KID ALGID="AESCTR" VALUE="q4nloyNny0+cXV4jlSR38Q=="></KID>
+            </KIDS>
+        </PROTECTINFO>
+        <DECRYPTORSETUP>ONDEMAND</DECRYPTORSETUP>
+        <NAME>V4Indiv22.wma</NAME>
+        <OWNER>V4SRV</OWNER>
+        <SECURITYVERSION>2.2</SECURITYVERSION>
+    </DATA>
+</WRMHEADER>

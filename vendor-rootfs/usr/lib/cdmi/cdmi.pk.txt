@@ -1,0 +1,1641 @@
+14000:BVT: Use CDMI and verify we can successfully parse a variety of valid Jsons
+Test_CDMIIMPL_ParseInitDataKeyIdsJson(GoodJsonList)
+
+'------------------------------------------------------------------------------
+
+14001:BVT:Use CDMI and verify we correctly fail to parse a variety of invalid Jsons
+Test_CDMIIMPL_ParseInitDataKeyIdsJson(CorruptedGoodJsonList)
+
+'------------------------------------------------------------------------------
+
+14002:BVT:Use CDMI to run most success scenarios via XML file including license acquisition, decrypt, remove, load, secure stop, record of license deletion
+ForEachItemInFile( cdmilacq.xml )
+
+    ' Only run the scenario if it's enabled
+    If( %CDMI_ENABLED% )
+
+    ' Only run the scenario if secure stop is supported OR secure stop is NOT required
+    If( SecureStopSupported, %CDMI_SS_NOT_REQUIRED% )
+
+    ' Only run the scenario if secure delete is supported OR secure delete is NOT required
+    If( SecureDeleteSupported, %CDMI_SD_NOT_REQUIRED% )
+
+        Test_CDMIIMPL_LogXmlScenario(%CDMI_XML_SCENARIO%)
+
+        Test_CDMI_CreateMediaKeySystemAccess(%CDMI_ALLOWED_SESSION_TYPES%,NULL,NULL,NULL,NULL,TRUE)
+        Test_CDMI_CreateMediaKeys
+
+        ' Once MediaKeys is created, MediaKeySystemAccess should not be required
+        Test_CDMI_DestroyMediaKeySystemAccess
+
+        If( %CDMI_CALL_SET_CERTIFICATE% )
+            ' Set the well-known server certificate
+            Test_CDMI_SetServerCertificate
+        EndIf
+
+        ' Create a fresh session
+        Test_CDMI_CreateMediaKeySession(%CDMI_SESSION_TYPE%)
+
+        ' Initialize all three callbacks
+        Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+
+        ' Generate lacq challenge
+        StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+        Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+        CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+
+        ' Save the session's ID in a variable we can reference later
+        Test_CDMI_GetSessionId(SESSION_ID_VAR)
+
+        ' Set lacq URL to use
+        StoreStringInTestVariable(LICENSE_URL_VAR, %CDMI_LACQ_URL%)
+
+        ' Send lacq challenge to server and receive lacq response
+        TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR)
+		
+        ' Process lacq response, verify that OnKeyStatusChanged was called
+        StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+        Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+        CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+        Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 1 DRM_CDMI_KEY_STATUS_PENDING, TRUE, NULL, NULL, NULL, NULL, TRUE)
+
+        ' Verify expiration and key status
+        StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+        Test_CDMI_GetExpiration(%CDMI_EXPIRATION_HIGH%, %CDMI_EXPIRATION_LOW%)
+        CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+        Test_CDMI_GetMediaKeyCount(1)
+        Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+
+        ' Verify decryption, verify that OnKeyStatusChanged was called
+        Test_CDMI_DecryptOpaque
+		
+        ' Re-verify expiration and key status since it may have changed for first play
+        If( %CDMI_EXPIRATION_FIRSTPLAY% )
+            Test_CDMI_GetExpiration(firstplay, %CDMI_EXPIRATION_FIRSTPLAY_VALUE%)
+        Else
+            Test_CDMI_GetExpiration(%CDMI_EXPIRATION_HIGH%, %CDMI_EXPIRATION_LOW%)
+        EndIf
+        Test_CDMI_GetMediaKeyCount(1)
+        Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+
+        If( %CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE% )
+
+            ' Call remove without expecting any challenge
+            StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+            Test_CDMI_Remove
+            CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+            Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 4 DRM_CDMI_KEY_STATUS_RELEASED, TRUE)
+
+        EndIf
+
+        If( %CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE% )
+
+            ' Call remove and expect a secure stop challenge
+            StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+            StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+            Test_CDMI_Remove(SECURESTOP_CHALLENGE_VAR_1)
+            CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+            CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+            Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 4 DRM_CDMI_KEY_STATUS_RELEASED, TRUE)
+
+            If( %CDMI_REMOVE_PERFORM_HTTP% )
+
+                ' Set secure stop URL to use
+                StoreStringInTestVariable(SECURESTOP_URL_VAR, %CDMI_SECURE_STOP_URL%)
+
+                ' Send secure stop challenge to server and receive secure stop response
+                TestSendChallenge(SECURESTOP_POST, SECURESTOP_CHALLENGE_VAR_1, SECURESTOP_RESPONSE_VAR, SECURESTOP_URL_VAR)
+
+                ' Process secure stop response, verify that OnKeyStatusChange and OnClose were called
+                StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+                StoreBoolInTestVariable("OnCloseCalled", FALSE)
+                Test_CDMI_Update(SECURESTOP_RESPONSE_VAR)
+                CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+                CompareTestVariableToBool("OnCloseCalled", TRUE)
+
+                ' Verify that expiration and key status information was cleared
+                Test_CDMI_GetExpiration(0xFFFFFFFF, 0xFFFFFFFF)
+                Test_CDMI_GetMediaKeyCount(0)
+                Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE)
+
+                ' Since Test_CDMI_Update with a secure stop response closes the session,
+                ' calling Close should be a no-op and should NOT cause an
+                ' OnKeyStatusChangedCalled to fire.
+                Test_CDMI_Close
+
+            ' Else If( ! %CDMI_REMOVE_PERFORM_HTTP% )
+            Else
+
+                ' No http after remove, so just close the session.
+                StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+                StoreBoolInTestVariable("OnCloseCalled", FALSE)
+                Test_CDMI_Close
+                CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+                CompareTestVariableToBool("OnCloseCalled", TRUE)
+
+            ' EndIf( %CDMI_REMOVE_PERFORM_HTTP% )
+            EndIf
+
+        ' Else If( ! %CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE% )
+        ElseIf( %CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE% )
+
+            ' Call remove and expect a secure delete challenge
+            StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+            StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+            Test_CDMI_Remove(SECUREDELETE_CHALLENGE_VAR_1)
+            CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+            CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+            Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 4 DRM_CDMI_KEY_STATUS_RELEASED, TRUE)
+
+            If( %CDMI_REMOVE_PERFORM_HTTP% )
+
+                ' Set secure delete URL to use
+                StoreStringInTestVariable(SECUREDELETE_URL_VAR, %CDMI_SECURE_DELETE_URL%)
+
+                ' Send secure delete challenge to server and receive secure delete response
+                TestSendChallenge(SECUREDELETE_POST, SECUREDELETE_CHALLENGE_VAR_1, SECUREDELETE_RESPONSE_VAR, SECUREDELETE_URL_VAR)
+
+                ' Process secure delete response, verify that OnKeyStatusChange and OnClose were called
+                StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+                StoreBoolInTestVariable("OnCloseCalled", FALSE)
+                Test_CDMI_Update(SECUREDELETE_RESPONSE_VAR)
+                CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+                CompareTestVariableToBool("OnCloseCalled", TRUE)
+
+                ' Verify that expiration and key status information was cleared
+                Test_CDMI_GetExpiration(0xFFFFFFFF, 0xFFFFFFFF)
+                Test_CDMI_GetMediaKeyCount(0)
+                Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE)
+
+                ' Since Test_CDMI_Update with a secure delete response closes the session,
+                ' calling Close should be a no-op and should NOT cause an
+                ' OnKeyStatusChangedCalled to fire.
+                Test_CDMI_Close
+
+            ' Else If( ! %CDMI_REMOVE_PERFORM_HTTP% )
+            Else
+
+                ' No http after remove, so just close the session.
+                StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+                StoreBoolInTestVariable("OnCloseCalled", FALSE)
+                Test_CDMI_Close
+                CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+                CompareTestVariableToBool("OnCloseCalled", TRUE)
+
+            ' EndIf( %CDMI_REMOVE_PERFORM_HTTP% )
+            EndIf
+
+        ' Else If( %CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE% )
+        Else
+            ' Close the session, verify that OnKeyStatusChange and OnClose were called
+            StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+            StoreBoolInTestVariable("OnCloseCalled", FALSE)
+            Test_CDMI_Close
+            CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+            CompareTestVariableToBool("OnCloseCalled", TRUE)
+
+        ' EndIf( %CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE% )
+        EndIf
+
+        ' Verify that expiration and key status information was cleared
+        Test_CDMI_GetExpiration(0xFFFFFFFF, 0xFFFFFFFF)
+        Test_CDMI_GetMediaKeyCount(0)
+        Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE)
+
+        ' Free resources
+        Test_CDMI_DestroyMediaKeySession
+        Test_CDMI_DestroyMediaKeys
+        Test_CDMI_DestroyMediaKeySystemAccess
+
+        If( %CDMI_CALL_LOAD% )
+            Test_CDMI_CreateMediaKeySystemAccess(%CDMI_ALLOWED_SESSION_TYPES%,NULL,NULL,NULL,NULL,TRUE)
+            Test_CDMI_CreateMediaKeys
+
+            If( %CDMI_CALL_SET_CERTIFICATE% )
+                ' Set the well-known server certificate
+                Test_CDMI_SetServerCertificate
+            EndIf
+
+            ' Create a fresh session
+            Test_CDMI_CreateMediaKeySession(%CDMI_SESSION_TYPE%)
+
+            ' Initialize all three callbacks
+            Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+
+            ' Reload the previous session using its ID
+            StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+            Test_CDMI_Load(SESSION_ID_VAR)
+            CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+
+            If( %CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD% )
+                ' Verify expiration and key status were updated post-load
+
+                Test_CDMI_GetMediaKeyCount(1)
+                Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 1 DRM_CDMI_KEY_STATUS_PENDING, TRUE, NULL, NULL, NULL, NULL, TRUE)
+                StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+                Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+                CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+
+                If( %CDMI_EXPIRATION_FIRSTPLAY% )
+                    Test_CDMI_GetExpiration(firstplay, %CDMI_EXPIRATION_FIRSTPLAY_VALUE%)
+                Else
+                    Test_CDMI_GetExpiration(%CDMI_EXPIRATION_HIGH%, %CDMI_EXPIRATION_LOW%)
+                EndIf
+
+                ' Call remove without expecting any challenge
+                StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+                Test_CDMI_Remove
+                CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+            EndIf
+
+            If( %CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD% )
+
+                ' Verify that expiration is invalid
+                ' Verify that there's exactly one media key entry with an all-zeroes KID
+                ' Verify that the entry's key state is "released"
+                Test_CDMI_GetExpiration(0xFFFFFFFF, 0xFFFFFFFF)
+                Test_CDMI_GetMediaKeyCount(1)
+                Test_CDMI_GetMediaKeyStatus(0, NULL, TRUE, 4 DRM_CDMI_KEY_STATUS_RELEASED, TRUE)
+
+                ' Call remove and expect a secure stop challenge
+                StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+                Test_CDMI_Remove(SECURESTOP_CHALLENGE_VAR_2)
+                CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+
+                ' Set secure stop URL to use
+                StoreStringInTestVariable(SECURESTOP_URL_VAR, %CDMI_SECURE_STOP_URL%)
+
+                ' Send secure stop challenge to server and receive secure stop response
+                TestSendChallenge(SECURESTOP_POST, SECURESTOP_CHALLENGE_VAR_2, SECURESTOP_RESPONSE_VAR, SECURESTOP_URL_VAR)
+
+                ' Process secure stop response, verify that OnKeyStatusChange and OnClose were called
+                StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+                StoreBoolInTestVariable("OnCloseCalled", FALSE)
+                Test_CDMI_Update(SECURESTOP_RESPONSE_VAR)
+                CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+                CompareTestVariableToBool("OnCloseCalled", TRUE)
+
+                ' Verify that expiration and key status information was cleared
+                Test_CDMI_GetExpiration(0xFFFFFFFF, 0xFFFFFFFF)
+                Test_CDMI_GetMediaKeyCount(0)
+                Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE)
+
+                ' Since Test_CDMI_Update with a secure stop response closes the session,
+                ' calling Close should be a no-op and should NOT cause an
+                ' OnKeyStatusChangedCalled to fire.
+                Test_CDMI_Close
+
+            ' Else If( ! %CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD% )
+			ElseIf( ! %CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD% )
+			
+                ' Call remove and expect a secure delete challenge
+			    StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+                StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+                Test_CDMI_Remove(SECUREDELETE_CHALLENGE_VAR_2)
+                CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+                StoreBoolInTestVariable("OnKeyStatusChangedCalled", TRUE)
+				
+                ' Set secure delete URL to use
+                StoreStringInTestVariable(SECUREDELETE_URL_VAR, %CDMI_SECURE_DELETE_URL%)
+
+                ' Send secure delete challenge to server and receive secure delete response
+                TestSendChallenge(SECUREDELETE_POST, SECUREDELETE_CHALLENGE_VAR_2, SECUREDELETE_RESPONSE_VAR, SECUREDELETE_URL_VAR)
+
+                ' Process secure delete response, verify that OnKeyStatusChange and OnClose were called
+                StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+                StoreBoolInTestVariable("OnCloseCalled", FALSE)
+                Test_CDMI_Update(SECUREDELETE_RESPONSE_VAR)
+                CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+                CompareTestVariableToBool("OnCloseCalled", TRUE)
+
+                ' Verify that expiration and key status information was cleared
+                Test_CDMI_GetExpiration(0xFFFFFFFF, 0xFFFFFFFF)
+                Test_CDMI_GetMediaKeyCount(0)
+                Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE)
+
+                ' Since Test_CDMI_Update with a secure delete response closes the session,
+                ' calling Close should be a no-op and should NOT cause an
+                ' OnKeyStatusChangedCalled to fire.
+                Test_CDMI_Close
+			
+            ' Else If( ! %CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD% )
+            Else
+
+                ' Close the session, verify that OnKeyStatusChange and OnClose were called
+                StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+                StoreBoolInTestVariable("OnCloseCalled", FALSE)
+                Test_CDMI_Close
+                CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+                CompareTestVariableToBool("OnCloseCalled", TRUE)
+
+            ' EndIf( %CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD% )
+            EndIf
+
+            ' Verify that expiration and key status information was cleared
+            Test_CDMI_GetExpiration(0xFFFFFFFF, 0xFFFFFFFF)
+            Test_CDMI_GetMediaKeyCount(0)
+            Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE)
+
+            ' Free resources
+            Test_CDMI_DestroyMediaKeySession
+            Test_CDMI_DestroyMediaKeys
+            Test_CDMI_DestroyMediaKeySystemAccess
+
+        ' EndIf( %CDMI_CALL_LOAD% )
+        EndIf
+
+        If( %CDMI_VERIFY_SESSION_REMOVED% )
+            ' Verify that we can't load the session any more
+            Test_CDMI_CreateMediaKeySystemAccess(%CDMI_ALLOWED_SESSION_TYPES%,NULL,NULL,NULL,NULL,TRUE)
+            Test_CDMI_CreateMediaKeys
+            If( %CDMI_CALL_SET_CERTIFICATE% )
+                Test_CDMI_SetServerCertificate
+            EndIf
+            Test_CDMI_CreateMediaKeySession(%CDMI_SESSION_TYPE%)
+            Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+            Test_CDMI_Load(SESSION_ID_VAR)=DRM_E_CDMI_SESSION_ID_NOT_FOUND
+            Test_CDMI_DestroyMediaKeySession
+            Test_CDMI_DestroyMediaKeys
+            Test_CDMI_DestroyMediaKeySystemAccess
+        EndIf
+
+        ' Verify that we didn't get any unexpected callbacks
+        Test_CDMIIMPL_VerifyCallbacks
+
+    ' EndIf( SecureDeleteSupported, %CDMI_SD_NOT_REQUIRED% )
+    EndIf
+    ' EndIf( SecureStopSupported, %CDMI_SS_NOT_REQUIRED% )
+    EndIf
+    ' EndIf( %CDMI_ENABLED% )
+    EndIf
+
+EndOfLoop
+
+'------------------------------------------------------------------------------
+
+14003:BVT:Use CDMI to perform secure stop on three sessions at once
+SkipTestIf( !SecureStopSupported )
+
+' Setup variables
+StoreStringInTestVariable(LICENSE_URL_VAR, "https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,ss:true)")
+StoreStringInTestVariable(SECURESTOP_URL_VAR, "https://test.playready.microsoft.com/service/rightsmanager.asmx")
+StoreStringInTestVariable(LOAD_ALL_SESSIONS_STAR, "*")
+
+''' First session
+
+' Init media key system access and media keys objects
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_SetServerCertificate
+
+' Create a fresh session, initialize all three callbacks
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+
+' Generate lacq challenge, save session's ID
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR_1)
+
+' Send lacq challenge to server and receive lacq response
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR)
+
+' Process lacq response, verify that OnKeyStatusChanged was called
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+
+' Verify decryption, verify that OnKeyStatusChanged was called
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+Test_CDMI_DecryptOpaque
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+
+' Close and destroy the session, verify that OnKeyStatusChange and OnClose were called
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+StoreBoolInTestVariable("OnCloseCalled", FALSE)
+Test_CDMI_Close
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+CompareTestVariableToBool("OnCloseCalled", TRUE)
+Test_CDMI_DestroyMediaKeySession
+
+''' Second session: same media key system access and media keys objects
+
+' Create a fresh session, initialize all three callbacks
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+
+' Generate lacq challenge, save session's ID
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR_2)
+
+' Send lacq challenge to server and receive lacq response
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR)
+
+' Process lacq response, verify that OnKeyStatusChanged was called
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+
+' Verify decryption, verify that OnKeyStatusChanged was called
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+Test_CDMI_DecryptOpaque
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+
+' Call remove and expect a secure stop challenge, but toss that challenge away
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+Test_CDMI_Remove(SECURESTOP_CHALLENGE_VAR_1)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+
+' Close and destroy the session, verify that OnKeyStatusChange and OnClose were called
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+StoreBoolInTestVariable("OnCloseCalled", FALSE)
+Test_CDMI_Close
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+CompareTestVariableToBool("OnCloseCalled", TRUE)
+Test_CDMI_DestroyMediaKeySession
+
+' Free resources
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+''' Third session: different media key system access and media keys objects
+
+' Init media key system access and media keys objects
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_SetServerCertificate
+
+' Create a fresh session, initialize all three callbacks, save session's ID
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+
+' Generate lacq challenge, save session's ID
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR_3)
+
+' Send lacq challenge to server and receive lacq response
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR)
+
+' Process lacq response, verify that OnKeyStatusChanged was called
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+
+' Verify decryption, verify that OnKeyStatusChanged was called
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+Test_CDMI_DecryptOpaque
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+
+' Close and destroy the session, verify that OnKeyStatusChange and OnClose were called
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+StoreBoolInTestVariable("OnCloseCalled", FALSE)
+Test_CDMI_Close
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+CompareTestVariableToBool("OnCloseCalled", TRUE)
+Test_CDMI_DestroyMediaKeySession
+
+' Free resources
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+''' Load all sessions, but never call remove
+
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_SetServerCertificate
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+Test_CDMI_Load(LOAD_ALL_SESSIONS_STAR)
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+StoreBoolInTestVariable("OnCloseCalled", FALSE)
+Test_CDMI_Close
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+CompareTestVariableToBool("OnCloseCalled", TRUE)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+''' Load all sessions, call remove to generate secure stop challenge for all sessions, but toss it away i.e. http failure
+
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_SetServerCertificate
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+Test_CDMI_Load(LOAD_ALL_SESSIONS_STAR)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_Remove(SECURESTOP_CHALLENGE_VAR_2)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+StoreBoolInTestVariable("OnCloseCalled", FALSE)
+Test_CDMI_Close
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+CompareTestVariableToBool("OnCloseCalled", TRUE)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+''' Load a single session, call remove to generate secure stop challenge for that session, but discard it i.e. http failure
+
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_SetServerCertificate
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+Test_CDMI_Load(SESSION_ID_VAR_2)
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+Test_CDMI_GetMediaKeyStatus(0, NULL, TRUE, 4 DRM_CDMI_KEY_STATUS_RELEASED, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_Remove(SECURESTOP_CHALLENGE_VAR_3)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+StoreBoolInTestVariable("OnCloseCalled", FALSE)
+Test_CDMI_Close
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+CompareTestVariableToBool("OnCloseCalled", TRUE)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+''' Load all sessions, call remove to generate secure stop challenge for all sessions, send it to server, and process response
+
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_SetServerCertificate
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+Test_CDMI_Load(LOAD_ALL_SESSIONS_STAR)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_Remove(SECURESTOP_CHALLENGE_VAR_4)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+TestSendChallenge(SECURESTOP_POST, SECURESTOP_CHALLENGE_VAR_4, SECURESTOP_RESPONSE_VAR, SECURESTOP_URL_VAR)
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+StoreBoolInTestVariable("OnCloseCalled", FALSE)
+Test_CDMI_Update(SECURESTOP_RESPONSE_VAR)
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+CompareTestVariableToBool("OnCloseCalled", TRUE)
+Test_CDMI_Close
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+''' Load all sessions, verify that remove no longer generates a secure stop challenge because there is no data
+
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_SetServerCertificate
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+Test_CDMI_Load(LOAD_ALL_SESSIONS_STAR)
+Test_CDMI_Remove()
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+''' Verify that none of the sessions can be loaded explicitly
+
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_SetServerCertificate
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+Test_CDMI_Load(SESSION_ID_VAR_1)=DRM_E_CDMI_SESSION_ID_NOT_FOUND
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+Test_CDMI_Load(SESSION_ID_VAR_2)=DRM_E_CDMI_SESSION_ID_NOT_FOUND
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+Test_CDMI_Load(SESSION_ID_VAR_3)=DRM_E_CDMI_SESSION_ID_NOT_FOUND
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+' Final verification
+Test_CDMIIMPL_VerifyCallbacks
+
+'------------------------------------------------------------------------------
+
+14004:FUNC:Verify that CDMI conforms to spec for various input to DRM_CDMI_CreateMediaKeySystemAccess
+
+' Empty key system maps to "type error"
+Test_CDMI_CreateMediaKeySystemAccess(NULL,NULL,"")=DRM_E_INVALIDARG
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_INVALIDARG, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+
+' Unknown key system maps to "not supported" exception
+Test_CDMI_CreateMediaKeySystemAccess(NULL,NULL,"com.microsoft.playready.recommendation.wrong")=DRM_E_CDMI_UNSUPPORTED_KEY_SYSTEM
+Test_CDMI_CreateMediaKeySystemAccess(NULL,NULL,"com.microsoft.playready.recommendat")=DRM_E_CDMI_UNSUPPORTED_KEY_SYSTEM
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_KEY_SYSTEM, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+
+' As long as at least one specified init data type is supported or none are supplied, succeed
+Test_CDMI_CreateMediaKeySystemAccess(NULL,0)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,1)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,2)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,3)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,5)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,6)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,7)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,9)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,10)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,11)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,13)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,14)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,15)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,33)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,55)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,63)
+Test_CDMI_DestroyMediaKeySystemAccess
+
+' If no specified init data types are supported, map to "not supported" exception
+Test_CDMI_CreateMediaKeySystemAccess(NULL,4)=DRM_E_CDMI_UNSUPPORTED_INITIALIZATION_DATA_TYPES
+Test_CDMI_CreateMediaKeySystemAccess(NULL,8)=DRM_E_CDMI_UNSUPPORTED_INITIALIZATION_DATA_TYPES
+Test_CDMI_CreateMediaKeySystemAccess(NULL,12)=DRM_E_CDMI_UNSUPPORTED_INITIALIZATION_DATA_TYPES
+Test_CDMI_CreateMediaKeySystemAccess(NULL,16)=DRM_E_CDMI_UNSUPPORTED_INITIALIZATION_DATA_TYPES
+Test_CDMI_CreateMediaKeySystemAccess(NULL,24)=DRM_E_CDMI_UNSUPPORTED_INITIALIZATION_DATA_TYPES
+Test_CDMI_CreateMediaKeySystemAccess(NULL,32)=DRM_E_CDMI_UNSUPPORTED_INITIALIZATION_DATA_TYPES
+Test_CDMI_CreateMediaKeySystemAccess(NULL,60)=DRM_E_CDMI_UNSUPPORTED_INITIALIZATION_DATA_TYPES
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_INITIALIZATION_DATA_TYPES, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+
+' PlayReady allows only "required" and "optional" for distinctive identifier
+Test_CDMI_CreateMediaKeySystemAccess(NULL,NULL,NULL,"required")
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(NULL,NULL,NULL,"optional")
+Test_CDMI_DestroyMediaKeySystemAccess
+
+' Disallowed distinctive identifiers map to "not supported" exception
+Test_CDMI_CreateMediaKeySystemAccess(NULL,NULL,NULL,"not-allowed")=DRM_E_CDMI_UNSUPPORTED_DISTINCTIVE_IDENTIFIER
+Test_CDMI_CreateMediaKeySystemAccess(NULL,NULL,NULL,"required-bad")=DRM_E_CDMI_UNSUPPORTED_DISTINCTIVE_IDENTIFIER
+Test_CDMI_CreateMediaKeySystemAccess(NULL,NULL,NULL,"optio")=DRM_E_CDMI_UNSUPPORTED_DISTINCTIVE_IDENTIFIER
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_DISTINCTIVE_IDENTIFIER, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+
+' All valid combinations of session types should succeed
+Test_CDMI_CreateMediaKeySystemAccess(1 temporary)
+Test_CDMI_DestroyMediaKeySystemAccess
+
+If( SecureStopSupported )
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(3 temporary and persistent-usage-record)
+Test_CDMI_DestroyMediaKeySystemAccess
+Else
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(3 temporary and persistent-usage-record)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+EndIf
+
+If( SecureDeleteSupported )
+Test_CDMI_CreateMediaKeySystemAccess(4 persistent-license)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(5 temporary and persistent-license)
+Test_CDMI_DestroyMediaKeySystemAccess
+Else
+Test_CDMI_CreateMediaKeySystemAccess(4 persistent-license)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(5 temporary and persistent-license)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+EndIf
+
+If( SecureStopSupported )
+Test_CDMI_CreateMediaKeySystemAccess(6 persistent-usage-record and persistent-license)
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(7 temporary and persistent-usage-record and persistent-license)
+Test_CDMI_DestroyMediaKeySystemAccess
+Else
+Test_CDMI_CreateMediaKeySystemAccess(6 persistent-usage-record and persistent-license)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(7 temporary and persistent-usage-record and persistent-license)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+EndIf
+
+' Any disallowed session type in the list maps to "not supported" exception
+Test_CDMI_CreateMediaKeySystemAccess(8)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(9)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(13)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(15)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(16)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(23)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(32)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(34)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(50)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(64)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(69)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(127)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+
+' All session types are OK if persisted state support is required
+Test_CDMI_CreateMediaKeySystemAccess(1 temporary,NULL,NULL,NULL,"required")
+Test_CDMI_DestroyMediaKeySystemAccess
+
+If( SecureStopSupported )
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record,NULL,NULL,NULL,"required")
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(3 temporary and persistent-usage-record,NULL,NULL,NULL,"required")
+Test_CDMI_DestroyMediaKeySystemAccess
+EndIf
+
+If( SecureDeleteSupported )
+Test_CDMI_CreateMediaKeySystemAccess(4 persistent-license,NULL,NULL,NULL,"required")
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(5 temporary and persistent-license,NULL,NULL,NULL,"required")
+Test_CDMI_DestroyMediaKeySystemAccess
+EndIf
+
+If( SecureDeleteSupported )
+If( SecureStopSupported )
+Test_CDMI_CreateMediaKeySystemAccess(6 persistent-usage-record and persistent-license,NULL,NULL,NULL,"required")
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(7 temporary and persistent-usage-record and persistent-license,NULL,NULL,NULL,"required")
+Test_CDMI_DestroyMediaKeySystemAccess
+EndIf
+EndIf
+
+' All session types are OK if persisted state support is optional
+Test_CDMI_CreateMediaKeySystemAccess(1 temporary,NULL,NULL,NULL,"optional")
+Test_CDMI_DestroyMediaKeySystemAccess
+
+If( SecureStopSupported )
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record,NULL,NULL,NULL,"optional")
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(3 temporary and persistent-usage-record,NULL,NULL,NULL,"optional")
+Test_CDMI_DestroyMediaKeySystemAccess
+EndIf
+
+If( SecureDeleteSupported )
+Test_CDMI_CreateMediaKeySystemAccess(4 persistent-license,NULL,NULL,NULL,"optional")
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(5 temporary and persistent-license,NULL,NULL,NULL,"optional")
+Test_CDMI_DestroyMediaKeySystemAccess
+EndIf
+
+If( SecureDeleteSupported )
+If( SecureStopSupported )
+Test_CDMI_CreateMediaKeySystemAccess(6 persistent-usage-record and persistent-license,NULL,NULL,NULL,"optional")
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(7 temporary and persistent-usage-record and persistent-license,NULL,NULL,NULL,"optional")
+Test_CDMI_DestroyMediaKeySystemAccess
+EndIf
+EndIf
+
+' If ANY requested session types require persisted state, then persisted state must be allowed, else map to "not supported" exception
+Test_CDMI_CreateMediaKeySystemAccess(1 temporary,NULL,NULL,NULL,"not-allowed")
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record,NULL,NULL,NULL,"not-allowed")=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(3 temporary and persistent-usage-record,NULL,NULL,NULL,"not-allowed")=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(4 persistent-license,NULL,NULL,NULL,"not-allowed")=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(5 temporary and persistent-license,NULL,NULL,NULL,"not-allowed")=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(6 persistent-usage-record and persistent-license,NULL,NULL,NULL,"not-allowed")=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(7 temporary and persistent-usage-record and persistent-license,NULL,NULL,NULL,"not-allowed")=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+
+' Disallowed persisted state string maps to "not supported" exception
+Test_CDMI_CreateMediaKeySystemAccess(1,NULL,NULL,NULL,"optionalbad")=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySystemAccess(1,NULL,NULL,NULL,"requi")=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+
+'------------------------------------------------------------------------------
+
+14005:FUNC:Verify that CDMI conforms to spec for various input to DRM_CDMI_CreateMediaKeySession
+
+' If the key system access supports the session type requested, succeed.  Else, map to "not supported" exception
+Test_CDMI_CreateMediaKeySystemAccess(1 temporary)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_CreateMediaKeySession(persistent-license)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession("")
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(NULL)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+
+If( SecureStopSupported )
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_CreateMediaKeySession(persistent-license)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(temporary)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession("")=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(NULL)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+EndIf
+
+If( SecureStopSupported )
+Test_CDMI_CreateMediaKeySystemAccess(3 temporary and persistent-usage-record)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_CreateMediaKeySession(persistent-license)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession("")
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(NULL)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+EndIf
+
+If( SecureDeleteSupported )
+Test_CDMI_CreateMediaKeySystemAccess(4 persistent-license)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(temporary)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession("")=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(NULL)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+EndIf
+
+If( SecureDeleteSupported )
+Test_CDMI_CreateMediaKeySystemAccess(5 temporary and persistent-license)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession("")
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(NULL)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+EndIf
+
+If( SecureDeleteSupported )
+If( SecureStopSupported )
+Test_CDMI_CreateMediaKeySystemAccess(6 persistent-usage-record and persistent-license)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(temporary)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession("")=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(NULL)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+EndIf
+EndIf
+
+If( SecureDeleteSupported )
+If( SecureStopSupported )
+Test_CDMI_CreateMediaKeySystemAccess(7 temporary and persistent-usage-record and persistent-license)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession("")
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(NULL)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+EndIf
+EndIf
+
+' Unknown session types map to "not supported" exception
+If( SecureStopSupported )
+If( SecureDeleteSupported )
+Test_CDMI_CreateMediaKeySystemAccess(7 temporary and persistent-usage-record and persistent-license)
+Else
+Test_CDMI_CreateMediaKeySystemAccess(3 temporary and persistent-usage-record)
+EndIf
+Else
+If( SecureDeleteSupported )
+Test_CDMI_CreateMediaKeySystemAccess(5 temporary and persistent-license)
+Else
+Test_CDMI_CreateMediaKeySystemAccess(1 temporary)
+EndIf
+EndIf
+Test_CDMI_CreateMediaKeys
+Test_CDMI_CreateMediaKeySession(tempor)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(persis)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(persistent-usage)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(persistent-usage-recordbad)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(persistent-usage-bad)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(persistent-license-bad)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_CreateMediaKeySession(persistent-licens)=DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_SESSION_TYPE, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+'------------------------------------------------------------------------------
+
+14006:FUNC:Verify that CDMI conforms to spec for various input to DRM_CDMI_SetServerCertificate
+SkipTestIf( !SecureStopSupported )
+
+StoreStringInTestVariable(LICENSE_URL_VAR, "https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,ss:true)")
+
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record)
+Test_CDMI_CreateMediaKeys
+
+' No certificate for secure stop should map to "invalid state" exception when calling Remove
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_Remove(SECURESTOP_CHALLENGE_VAR_1)=DRM_E_CDMI_SESSION_UNINITIALIZED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_UNINITIALIZED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' No certificate for secure stop should map to "invalid state" exception when calling Load
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Load(SESSION_ID_VAR)=DRM_E_CDMI_SESSION_UNINITIALIZED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_UNINITIALIZED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' (Corrupt certificate)
+Test_CDMI_SetServerCertificate(1)
+
+' Corrupt certificate for secure stop should map to "type error" exception when calling Remove
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_Remove(SECURESTOP_CHALLENGE_VAR_1)=DRM_E_INVALID_SIGNATURE
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_INVALID_SIGNATURE, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+Test_CDMI_DestroyMediaKeySession
+
+' Corrupt certificate for secure stop should map to "type error" exception when calling Load
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Load(SESSION_ID_VAR)=DRM_E_BCERT_INVALID_DIGEST
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_BCERT_INVALID_DIGEST, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+
+' (Completely invalid certificate)
+Test_CDMI_SetServerCertificate(2)
+
+' Completely invalid certificate for secure stop should map to "type error" exception when calling Remove
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_Remove(SECURESTOP_CHALLENGE_VAR_1)=DRM_E_BCERT_INVALID_CHAIN_HEADER_TAG
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_BCERT_INVALID_CHAIN_HEADER_TAG, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+Test_CDMI_DestroyMediaKeySession
+
+' Completely invalid certificate for secure stop should map to "type error" exception when calling Load
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Load(SESSION_ID_VAR)=DRM_E_BCERT_INVALID_CHAIN_HEADER_TAG
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_BCERT_INVALID_CHAIN_HEADER_TAG, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+
+' NULL certificate should map to "type error" exception immediately on SetServerCertificate
+Test_CDMI_SetServerCertificate(3)=DRM_E_INVALIDARG
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_INVALIDARG, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+'------------------------------------------------------------------------------
+
+14007:FUNC:Verify that CDMI conforms to spec for various input to DRM_CDMI_GenerateRequest
+
+' Setup
+Test_CDMI_CreateMediaKeySystemAccess(1 temporary)
+
+Test_CDMI_CreateMediaKeys
+
+' A non-empty string for init data type which is not supported should map to "not supported" exception
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR,4)=DRM_E_CDMI_UNSUPPORTED_INITIALIZATION_DATA
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR,8)=DRM_E_CDMI_UNSUPPORTED_INITIALIZATION_DATA
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_UNSUPPORTED_INITIALIZATION_DATA, DRM_CDMI_EXCEPTION_NOT_SUPPORTED_ERROR)
+
+' An empty or NULL string for init data type should map to "type error" exception
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR,16)=DRM_E_CDMI_INVALID_INITIALIZATION_DATA
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR,32)=DRM_E_CDMI_INVALID_INITIALIZATION_DATA
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_INVALID_INITIALIZATION_DATA, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+
+' A valid string for init data type but where the actual data is invalid for that type should map to "type error" exception
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR,1,1 TEST_CDMI_INIT_DATA_VALUE_CORRUPT)=DRM_E_CDMI_INVALID_INITIALIZATION_DATA
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR,1,2 TEST_CDMI_INIT_DATA_VALUE_NULL)=DRM_E_CDMI_INVALID_INITIALIZATION_DATA
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR,2,1 TEST_CDMI_INIT_DATA_VALUE_CORRUPT)=DRM_E_CDMI_INVALID_INITIALIZATION_DATA
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR,2,2 TEST_CDMI_INIT_DATA_VALUE_NULL)=DRM_E_CDMI_INVALID_INITIALIZATION_DATA
+Test_CDMI_DestroyMediaKeySession
+'Test_CDMI_MapErrorCodeToExceptionType(DRM_E_INVALIDARG, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_INVALID_INITIALIZATION_DATA, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+
+' Cleanup
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+'------------------------------------------------------------------------------
+
+14008:FUNC:Verify that CDMI conforms to spec for various input to Test_CDMI_Load, DRM_CDMI_Update, and DRM_CDMI_Remove
+
+' Setup
+
+If( SecureStopSupported )
+If( SecureDeleteSupported )
+Test_CDMI_CreateMediaKeySystemAccess(7 temporary and persistent-usage-record and persistent-license)
+Else
+Test_CDMI_CreateMediaKeySystemAccess(3 temporary and persistent-usage-record)
+EndIf
+Else
+If( SecureDeleteSupported )
+Test_CDMI_CreateMediaKeySystemAccess(5 temporary and persistent-license)
+Else
+Test_CDMI_CreateMediaKeySystemAccess(1 temporary)
+EndIf
+EndIf
+
+Test_CDMI_CreateMediaKeys
+Test_CDMI_SetServerCertificate
+StoreStringInTestVariable(EMPTY_STRING_VAR, "")
+StoreStringInTestVariable(UNKNOWN_SESSION_ID_VAR, "rbr1GN9hT0qffWejde5K4A==")
+StoreStringInTestVariable(LICENSE_URL_VAR_SS, "https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,ss:true)")
+StoreStringInTestVariable(LICENSE_URL_VAR_PER, "https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:true)")
+StoreStringInTestVariable(LICENSE_URL_VAR_MEM, "https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false)")
+
+' Passing an empty string for the session ID should map to "type error" exception
+If( SecureDeleteSupported )
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Load(EMPTY_STRING_VAR,NULL)=DRM_E_INVALIDARG
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_INVALIDARG, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+EndIf
+If( SecureStopSupported )
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Load(EMPTY_STRING_VAR,NULL)=DRM_E_INVALIDARG
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_INVALIDARG, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+EndIf
+
+' Loading a session of type temporary should map to "type error" exception
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Load(UNKNOWN_SESSION_ID_VAR,NULL)=DRM_E_CDMI_SESSION_TYPE_MISMATCH
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_TYPE_MISMATCH, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+
+' Loading a persistent-usage-record session using the persistent-license session type should map to "type error" exception
+If( SecureStopSupported )
+If( SecureDeleteSupported )
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_SS)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Load(SESSION_ID_VAR)=DRM_E_CDMI_SESSION_TYPE_MISMATCH
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_TYPE_MISMATCH, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+EndIf
+EndIf
+
+' Loading a persistent-license session using the persistent-usage-type session type should map to "type error" exception
+If( SecureStopSupported )
+If( SecureDeleteSupported )
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_PER)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Load(SESSION_ID_VAR)=DRM_E_CDMI_SESSION_TYPE_MISMATCH
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_TYPE_MISMATCH, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+EndIf
+EndIf
+
+' Removing a temporary session should silently succeed
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_MEM)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_Remove
+Test_CDMI_DestroyMediaKeySession
+
+If( SecureDeleteSupported )
+' A persistent-license session cannot receive secure stop licenses and should map to "type error" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_SS)
+If( SecureStopSupported )
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)=DRM_E_CDMI_SECURE_STOP_LICENSE_FOR_NON_PERSISTENT_USAGE_RECORD_SESSION
+Else
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)=DRM_E_INVALID_LICENSE
+EndIf
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SECURE_STOP_LICENSE_FOR_NON_PERSISTENT_USAGE_RECORD_SESSION, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_INVALID_LICENSE, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+EndIf
+
+' A persistent-license session cannot receive in-mem-only licenses and should map to "type error" exception
+If( SecureDeleteSupported )
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_MEM)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)=DRM_E_CDMI_TEMPORARY_LICENSE_FOR_NON_TEMPORARY_SESSION
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_TEMPORARY_LICENSE_FOR_NON_TEMPORARY_SESSION, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+EndIf
+
+' A temporary session cannot receive secure stop licenses and should map to "type error" exception
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_SS)
+If( SecureStopSupported )
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)=DRM_E_CDMI_SECURE_STOP_LICENSE_FOR_NON_PERSISTENT_USAGE_RECORD_SESSION
+Else
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)=DRM_E_INVALID_LICENSE
+EndIf
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SECURE_STOP_LICENSE_FOR_NON_PERSISTENT_USAGE_RECORD_SESSION, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_INVALID_LICENSE, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+
+' A temporary session cannot receive persistent licenses and should map to "type error" exception
+Test_CDMI_CreateMediaKeySession(temporary)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_PER)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)=DRM_E_CDMI_PERSISTENT_LICENSE_FOR_NON_PERSISTENT_LICENSE_SESSION
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_PERSISTENT_LICENSE_FOR_NON_PERSISTENT_LICENSE_SESSION, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+
+' A persistent-usage-record session cannot receive in-mem-only licenses and should map to "type error" exception
+If( SecureStopSupported )
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_MEM)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)=DRM_E_CDMI_TEMPORARY_LICENSE_FOR_NON_TEMPORARY_SESSION
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_TEMPORARY_LICENSE_FOR_NON_TEMPORARY_SESSION, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+EndIf
+
+' A persistent-usage-record session cannot receive persistent licenses and should map to "type error" exception
+If( SecureStopSupported )
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_PER)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)=DRM_E_CDMI_PERSISTENT_LICENSE_FOR_NON_PERSISTENT_LICENSE_SESSION
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_PERSISTENT_LICENSE_FOR_NON_PERSISTENT_LICENSE_SESSION, DRM_CDMI_EXCEPTION_TYPE_ERROR)
+EndIf
+
+' Cleanup
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+'------------------------------------------------------------------------------
+
+14009:FUNC:Verify that CDMI conforms to spec for the session state machine (i.e. all "invalid state" exception cases)
+SkipTestIf( !SecureDeleteSupported )
+
+' Setup
+Test_CDMI_CreateMediaKeySystemAccess(5 temporary and persistent-license)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_SetServerCertificate
+StoreStringInTestVariable(EMPTY_STRING_VAR, "")
+StoreStringInTestVariable(UNKNOWN_SESSION_ID_VAR, "rbr1GN9hT0qffWejde5K4A==")
+StoreStringInTestVariable(LICENSE_URL_VAR_SS, "https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:true)")
+
+' Generate request without OnKeyMessage callback should map to "invalid state" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(TRUE, TRUE, FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)=DRM_E_CDMI_SESSION_UNINITIALIZED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_UNINITIALIZED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' Generate request after generate request should map to "invalid state" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)=DRM_E_CDMI_SESSION_ALREADY_USED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_ALREADY_USED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' Generate request after load should map to "invalid state" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_SS)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Load(SESSION_ID_VAR)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)=DRM_E_CDMI_SESSION_ALREADY_USED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_ALREADY_USED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' Generate request after close should map to "invalid state" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_Close
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)=DRM_E_CDMI_SESSION_CLOSED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_CLOSED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' Load without OnKeyMessage callback should map to "invalid state" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_SS)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_Load(SESSION_ID_VAR)=DRM_E_CDMI_SESSION_UNINITIALIZED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_UNINITIALIZED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' Load after generate request should map to "invalid state" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+Test_CDMI_Load(SESSION_ID_VAR)=DRM_E_CDMI_SESSION_ALREADY_USED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_ALREADY_USED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' Load after load should map to "invalid state" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_SS)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Load(SESSION_ID_VAR)
+Test_CDMI_Load(SESSION_ID_VAR)=DRM_E_CDMI_SESSION_ALREADY_USED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_ALREADY_USED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' Load after close should map to "invalid state" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+Test_CDMI_Close
+Test_CDMI_Load(SESSION_ID_VAR)=DRM_E_CDMI_SESSION_CLOSED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_CLOSED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' Update before generate request or load should map to "invalid state" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreStringInTestVariable(LICENSE_RESPONSE_VAR, "It does not matter what is in here because the call should fail before this is processed.")
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)=DRM_E_CDMI_SESSION_UNINITIALIZED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_UNINITIALIZED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' Update after close should map to "invalid state" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_SS)
+Test_CDMI_Close
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)=DRM_E_CDMI_SESSION_CLOSED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_CLOSED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' Remove before generate request or load should map to "invalid state" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Remove=DRM_E_CDMI_SESSION_UNINITIALIZED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_UNINITIALIZED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' Remove after close should map to "invalid state" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_SS)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Load(SESSION_ID_VAR)
+Test_CDMI_Close
+Test_CDMI_Remove=DRM_E_CDMI_SESSION_CLOSED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_CLOSED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' Close before generate request or load should map to "invalid state" exception
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_Close=DRM_E_CDMI_SESSION_UNINITIALIZED
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_MapErrorCodeToExceptionType(DRM_E_CDMI_SESSION_UNINITIALIZED, DRM_CDMI_EXCEPTION_INVALID_STATE_ERROR)
+
+' Close after close should NOT map to any exception but should succeed!
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_SS)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+Test_CDMI_Close
+Test_CDMI_Close
+Test_CDMI_DestroyMediaKeySession
+
+' Cleanup
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+'------------------------------------------------------------------------------
+
+14010:BVT:Verify that CDMI can acquire three licenses at once and give correct media key status for each
+SkipTestIf( !SecureDeleteSupported )
+
+' Setup
+Test_CDMI_CreateMediaKeySystemAccess(4 persistent-license)
+Test_CDMI_CreateMediaKeys
+StoreStringInTestVariable(LICENSE_URL_VAR_PER, "https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=((kid:7F47052F-4BC2-FAB4-EFD8-6517156DAFFC,per:true,end:20500520,firstexp:300,rt:true),(kid:536D37D0-1DDA-18F8-792F-7C5BBF45DFFC,per:true),(kid:4AB8AA15-1E89-4638-956D-36E5BAB61EC8,per:true,firstexp:500,rt:true))")
+
+' Obtain licenses
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR,NULL,3 TEST_CDMI_INIT_DATA_VALUE_THREE_KIDS)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR)
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR_PER)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+
+' Verify key status information
+' 1970 + 0x24E,0x9A30E400 == 1970 + 2,536,617,600,000 ms == 1970 + 29,359 days == 1970 + 80 years, 139 days [note: 20 leap days] == 5/20/2050
+Test_CDMI_GetExpiration(0x24e, 0x9a30e400)
+Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+Test_CDMI_GetMediaKeyStatus(1, "0DdtU9od+Bh5L3xbv0Xf/A==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+Test_CDMI_GetMediaKeyStatus(2, "Faq4SokeOEaVbTblurYeyA==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+Test_CDMI_GetMediaKeyStatus(NULL, "0IjVioBLX0W9oCy/ulxG/g==", FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE, NULL, NULL, FALSE, TRUE)   ' Test unknown KID, argv[8] must be TRUE and argv[0] must be NULL
+Test_CDMI_GetMediaKeyStatus(3, NULL, FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE, NULL, NULL, TRUE, FALSE)                            ' Test unknown index, argv[7] must be TRUE and argv[1] must be NULL
+
+' Decrypt for the last two KIDs only modifies overall expiration to first-play on last license
+Test_CDMI_DecryptOpaque(2 TEST_CDMI_DECRYPT_KIDS_LAST2KIDS, TRUE)
+Test_CDMI_GetExpiration(firstplay, 500)
+
+' Reload session from disk
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Load(SESSION_ID_VAR)
+
+' Verify key status information is still correct
+Test_CDMI_GetMediaKeyCount(3)
+Test_CDMI_GetExpiration(firstplay, 500)
+Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+Test_CDMI_GetMediaKeyStatus(1, "0DdtU9od+Bh5L3xbv0Xf/A==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+Test_CDMI_GetMediaKeyStatus(2, "Faq4SokeOEaVbTblurYeyA==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+Test_CDMI_GetMediaKeyStatus(NULL, "0IjVioBLX0W9oCy/ulxG/g==", FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE, NULL, NULL, FALSE, TRUE)   ' Test unknown KID, argv[8] must be TRUE and argv[0] must be NULL
+Test_CDMI_GetMediaKeyStatus(3, NULL, FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE, NULL, NULL, TRUE, FALSE)                            ' Test unknown index, argv[7] must be TRUE and argv[1] must be NULL
+
+' Decrypt for the first two KIDs now brings the expiration down to the smaller value on the first license
+Test_CDMI_DecryptOpaque(1 TEST_CDMI_DECRYPT_KIDS_2KIDS, TRUE)
+Test_CDMI_GetExpiration(firstplay, 300)
+Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+Test_CDMI_GetMediaKeyStatus(1, "0DdtU9od+Bh5L3xbv0Xf/A==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+Test_CDMI_GetMediaKeyStatus(2, "Faq4SokeOEaVbTblurYeyA==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+Test_CDMI_GetMediaKeyStatus(NULL, "0IjVioBLX0W9oCy/ulxG/g==", FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE, NULL, NULL, FALSE, TRUE)   ' Test unknown KID, argv[8] must be TRUE and argv[0] must be NULL
+Test_CDMI_GetMediaKeyStatus(3, NULL, FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE, NULL, NULL, TRUE, FALSE)                            ' Test unknown index, argv[7] must be TRUE and argv[1] must be NULL
+
+' Decrypt for all three KIDs has no impact on key status
+Test_CDMI_DecryptOpaque(3 TEST_CDMI_DECRYPT_KIDS_3KIDS, TRUE)
+Test_CDMI_GetExpiration(firstplay, 300)
+Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+Test_CDMI_GetMediaKeyStatus(1, "0DdtU9od+Bh5L3xbv0Xf/A==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+Test_CDMI_GetMediaKeyStatus(2, "Faq4SokeOEaVbTblurYeyA==", TRUE, 2 DRM_CDMI_KEY_STATUS_USABLE, TRUE)
+Test_CDMI_GetMediaKeyStatus(NULL, "0IjVioBLX0W9oCy/ulxG/g==", FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE, NULL, NULL, FALSE, TRUE)   ' Test unknown KID, argv[8] must be TRUE and argv[0] must be NULL
+Test_CDMI_GetMediaKeyStatus(3, NULL, FALSE, 0 DRM_CDMI_KEY_STATUS_UNDEFINED, FALSE, NULL, NULL, TRUE, FALSE)                            ' Test unknown index, argv[7] must be TRUE and argv[1] must be NULL
+
+' Advance time beyond the earlier expiration
+Test_ChangeTimeSeconds(350)
+
+' Now decryption fails
+Test_CDMI_DecryptOpaque(3 TEST_CDMI_DECRYPT_KIDS_3KIDS, TRUE)=DRM_E_LICENSE_REALTIME_EXPIRED
+
+' And all licenses are expired
+Test_CDMI_GetExpiration(past)
+Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 3 DRM_CDMI_KEY_STATUS_EXPIRED, TRUE)
+Test_CDMI_GetMediaKeyStatus(1, "0DdtU9od+Bh5L3xbv0Xf/A==", TRUE, 3 DRM_CDMI_KEY_STATUS_EXPIRED, TRUE)
+Test_CDMI_GetMediaKeyStatus(2, "Faq4SokeOEaVbTblurYeyA==", TRUE, 3 DRM_CDMI_KEY_STATUS_EXPIRED, TRUE)
+
+' Reload session from disk
+Test_CDMI_DestroyMediaKeySession
+
+Test_CDMI_CreateMediaKeySession(persistent-license)
+Test_CDMI_SetSessionCallbacks(FALSE, FALSE, TRUE)
+Test_CDMI_Load(SESSION_ID_VAR)
+
+' And all licenses are still expired
+Test_CDMI_GetExpiration(past)
+Test_CDMI_GetMediaKeyStatus(0, "LwVHf8JLtPrv2GUXFW2v/A==", TRUE, 3 DRM_CDMI_KEY_STATUS_EXPIRED, TRUE)
+Test_CDMI_GetMediaKeyStatus(1, "0DdtU9od+Bh5L3xbv0Xf/A==", TRUE, 3 DRM_CDMI_KEY_STATUS_EXPIRED, TRUE)
+Test_CDMI_GetMediaKeyStatus(2, "Faq4SokeOEaVbTblurYeyA==", TRUE, 3 DRM_CDMI_KEY_STATUS_EXPIRED, TRUE)
+
+' Cleanup
+Test_CDMI_DestroyMediaKeySession
+Test_CDMI_DestroyMediaKeys
+Test_CDMI_DestroyMediaKeySystemAccess
+
+'------------------------------------------------------------------------------
+14011:BVT:Use CDMI to verify decrypt function with secure memory
+SkipTestIf( !SecureStopSupported )
+
+' Setup variables
+StoreStringInTestVariable(LICENSE_URL_VAR, "https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,ss:true)")
+StoreStringInTestVariable(SECURESTOP_URL_VAR, "https://test.playready.microsoft.com/service/rightsmanager.asmx")
+StoreStringInTestVariable(LOAD_ALL_SESSIONS_STAR, "*")
+
+''' First session
+
+' Init media key system access and media keys objects
+Test_CDMI_CreateMediaKeySystemAccess(2 persistent-usage-record)
+Test_CDMI_CreateMediaKeys
+Test_CDMI_SetServerCertificate
+
+' Create a fresh session, initialize all three callbacks
+Test_CDMI_CreateMediaKeySession(persistent-usage-record)
+Test_CDMI_SetSessionCallbacks(TRUE, TRUE, TRUE)
+
+' Generate lacq challenge, save session's ID
+StoreBoolInTestVariable("OnKeyMessageCalled", FALSE)
+Test_CDMI_GenerateRequest(LICENSE_CHALLENGE_VAR)
+CompareTestVariableToBool("OnKeyMessageCalled", TRUE)
+Test_CDMI_GetSessionId(SESSION_ID_VAR_1)
+
+' Send lacq challenge to server and receive lacq response
+TestSendChallenge(LICGET, LICENSE_CHALLENGE_VAR, LICENSE_RESPONSE_VAR, LICENSE_URL_VAR)
+
+' Process lacq response, verify that OnKeyStatusChanged was called
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+Test_CDMI_Update(LICENSE_RESPONSE_VAR)
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+
+' Verify decryption, verify that OnKeyStatusChanged was called
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+Test_CDMI_DecryptOpaque
+Test_CDMI_DecryptOpaqueHandle
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+
+' Close and destroy the session, verify that OnKeyStatusChange and OnClose were called
+StoreBoolInTestVariable("OnKeyStatusChangedCalled", FALSE)
+StoreBoolInTestVariable("OnCloseCalled", FALSE)
+Test_CDMI_Close
+CompareTestVariableToBool("OnKeyStatusChangedCalled", TRUE)
+CompareTestVariableToBool("OnCloseCalled", TRUE)
+Test_CDMI_DestroyMediaKeySession

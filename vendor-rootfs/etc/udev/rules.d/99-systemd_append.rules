@@ -1,0 +1,2 @@
+KERNEL=="loop*",			MODE="0600",	OWNER="root",		GROUP="root"
+KERNEL=="mtk_mdp",			MODE="0660",	OWNER="root",		GROUP="graphic", TAG+="systemd"

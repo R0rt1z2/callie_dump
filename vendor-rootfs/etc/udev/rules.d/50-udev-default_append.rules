@@ -1,0 +1,4 @@
+KERNEL=="stpbtfwlog",		MODE="0660",	OWNER="bluetooth",	GROUP="bluetooth"
+KERNEL=="tee0",				MODE="0660",	OWNER="root",		GROUP="tee"
+KERNEL=="teepriv0",			MODE="0660",	OWNER="root",		GROUP="system", SECLABEL{smack}="System"
+KERNEL=="ttyS*",			MODE="0600",	OWNER="root",		GROUP="tty"

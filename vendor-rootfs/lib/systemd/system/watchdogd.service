@@ -1,0 +1,14 @@
+[Unit]
+Description=trigger watchdog to detect system hang
+DefaultDependencies=no
+
+[Service]
+DynamicUser=yes
+Group=system
+Type=simple
+ExecStart=/vendor/usr/bin/watchdogd
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=sysinit.target

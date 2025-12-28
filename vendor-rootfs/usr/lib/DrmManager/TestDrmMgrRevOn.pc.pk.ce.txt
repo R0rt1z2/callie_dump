@@ -1,0 +1,74 @@
+30230:FUNC:Call DRM_MGR_GetRevInfo with empty license store, it should return empty CRL
+TestManagerReinitialize( Reset, FALSE, FALSE )
+TestManagerInitialize(Dump)
+TestManagerGetRevocationList(DRM_REVOCATION_TYPE_WMDRM_REVINFO, NULL)
+
+
+' =================================================================================================
+30542:BVT:Attempt to generate a meter challenge with a revoked meter cert
+SkipTestIf(!MeteringSupported)
+TestManagerStoreRevocationPackage(FALSE,MeterCert_RevV1_crl_Package.xml)
+TestDRM_Manager_AddMeteringData("AAAJCmftO0ij5zVyjmjsfg==", "27HRLgAfR0G4fVSEAeR2lw==", "Play", "2")
+TestDRM_Manager_GenerateMeterChallengeV3(NORMAL, "files\\MeterCert_RevV1.dat", "Hello World", NORMAL, NORMAL, NORMAL)=DRM_E_CERTIFICATE_REVOKED
+
+
+' =================================================================================================
+30543:BVT:Generate meter challenge before and after revoking a meter cert
+SkipTestIf(!MeteringSupported)
+TestDRM_Manager_AddMeteringData("AAAJCmftO0ij5zVyjmjsfg==", "27HRLgAfR0G4fVSEAeR2lw==", "Play", "2")
+TestDRM_Manager_GenerateMeterChallengeV3(NORMAL, "files\\MeterCert_RevV1.dat", "Hello World", NORMAL, NORMAL, NORMAL)
+TestManagerStoreRevocationPackage(FALSE,MeterCert_RevV1_crl_Package.xml)
+TestDRM_Manager_GenerateMeterChallengeV3(NORMAL, "files\\MeterCert_RevV1.dat", "Hello World", NORMAL, NORMAL, NORMAL)=DRM_E_CERTIFICATE_REVOKED
+
+
+' =================================================================================================
+30544:BVT:Attempt to generate a partial meter challenge with a revoked meter cert
+SkipTestIf(!MeteringSupported)
+TestManagerStoreRevocationPackage(FALSE,MeterCert_RevV1_crl_Package.xml)
+TestDRM_Manager_AddManyMeteringData("AAAJCmftO0ij5zVyjmjsfg==", 500)
+TestDRM_Manager_GeneratePartialMeterChallengeV3(MeterCert_RevV1.dat, "Hello World", 10000)=DRM_E_CERTIFICATE_REVOKED
+
+
+' =================================================================================================
+30545:BVT:Verify ProcessMeterCertResponse of a revoked meter cert
+SkipTestIf(!MeteringSupported)
+TestManagerStoreRevocationPackage(FALSE,MeterCert_RevV1_crl_Package.xml)
+TestDRM_MTR_GenerateMeterCertChallenge("AAAJCmftO0ij5zVyjmjsfg==", NULL)
+TestDRM_MTR_ProcessMeterCertResponse(MeterCert_RevV1_Response.dat)=DRM_E_CERTIFICATE_REVOKED
+
+
+' =================================================================================================
+31001:BVT:If an XMR license requires a minimum PLAYREADY_REVINFO2 CRL version, and the actual PLAYREADY_REVINFO2 CRL is with version lower/higher than required, binding should fail with DRM_E_RIV_TOO_SMALL
+SkipTestIf( !DeviceAssetsSupported, !LicAcqSupported )
+'Store the latest revocation package
+TestManagerStoreRevocationPackage(FALSE,revpackage.xml)
+TestSetRevocationVersionVariables(PR_RUNTIME_CRL_VERSION, PR_REVINFO2_CRL_VERSION, PR_RUNTIME_CRL_VERSION_PLUS1, PR_REVINFO2_CRL_VERSION_PLUS1, PR_RUNTIME_CRL_VERSION_MINUS1, PR_REVINFO2_CRL_VERSION_MINUS1)
+'Confirm version of the CRLs saved in HDS:
+TestManagerCheckRevCRLVersion(DRM_REVOCATION_TYPE_PLAYREADY_REVINFO2, %PR_REVINFO2_CRL_VERSION%)
+' XMR license requires the minimum PLAYREADY_REVINFO2 CRL version greater than that in revpackage.xml, binding should fail with DRM_E_RIV_TOO_SMALL
+TestManagerSetRights( Play )
+TestManagerSetHeader( NORMAL, files\headerXMR.xml )
+TestManagerCreateXMRLicenseFromPool( LICENSE_1, XMRLicenses.xml, "Simple09KnownLidWithRivPlusOne" )
+TestManagerGenerateXMRResponse( NULL, LICENSE_1 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerBind(0 don't overwrite drmmanager context, Dump,Dump,NULL) = DRM_E_RIV_TOO_SMALL
+TestManagerReinitialize(Reset)
+
+
+' =================================================================================================
+31002:BVT:If an XMR license requires a minimum PLAYREADY_REVINFO2 CRL version, and the actual PLAYREADY_REVINFO2 CRL is with version higher than required, binding should succeed
+SkipTestIf( !DeviceAssetsSupported, !LicAcqSupported )
+'Store the latest revocation package
+TestManagerStoreRevocationPackage(FALSE,revpackage.xml)
+TestSetRevocationVersionVariables(PR_RUNTIME_CRL_VERSION, PR_REVINFO2_CRL_VERSION, PR_RUNTIME_CRL_VERSION_PLUS1, PR_REVINFO2_CRL_VERSION_PLUS1, PR_RUNTIME_CRL_VERSION_MINUS1, PR_REVINFO2_CRL_VERSION_MINUS1)
+'Confirm version of the CRLs saved in HDS:
+TestManagerCheckRevCRLVersion(DRM_REVOCATION_TYPE_PLAYREADY_REVINFO2, %PR_REVINFO2_CRL_VERSION%)
+' XMR license requires the minimum PLAYREADY_REVINFO2 CRL version less than than that in revpackage.xml, binding should succeed
+TestManagerSetRights( Play )
+TestManagerSetHeader( NORMAL, files\headerXMR.xml )
+TestManagerCreateXMRLicenseFromPool( LICENSE_1, XMRLicenses.xml, "Simple10KnownLidWithRivMinusOne" )
+TestManagerGenerateXMRResponse( NULL, LICENSE_1 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerBind(0 don't overwrite drmmanager context, Dump,Dump,NULL)
+TestManagerClose
+TestManagerReinitialize(Reset)

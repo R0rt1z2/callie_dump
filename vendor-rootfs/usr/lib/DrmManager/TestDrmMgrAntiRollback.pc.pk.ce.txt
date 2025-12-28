@@ -1,0 +1,275 @@
+51237:BVT: rollback clock by 60 seconds and license should fail due to antirollback (XMR)
+SkipTestIf(!SystemTimeChangeSupported)
+TestManagerSetRights(Play)
+TestManagerCreateXMRLicenseFromPool( LIC1, XMRLicenses.xml, Simple17ExpireIn500s )
+TestManagerGenerateXMRResponse( NULL, LIC1 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerSetKID( KQNXs2nvVdiUypvlgcROrA== )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+Test_ChangeTimeSeconds(-60)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_RIGHTS_NOT_AVAILABLE
+TestManagerCommit
+
+
+51238:BVT: rollback clock by 200 seconds and license should fail due to antirollback and DRM_LIC_CheckClockRollback should have been triggered (XMR)
+SkipTestIf(!SystemTimeChangeSupported)
+TestManagerCreateXMRLicenseFromPool( LIC1, XMRLicenses.xml, Simple17ExpireIn500s )
+TestManagerGenerateXMRResponse( NULL, LIC1 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+Test_ChangeTimeSeconds(400)
+TestManagerReinitialize(Reset)
+Test_ChangeTimeSeconds(-200)
+TestManagerReinitialize(Reset)
+TestManagerSetKID( KQNXs2nvVdiUypvlgcROrA== )
+TestManagerSetRights(Play)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_RIGHTS_NOT_AVAILABLE
+Test_ChangeTimeSeconds(100)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_RIGHTS_NOT_AVAILABLE
+Test_ChangeTimeSeconds(102)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+Test_ChangeTimeSeconds(502)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_LICENSE_EXPIRED
+
+
+11223:BVT: rollback clock by 200 seconds and DOMAIN license should fail due to antirollback and DRM_LIC_CheckClockRollback should have been triggered (XMR)
+SkipTestIf( !DomainSupported, !SystemTimeChangeSupported, !ESTSupported )
+' Fire up DRM
+TestManagerReinitialize(Reset)
+
+' Join Domain
+GenerateDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR, HelloWorld, 2, NjU0MzIxMDk4NzY1NDMyMQ==, AH+03juKbUGbHl1V/QIwRA==, pubkey2.dat, 5, 0x45a2db00, "qsvqMkfM/LdfprO42rOBT1hAMLQjbkZy+oMgGdD3LZg=", 0x45a03800, "ercDEr7JUw3IU+hRQwC9M4cQ+8ACYM36c90Qe9hupEk=", 0x459d9500, "DOB4Eclbzex72jutbaCnGd5MrXK8L/fXZX2UT6faWMM=", 0x459af200, "8tA7hrpMroHJibgBoedBPjTjvtabuM6H9OqK+WLogbU=", 0x45984f00, "mpYLdZ8Y2XIV0NxvwXeJDzGiisJgorsmsrxtj+KAr1M=" )
+ProcessDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR )=DRM_S_MORE_DATA
+
+' Add domain-bound license with expiration date
+TestManagerCreateXMRLicenseFromPool( LIC1, XMRLicenses.xml, Simple44KnownLidExpiresIn3600s, NjU0MzIxMDk4NzY1NDMyMQ== )
+TestManagerGenerateXMRResponse( NULL, LIC1 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+
+' Embed domain-bound license into file
+TestManagerSetRights(Play)
+TestCopyFile( files\EnvelopeForEmbeddingTest.eny, files\EnvelopeWithEmbeddedDomainFor51239.eny )
+TestManagerOpenEnvelope( EnvelopeContextBuffer,files\EnvelopeWithEmbeddedDomainFor51239.eny )
+TestManagerUpdateEmbeddedStore
+VerifyEmbeddedLicenseAPI( AVhTknNlJOjo7F6b7HeNxg==, {C58BFCC3-08F1-4090-A8E5-F56809A732AA} )
+TestManagerEnvelopeWritePlayReadyObject( EnvelopeContextBuffer, files\EnvelopeWithEmbeddedDomainFor51239.eny )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+TestManagerCloseEnvelope( EnvelopeContextBuffer )
+TestManagerClose()
+
+' Wipe the HDS so the license is ONLY embedded and there are no secure store entries for it
+TestManagerReinitialize(Reset, TRUE)
+
+' Rejoin domain
+GenerateDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR, HelloWorld, 2, NjU0MzIxMDk4NzY1NDMyMQ==, AH+03juKbUGbHl1V/QIwRA==, pubkey2.dat, 5, 0x45a2db00, "qsvqMkfM/LdfprO42rOBT1hAMLQjbkZy+oMgGdD3LZg=", 0x45a03800, "ercDEr7JUw3IU+hRQwC9M4cQ+8ACYM36c90Qe9hupEk=", 0x459d9500, "DOB4Eclbzex72jutbaCnGd5MrXK8L/fXZX2UT6faWMM=", 0x459af200, "8tA7hrpMroHJibgBoedBPjTjvtabuM6H9OqK+WLogbU=", 0x45984f00, "mpYLdZ8Y2XIV0NxvwXeJDzGiisJgorsmsrxtj+KAr1M=" )
+ProcessDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR )=DRM_S_MORE_DATA
+
+' Verify embedded license works
+TestManagerSetRights(Play)
+TestManagerOpenEnvelope( EnvelopeContextBuffer,files\EnvelopeWithEmbeddedDomainFor51239.eny )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+TestManagerCloseEnvelope( EnvelopeContextBuffer )
+TestManagerClose()
+
+' Wipe the HDS so the license is ONLY embedded and there are no secure store entries for it
+TestManagerReinitialize(Reset, TRUE)
+
+' Rejoin domain
+GenerateDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR, HelloWorld, 2, NjU0MzIxMDk4NzY1NDMyMQ==, AH+03juKbUGbHl1V/QIwRA==, pubkey2.dat, 5, 0x45a2db00, "qsvqMkfM/LdfprO42rOBT1hAMLQjbkZy+oMgGdD3LZg=", 0x45a03800, "ercDEr7JUw3IU+hRQwC9M4cQ+8ACYM36c90Qe9hupEk=", 0x459d9500, "DOB4Eclbzex72jutbaCnGd5MrXK8L/fXZX2UT6faWMM=", 0x459af200, "8tA7hrpMroHJibgBoedBPjTjvtabuM6H9OqK+WLogbU=", 0x45984f00, "mpYLdZ8Y2XIV0NxvwXeJDzGiisJgorsmsrxtj+KAr1M=" )
+ProcessDomainJoinResponse( TEST_DOMAIN_JOIN_RESPONSE_VAR )=DRM_S_MORE_DATA
+
+' Rollback clock
+Test_ChangeTimeSeconds(-200)
+
+' Trigger rollback detection
+TestManagerReinitialize(Reset)
+
+' Verify bind fails on the embedded license due to rollback
+TestManagerSetRights(Play)
+TestManagerOpenEnvelope( EnvelopeContextBuffer,files\EnvelopeWithEmbeddedDomainFor51239.eny )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_RIGHTS_NOT_AVAILABLE
+
+' Restore clock
+Test_ChangeTimeSeconds(200)
+
+' Verify embedded license works after clock restoration
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+TestManagerCloseEnvelope( EnvelopeContextBuffer )
+TestManagerClose()
+
+
+51251:BVT: rollback clock by 60 seconds and license should fail due to antirollback - Root has EXP date (XMR)
+'Root has EXP date, Leaf does not.
+SkipTestIf(!SystemTimeChangeSupported)
+TestManagerSetRights(Play)
+TestManagerCreateXMRLicenseFromPool( LIC1, XMRLicenses.xml, Leaf06Base )
+TestManagerCreateXMRLicenseFromPool( LIC2, XMRLicenses.xml, Root10ExpiresIn500s )
+TestManagerGenerateXMRResponse( NULL, LIC1, LIC2 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerSetKID( KQNXs2nvVdiUypvlgcROrA== )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+Test_ChangeTimeSeconds(-60)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_UPLINK_LICENSE_NOT_FOUND
+TestManagerCommit
+
+
+51252:BVT: rollback clock by 60 seconds and license should fail due to antirollback - Leaf has EXP date (XMR)
+'Leaf has EXP date, Root does not.
+SkipTestIf(!SystemTimeChangeSupported)
+TestManagerSetRights(Play)
+TestManagerCreateXMRLicenseFromPool( LIC1, XMRLicenses.xml, Leaf09ExpiresIn500s )
+TestManagerCreateXMRLicenseFromPool( LIC2, XMRLicenses.xml, Root01Base )
+TestManagerGenerateXMRResponse( NULL, LIC1, LIC2 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerSetKID( KQNXs2nvVdiUypvlgcROrA== )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+Test_ChangeTimeSeconds(-60)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_RIGHTS_NOT_AVAILABLE
+TestManagerCommit
+
+
+51253:BVT: rollback clock by 60 seconds and license should fail due to antirollback - Leaf AND Root have EXP dates (XMR)
+'Root AND Leaf have EXP date.
+SkipTestIf(!SystemTimeChangeSupported)
+TestManagerSetRights(Play)
+TestManagerCreateXMRLicenseFromPool( LIC1, XMRLicenses.xml, Leaf09ExpiresIn500s )
+TestManagerCreateXMRLicenseFromPool( LIC2, XMRLicenses.xml, Root10ExpiresIn500s )
+TestManagerGenerateXMRResponse( NULL, LIC1, LIC2 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerSetKID( KQNXs2nvVdiUypvlgcROrA== )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+Test_ChangeTimeSeconds(-60)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_RIGHTS_NOT_AVAILABLE
+TestManagerCommit
+
+
+51254:BVT: rollback clock by 200 seconds and license should fail due to antirollback and DRM_LIC_CheckClockRollback should have been triggered - Root has EXP date (XMR)
+SkipTestIf(!SystemTimeChangeSupported)
+'Root has EXP date, Root does not.
+TestManagerCreateXMRLicenseFromPool( LIC1, XMRLicenses.xml, Leaf06Base )
+TestManagerCreateXMRLicenseFromPool( LIC2, XMRLicenses.xml, Root10ExpiresIn500s )
+TestManagerGenerateXMRResponse( NULL, LIC1, LIC2 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+Test_ChangeTimeSeconds(400)
+TestManagerReinitialize(Reset)
+Test_ChangeTimeSeconds(-200)
+TestManagerReinitialize(Reset)
+TestManagerSetKID( KQNXs2nvVdiUypvlgcROrA== )
+TestManagerSetRights(Play)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_UPLINK_LICENSE_NOT_FOUND
+Test_ChangeTimeSeconds(100)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_UPLINK_LICENSE_NOT_FOUND
+Test_ChangeTimeSeconds(102)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+Test_ChangeTimeSeconds(502)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_UPLINK_LICENSE_NOT_FOUND
+
+
+51255:BVT: rollback clock by 200 seconds and license should fail due to antirollback and DRM_LIC_CheckClockRollback should have been triggered - Leaf has EXP date (XMR)
+SkipTestIf(!SystemTimeChangeSupported)
+'Leaf has EXP date, Root does not.
+TestManagerCreateXMRLicenseFromPool( LIC1, XMRLicenses.xml, Leaf09ExpiresIn500s )
+TestManagerCreateXMRLicenseFromPool( LIC2, XMRLicenses.xml, Root01Base )
+TestManagerGenerateXMRResponse( NULL, LIC1, LIC2 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+Test_ChangeTimeSeconds(400)
+TestManagerReinitialize(Reset)
+Test_ChangeTimeSeconds(-200)
+TestManagerReinitialize(Reset)
+TestManagerSetKID( KQNXs2nvVdiUypvlgcROrA== )
+TestManagerSetRights(Play)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_RIGHTS_NOT_AVAILABLE
+Test_ChangeTimeSeconds(100)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_RIGHTS_NOT_AVAILABLE
+Test_ChangeTimeSeconds(102)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+Test_ChangeTimeSeconds(502)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_LICENSE_EXPIRED
+
+
+51256:BVT: rollback clock by 200 seconds and license should fail due to antirollback and DRM_LIC_CheckClockRollback should have been triggered  - Leaf AND Root have EXP dates (XMR)
+SkipTestIf(!SystemTimeChangeSupported)
+'Root AND Leaf have EXP date.
+TestManagerCreateXMRLicenseFromPool( LIC1, XMRLicenses.xml, Leaf09ExpiresIn500s )
+TestManagerCreateXMRLicenseFromPool( LIC2, XMRLicenses.xml, Root10ExpiresIn500s )
+TestManagerGenerateXMRResponse( NULL, LIC1, LIC2 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+Test_ChangeTimeSeconds(400)
+TestManagerReinitialize(Reset)
+Test_ChangeTimeSeconds(-200)
+TestManagerReinitialize(Reset)
+TestManagerSetKID( KQNXs2nvVdiUypvlgcROrA== )
+TestManagerSetRights(Play)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_RIGHTS_NOT_AVAILABLE
+Test_ChangeTimeSeconds(100)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_RIGHTS_NOT_AVAILABLE
+Test_ChangeTimeSeconds(102)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+Test_ChangeTimeSeconds(502)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_LICENSE_EXPIRED
+
+
+51264:BVT: Testing disableOnRollback XMR licenses rollback correctly for each type - Root enabled for delete and exp
+SkipTestIf(!SystemTimeChangeSupported)
+Test_SetRandomSeed( FIXED RandomSeedType )
+TestManagerCreateXMRLicenseFromPool( LIC1, XMRLicenses.xml, Leaf06Base )
+TestManagerCreateXMRLicenseFromPool( LIC2, XMRLicenses.xml, Root10ExpiresIn500s )
+TestManagerGenerateXMRResponse( NULL, LIC1, LIC2 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+Test_ChangeTimeSeconds(-200)
+TestManagerReinitialize(Reset)
+TestManagerSetKID( KQNXs2nvVdiUypvlgcROrA== )
+TestManagerSetRights(Play)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_UPLINK_LICENSE_NOT_FOUND
+Test_ChangeTimeSeconds(100)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_UPLINK_LICENSE_NOT_FOUND
+Test_ChangeTimeSeconds(102)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+Test_ChangeTimeSeconds(502)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_UPLINK_LICENSE_NOT_FOUND
+
+
+51265:BVT: Testing disableOnRollback XMR licenses rollback correctly for each type - Leaf enabled for delete and exp
+SkipTestIf(!SystemTimeChangeSupported)
+Test_SetRandomSeed( FIXED RandomSeedType )
+TestManagerCreateXMRLicenseFromPool( LIC1, XMRLicenses.xml, Leaf09ExpiresIn500s )
+TestManagerCreateXMRLicenseFromPool( LIC2, XMRLicenses.xml, Root01Base )
+TestManagerGenerateXMRResponse( NULL, LIC1, LIC2 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+Test_ChangeTimeSeconds(-200)
+TestManagerReinitialize(Reset)
+TestManagerSetKID( KQNXs2nvVdiUypvlgcROrA== )
+TestManagerSetRights(Play)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_RIGHTS_NOT_AVAILABLE
+Test_ChangeTimeSeconds(100)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_RIGHTS_NOT_AVAILABLE
+Test_ChangeTimeSeconds(102)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)
+TestManagerCommit
+Test_ChangeTimeSeconds(502)
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_LICENSE_EXPIRED
+
+
+51267:FUNC: Make clock function always return zero and license should fail due to antirollback (XMR)
+SkipTestIf(!SystemTimeChangeSupported)
+' Have to do this FIRST for the test to be valid
+Test_SetFlagOEMTimeOffsetIsAbsolute(TRUE)
+TestManagerSetRights(Play)
+TestManagerCreateXMRLicenseFromPool( LIC1, XMRLicenses.xml, Simple17ExpireIn500s )
+TestManagerGenerateXMRResponse( NULL, LIC1 )
+TestManagerProcessResponse( Dump, Dump, 0, 0 )
+TestManagerSetKID( KQNXs2nvVdiUypvlgcROrA== )
+TestManagerBind(0 don't overwrite drmmanager context, Dump, Dump,NULL)=DRM_E_RIGHTS_NOT_AVAILABLE
+TestManagerCommit
+

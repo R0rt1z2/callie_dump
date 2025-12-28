@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LACQLIST>
+
+    <LACQENTRY
+        CDMI_XML_SCENARIO="Non-persist license.  No expiration."
+        CDMI_ENABLED="TRUE"
+        CDMI_SS_NOT_REQUIRED="TRUE"
+        CDMI_SD_NOT_REQUIRED="TRUE"
+
+        CDMI_ALLOWED_SESSION_TYPES=""
+        CDMI_SESSION_TYPE="temporary"
+
+        CDMI_CALL_SET_CERTIFICATE="FALSE"
+
+        CDMI_LACQ_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false)"
+        CDMI_EXPIRATION_HIGH="0xffffffff"
+        CDMI_EXPIRATION_LOW="0xffffffff"
+        CDMI_EXPIRATION_FIRSTPLAY="FALSE"
+        CDMI_EXPIRATION_FIRSTPLAY_VALUE="unused"
+
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE="FALSE"
+        CDMI_REMOVE_PERFORM_HTTP="FALSE"
+        CDMI_SECURE_STOP_URL="N/A"
+        CDMI_SECURE_DELETE_URL="N/A"
+
+        CDMI_CALL_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_VERIFY_SESSION_REMOVED="FALSE"
+    ></LACQENTRY>
+
+    <LACQENTRY
+        CDMI_XML_SCENARIO="Non-persist license.  Not real-time expiration, so effectively no expiration."
+        CDMI_ENABLED="TRUE"
+        CDMI_SS_NOT_REQUIRED="TRUE"
+        CDMI_SD_NOT_REQUIRED="TRUE"
+
+        CDMI_ALLOWED_SESSION_TYPES="1 temporary"
+        CDMI_SESSION_TYPE="temporary"
+
+        CDMI_CALL_SET_CERTIFICATE="FALSE"
+
+        CDMI_LACQ_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,end:20500520,firstexp:300)"
+        CDMI_EXPIRATION_HIGH="0xffffffff"
+        CDMI_EXPIRATION_LOW="0xffffffff"
+        CDMI_EXPIRATION_FIRSTPLAY="FALSE"
+        CDMI_EXPIRATION_FIRSTPLAY_VALUE="unused"
+
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE="FALSE"
+        CDMI_REMOVE_PERFORM_HTTP="FALSE"
+        CDMI_SECURE_STOP_URL="N/A"
+        CDMI_SECURE_DELETE_URL="N/A"
+
+        CDMI_CALL_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_VERIFY_SESSION_REMOVED="FALSE"
+    ></LACQENTRY>
+
+    <!-- 1970 + 0x24E,0x9A30E400 == 1970 + 2,536,617,600,000 ms == 1970 + 29,359 days == 1970 + 80 years, 139 days [note: 20 leap days] == 5/20/2050 -->
+    <LACQENTRY
+        CDMI_XML_SCENARIO="Non-persist license.  Basic expiration."
+        CDMI_ENABLED="TRUE"
+        CDMI_SS_NOT_REQUIRED="TRUE"
+        CDMI_SD_NOT_REQUIRED="TRUE"
+
+        CDMI_ALLOWED_SESSION_TYPES="1 temporary"
+        CDMI_SESSION_TYPE="temporary"
+
+        CDMI_CALL_SET_CERTIFICATE="FALSE"
+
+        CDMI_LACQ_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,end:20500520,rt:true)"
+        CDMI_EXPIRATION_HIGH="0x24e"
+        CDMI_EXPIRATION_LOW="0x9a30e400"
+        CDMI_EXPIRATION_FIRSTPLAY="FALSE"
+        CDMI_EXPIRATION_FIRSTPLAY_VALUE="unused"
+
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE="FALSE"
+        CDMI_REMOVE_PERFORM_HTTP="FALSE"
+        CDMI_SECURE_STOP_URL="N/A"
+        CDMI_SECURE_DELETE_URL="N/A"
+
+        CDMI_CALL_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_VERIFY_SESSION_REMOVED="FALSE"
+    ></LACQENTRY>
+
+    <LACQENTRY
+        CDMI_XML_SCENARIO="Non-persist license.  First play expiration."
+        CDMI_ENABLED="TRUE"
+        CDMI_SS_NOT_REQUIRED="TRUE"
+        CDMI_SD_NOT_REQUIRED="TRUE"
+
+        CDMI_ALLOWED_SESSION_TYPES="1 temporary"
+        CDMI_SESSION_TYPE=""
+
+        CDMI_CALL_SET_CERTIFICATE="FALSE"
+
+        CDMI_LACQ_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,firstexp:300,rt:true)"
+        CDMI_EXPIRATION_HIGH="0xffffffff"
+        CDMI_EXPIRATION_LOW="0xffffffff"
+        CDMI_EXPIRATION_FIRSTPLAY="TRUE"
+        CDMI_EXPIRATION_FIRSTPLAY_VALUE="300"
+
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE="FALSE"
+        CDMI_REMOVE_PERFORM_HTTP="FALSE"
+        CDMI_SECURE_STOP_URL="N/A"
+        CDMI_SECURE_DELETE_URL="N/A"
+
+        CDMI_CALL_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_VERIFY_SESSION_REMOVED="FALSE"
+    ></LACQENTRY>
+
+    <LACQENTRY
+        CDMI_XML_SCENARIO="Non-persist license.  Basic expiration plus first play expiration."
+        CDMI_ENABLED="TRUE"
+        CDMI_SS_NOT_REQUIRED="TRUE"
+        CDMI_SD_NOT_REQUIRED="TRUE"
+
+        CDMI_ALLOWED_SESSION_TYPES=""
+        CDMI_SESSION_TYPE=""
+
+        CDMI_CALL_SET_CERTIFICATE="FALSE"
+
+        CDMI_LACQ_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,end:20500520,firstexp:700,rt:true)"
+        CDMI_EXPIRATION_HIGH="0x24e"
+        CDMI_EXPIRATION_LOW="0x9a30e400"
+        CDMI_EXPIRATION_FIRSTPLAY="TRUE"
+        CDMI_EXPIRATION_FIRSTPLAY_VALUE="700"
+
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE="FALSE"
+        CDMI_REMOVE_PERFORM_HTTP="FALSE"
+        CDMI_SECURE_STOP_URL="N/A"
+        CDMI_SECURE_DELETE_URL="N/A"
+
+        CDMI_CALL_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_VERIFY_SESSION_REMOVED="FALSE"
+    ></LACQENTRY>
+
+    <LACQENTRY
+        CDMI_XML_SCENARIO="Non-persist license.  Basic expiration plus first play expiration.  Alternative session types #1."
+        CDMI_ENABLED="TRUE"
+        CDMI_SS_NOT_REQUIRED="TRUE"
+        CDMI_SD_NOT_REQUIRED="TRUE"
+
+        CDMI_ALLOWED_SESSION_TYPES=""
+        CDMI_SESSION_TYPE=""
+
+        CDMI_CALL_SET_CERTIFICATE="FALSE"
+
+        CDMI_LACQ_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,end:20500520,firstexp:500,rt:true)"
+        CDMI_EXPIRATION_HIGH="0x24e"
+        CDMI_EXPIRATION_LOW="0x9a30e400"
+        CDMI_EXPIRATION_FIRSTPLAY="TRUE"
+        CDMI_EXPIRATION_FIRSTPLAY_VALUE="500"
+
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE="FALSE"
+        CDMI_REMOVE_PERFORM_HTTP="FALSE"
+        CDMI_SECURE_STOP_URL="N/A"
+        CDMI_SECURE_DELETE_URL="N/A"
+
+        CDMI_CALL_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_VERIFY_SESSION_REMOVED="FALSE"
+    ></LACQENTRY>
+
+    <LACQENTRY
+        CDMI_XML_SCENARIO="Non-persist license.  Basic expiration plus first play expiration.  Alternative session types #2."
+        CDMI_ENABLED="TRUE"
+        CDMI_SS_NOT_REQUIRED="TRUE"
+        CDMI_SD_NOT_REQUIRED="TRUE"
+
+        CDMI_ALLOWED_SESSION_TYPES="1 temporary"
+        CDMI_SESSION_TYPE="temporary"
+
+        CDMI_CALL_SET_CERTIFICATE="FALSE"
+
+        CDMI_LACQ_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,end:20500520,firstexp:1100,rt:true)"
+        CDMI_EXPIRATION_HIGH="0x24e"
+        CDMI_EXPIRATION_LOW="0x9a30e400"
+        CDMI_EXPIRATION_FIRSTPLAY="TRUE"
+        CDMI_EXPIRATION_FIRSTPLAY_VALUE="1100"
+
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE="FALSE"
+        CDMI_REMOVE_PERFORM_HTTP="FALSE"
+        CDMI_SECURE_STOP_URL="N/A"
+        CDMI_SECURE_DELETE_URL="N/A"
+
+        CDMI_CALL_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_VERIFY_SESSION_REMOVED="FALSE"
+    ></LACQENTRY>
+
+    <LACQENTRY
+        CDMI_XML_SCENARIO="Persistent license.  Basic expiration plus first play expiration."
+        CDMI_ENABLED="TRUE"
+        CDMI_SS_NOT_REQUIRED="TRUE"
+        CDMI_SD_NOT_REQUIRED="FALSE"
+
+        CDMI_ALLOWED_SESSION_TYPES="4 persistent-license"
+        CDMI_SESSION_TYPE="persistent-license"
+
+        CDMI_CALL_SET_CERTIFICATE="FALSE"
+
+        CDMI_LACQ_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:true,end:20500520,firstexp:900,rt:true)"
+        CDMI_EXPIRATION_HIGH="0x24e"
+        CDMI_EXPIRATION_LOW="0x9a30e400"
+        CDMI_EXPIRATION_FIRSTPLAY="TRUE"
+        CDMI_EXPIRATION_FIRSTPLAY_VALUE="900"
+
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE="TRUE"
+        CDMI_REMOVE_PERFORM_HTTP="TRUE"
+        CDMI_SECURE_STOP_URL="N/A"
+        CDMI_SECURE_DELETE_URL="https://test.playready.microsoft.com/directtaps/svc/pr42/rightsmanager.asmx"
+
+        CDMI_CALL_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_VERIFY_SESSION_REMOVED="TRUE"
+    ></LACQENTRY>
+
+    <LACQENTRY
+        CDMI_XML_SCENARIO="Persistent license.  Basic expiration plus first play expiration.  Alternative session types #1."
+        CDMI_ENABLED="TRUE"
+        CDMI_SS_NOT_REQUIRED="TRUE"
+        CDMI_SD_NOT_REQUIRED="FALSE"
+
+        CDMI_ALLOWED_SESSION_TYPES="4 persistent-license"
+        CDMI_SESSION_TYPE="persistent-license"
+
+        CDMI_CALL_SET_CERTIFICATE="FALSE"
+
+        CDMI_LACQ_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:true,end:20500520,firstexp:300,rt:true)"
+        CDMI_EXPIRATION_HIGH="0x24e"
+        CDMI_EXPIRATION_LOW="0x9a30e400"
+        CDMI_EXPIRATION_FIRSTPLAY="TRUE"
+        CDMI_EXPIRATION_FIRSTPLAY_VALUE="300"
+
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE="TRUE"
+        CDMI_REMOVE_PERFORM_HTTP="TRUE"
+        CDMI_SECURE_STOP_URL="N/A"
+        CDMI_SECURE_DELETE_URL="https://test.playready.microsoft.com/directtaps/svc/pr42/rightsmanager.asmx"
+
+        CDMI_CALL_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_VERIFY_SESSION_REMOVED="TRUE"
+    ></LACQENTRY>
+
+    <LACQENTRY
+        CDMI_XML_SCENARIO="Non-persist license.  Secure Stop."
+        CDMI_ENABLED="TRUE"
+        CDMI_SS_NOT_REQUIRED="FALSE"
+        CDMI_SD_NOT_REQUIRED="TRUE"
+
+        CDMI_ALLOWED_SESSION_TYPES="2 persistent-usage-record"
+        CDMI_SESSION_TYPE="persistent-usage-record"
+
+        CDMI_CALL_SET_CERTIFICATE="TRUE"
+
+        CDMI_LACQ_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,end:20500520,firstexp:700,rt:true,ss:true)"
+        CDMI_EXPIRATION_HIGH="0x24e"
+        CDMI_EXPIRATION_LOW="0x9a30e400"
+        CDMI_EXPIRATION_FIRSTPLAY="TRUE"
+        CDMI_EXPIRATION_FIRSTPLAY_VALUE="700"
+
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE="TRUE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE="FALSE"
+        CDMI_REMOVE_PERFORM_HTTP="TRUE"
+        CDMI_SECURE_STOP_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx"
+        CDMI_SECURE_DELETE_URL="N/A"
+
+        CDMI_CALL_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_VERIFY_SESSION_REMOVED="TRUE"
+    ></LACQENTRY>
+
+    <LACQENTRY
+        CDMI_XML_SCENARIO="Persistent license.  Basic expiration plus first play expiration. Don't call remove immediately.  Reload the session and call remove."
+        CDMI_ENABLED="TRUE"
+        CDMI_SS_NOT_REQUIRED="TRUE"
+        CDMI_SD_NOT_REQUIRED="FALSE"
+
+        CDMI_ALLOWED_SESSION_TYPES="4 persistent-license"
+        CDMI_SESSION_TYPE="persistent-license"
+
+        CDMI_CALL_SET_CERTIFICATE="FALSE"
+
+        CDMI_LACQ_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:true,end:20500520,firstexp:900,rt:true)"
+        CDMI_EXPIRATION_HIGH="0x24e"
+        CDMI_EXPIRATION_LOW="0x9a30e400"
+        CDMI_EXPIRATION_FIRSTPLAY="TRUE"
+        CDMI_EXPIRATION_FIRSTPLAY_VALUE="900"
+
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE="FALSE"
+        CDMI_REMOVE_PERFORM_HTTP="TRUE"
+        CDMI_SECURE_STOP_URL="N/A"
+        CDMI_SECURE_DELETE_URL="https://test.playready.microsoft.com/directtaps/svc/pr42/rightsmanager.asmx"
+
+        CDMI_CALL_LOAD="TRUE"
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD="TRUE"
+        
+        CDMI_VERIFY_SESSION_REMOVED="TRUE"
+    ></LACQENTRY>
+
+    <LACQENTRY
+        CDMI_XML_SCENARIO="Non-persist license.  Secure Stop.  Don't call remove immediately.  Reload the session and call remove, challenge comes from remove."
+        CDMI_ENABLED="TRUE"
+        CDMI_SS_NOT_REQUIRED="FALSE"
+        CDMI_SD_NOT_REQUIRED="TRUE"
+
+        CDMI_ALLOWED_SESSION_TYPES="2 persistent-usage-record"
+        CDMI_SESSION_TYPE="persistent-usage-record"
+
+        CDMI_CALL_SET_CERTIFICATE="TRUE"
+
+        CDMI_LACQ_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,end:20500520,firstexp:700,rt:true,ss:true)"
+        CDMI_EXPIRATION_HIGH="0x24e"
+        CDMI_EXPIRATION_LOW="0x9a30e400"
+        CDMI_EXPIRATION_FIRSTPLAY="TRUE"
+        CDMI_EXPIRATION_FIRSTPLAY_VALUE="700"
+
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE="FALSE"
+        CDMI_REMOVE_PERFORM_HTTP="TRUE"
+        CDMI_SECURE_STOP_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx"
+        CDMI_SECURE_DELETE_URL="N/A"
+
+        CDMI_CALL_LOAD="TRUE"
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD="TRUE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_VERIFY_SESSION_REMOVED="TRUE"
+    ></LACQENTRY>
+
+    <!--
+         MSFT:9822962:PK3.3 EMEv3 CDMI: Design and implement Record of License Destruction, both client and server.
+
+         Based on this existing scenario:
+         CDMI_XML_SCENARIO="Non-persist license.  Secure Stop.  Call remove immediately, but don't perform HTTP.  Reload the session for removal."
+
+         We need a scenario like this one once record of license destruction is available.
+         CDMI_XML_SCENARIO="Persistent license.  Basic expiration plus first play expiration.  Call remove immediately, but don't perform HTTP.  Reload the session for removal."
+    -->
+
+    <LACQENTRY
+        CDMI_XML_SCENARIO="Non-persist license.  Secure Stop.  Call remove immediately, but don't perform HTTP.  Reload the session for removal, challenge comes from remove."
+        CDMI_ENABLED="TRUE"
+        CDMI_SS_NOT_REQUIRED="FALSE"
+        CDMI_SD_NOT_REQUIRED="TRUE"
+
+        CDMI_ALLOWED_SESSION_TYPES="2 persistent-usage-record"
+        CDMI_SESSION_TYPE="persistent-usage-record"
+
+        CDMI_CALL_SET_CERTIFICATE="TRUE"
+
+        CDMI_LACQ_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,end:20500520,firstexp:700,rt:true,ss:true)"
+        CDMI_EXPIRATION_HIGH="0x24e"
+        CDMI_EXPIRATION_LOW="0x9a30e400"
+        CDMI_EXPIRATION_FIRSTPLAY="TRUE"
+        CDMI_EXPIRATION_FIRSTPLAY_VALUE="700"
+
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE="TRUE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE="FALSE"
+        CDMI_REMOVE_PERFORM_HTTP="FALSE"
+        CDMI_SECURE_STOP_URL="https://test.playready.microsoft.com/service/rightsmanager.asmx"
+        CDMI_SECURE_DELETE_URL="N/A"
+
+        CDMI_CALL_LOAD="TRUE"
+        CDMI_CALL_REMOVE_EXPECTING_NO_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_STOP_CHALLENGE_POST_LOAD="TRUE"
+        CDMI_CALL_REMOVE_EXPECTING_SECURE_DELETE_CHALLENGE_POST_LOAD="FALSE"
+        CDMI_VERIFY_SESSION_REMOVED="TRUE"
+    ></LACQENTRY>
+
+</LACQLIST>
+

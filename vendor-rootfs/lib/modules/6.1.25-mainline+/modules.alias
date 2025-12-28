@@ -1,0 +1,17 @@
+# Aliases extracted from modules themselves.
+alias of:N*T*Carm,mali-valhall-csfC* panthor
+alias of:N*T*Carm,mali-valhall-csf panthor
+alias of:N*T*Cmediatek,mt8698-maliC* panthor
+alias of:N*T*Cmediatek,mt8698-mali panthor
+alias of:N*T*Crockchip,rk3588-maliC* panthor
+alias of:N*T*Crockchip,rk3588-mali panthor
+alias net-pf-16-proto-16-family-nl80211 cfg80211
+alias of:N*T*Carm,mali-valhallC* mali_kbase
+alias of:N*T*Carm,mali-valhall mali_kbase
+alias of:N*T*Carm,mali-bifrostC* mali_kbase
+alias of:N*T*Carm,mali-bifrost mali_kbase
+alias of:N*T*Carm,mali-midgardC* mali_kbase
+alias of:N*T*Carm,mali-midgard mali_kbase
+alias of:N*T*Carm,malit6xxC* mali_kbase
+alias of:N*T*Carm,malit6xx mali_kbase
+alias sdio:c*v037Ad7603* wlan_mt76x3_sdio

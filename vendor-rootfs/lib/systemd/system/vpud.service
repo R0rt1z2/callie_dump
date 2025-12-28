@@ -1,0 +1,32 @@
+[Unit]
+Description=VPU Daemon
+DefaultDependencies=no
+BindsTo=dev-vcu.device
+After=dev-vcu.device
+Before=sysinit.target
+
+[Service]
+PrivateNetwork=true
+User=media
+Group=graphic
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+ProtectKernelLogs=true
+SystemCallFilter=@system-service @basic-io @file-system @ipc @process
+SystemCallErrorNumber=EPERM
+RestrictSUIDSGID=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectKernelModules=true
+SystemCallArchitectures=native
+SupplementaryGroups=media video tee
+CapabilityBoundingSet=CAP_SYS_NICE
+AmbientCapabilities=CAP_SYS_NICE
+ExecStart=/vendor/usr/bin/vpud -f
+Restart=always
+StandardOutput=tty
+StandardError=tty
+CPUSchedulingPolicy=rr
+
+[Install]
+WantedBy=sysinit.target

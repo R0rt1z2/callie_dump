@@ -1,0 +1,12 @@
+[Unit]
+Description=prop Daemon
+
+[Service]
+User=system
+Group=system
+SmackProcessLabel=System
+ExecStart=/vendor/usr/bin/prop
+Restart=always
+
+[Install]
+WantedBy=basic.target

@@ -1,0 +1,36 @@
+[Unit]
+Description=zram-conf
+After=swap.target
+
+[Service]
+User=system
+Group=system
+SupplementaryGroups=disk
+Type=oneshot
+RemainAfterExit=true
+
+ExecStartPre=+/sbin/mkswap /dev/zram0
+ExecStart=+/sbin/swapon /dev/zram0
+ExecStop=/sbin/swapoff /dev/zram0
+
+PrivateNetwork=true
+SmackProcessLabel=System
+SupplementaryGroups=
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+Alias=zram-conf
+WantedBy=sysinit.target

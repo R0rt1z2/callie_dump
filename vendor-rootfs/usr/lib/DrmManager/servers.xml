@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<SERVERLIST>
+    <!--
+    The construct <tag parm="value"/> cannot be used. There must be discrete <tag></tag> constucts.
+    This is due to a limitation in the XML parsing functions used to iterate through this file.
+        
+    Attribute descriptions:
+    
+    <SERVER
+        // Version of the PlayReady server software running on this server.
+        // This is not used in test cases but may be useful for troubleshooting.
+        PKTestServerVersion="4.0.0"
+                
+        // Default Server URI
+        PKTestServerURI="<full url>"
+        
+        // Server URI for tests involving domains
+        PKTestServerURIDomains="<full url>"
+        
+        // Server URI for tests involving domains that need a different account ID than the default
+        PKTestServerURIDomains2="<full url>"
+        
+        // Server URI for tests involving domains that need a domain renew required response
+        PKTestServerURIDomainsExpired="<full url>"
+        
+        // Server URI for tests involving Silverlight licenses
+        PKTestServerURISimpleNonPersist="<full url>"
+        
+        // Server URI for tests that need to specify an explicit KID
+        PKTestServerURIKid="<full url>"
+
+        // Server URI for tests that are doing secure stop
+        // Ignored unless PKTestServerFeatureSecureStop="TRUE"
+        PKTestServerURISecureStop="<full url>"
+
+        // Does this server support license response acknowledgements,
+        // i.e. does it include a transaction ID in the license response:  Boolean, "TRUE" or "FALSE"
+        PKTestServerFeatureLicenseAck="FALSE"
+        
+        // Does this server support license response acknowledgements for domain-bound licenses,
+        // i.e. does it include a transaction ID in the license response:  Boolean, "TRUE" or "FALSE"
+        PKTestServerFeatureLicenseAckDomains="FALSE"
+        
+        // Does this server support domain-bound licenses:  Boolean, "TRUE" or "FALSE"
+        PKTestServerFeatureDomains="FALSE"
+        
+        // Does this server support Silverlight licenses:  Boolean, "TRUE" or "FALSE"
+        PKTestServerFeatureSilverlight="FALSE"
+        
+        // Does this server include custom data in its default license responses:  Boolean, "TRUE" or "FALSE"
+        PKTestServerFeatureCustomDataInResponse="FALSE"
+        
+        // Does this server include custom data in its domain-bound license responses:  Boolean, "TRUE" or "FALSE"
+        PKTestServerFeatureCustomDataInResponseDomains="FALSE"
+        
+        // Does this server include custom data in its Silverlight license responses:  Boolean, "TRUE" or "FALSE"
+        PKTestServerFeatureCustomDataInResponseSilverlight="FALSE"
+        
+        // Does this server include custom data in its default license acknowledgement responses:  Boolean, "TRUE" or "FALSE"
+        PKTestServerFeatureCustomDataInAckResponse="FALSE"
+
+        // Does this server include custom data in its domain-bound license acknowledgement responses:  Boolean, "TRUE" or "FALSE"
+        PKTestServerFeatureCustomDataInAckResponseDomains="FALSE"
+
+        // Does this server support an empty v4.1 header in a license request: Boolean, "TRUE" or "FALSE"
+        PKTestServerFeatureSupportEmptyV41Header="FALSE"
+
+        // For servers that have PKTestServerFeatureSupportEmptyV41Header set to FALSE, is the legacy error code returned
+        // from the server DRM_E_SERVER_INVALID_MESSAGE instead of DRM_E_SERVER_INTERNAL_ERROR: Boolean, "TRUE" or "FALSE"
+        PKTestServerFeatureEmptyV41HeaderErrorLegacy="FALSE"
+
+        // Does this server support Secure Stop: Boolean, "TRUE" or "FALSE"
+        PKTestServerFeatureSecureStop="FALSE"
+
+        // Does this server support SecureStop2: Boolean, "TRUE" or "FALSE"
+        // Ignored unless PKTestServerFeatureSecureStop="TRUE"
+        PKTestServerFeatureSecureStop2="FALSE"
+
+    ></SERVER>
+    
+    -->
+
+    <!-- Note: This is the current public test server in use by customers -->
+    <SERVER
+        PKTestServerVersion="4.0.0"
+        PKTestServerURI="http://test.playready.microsoft.com/service/rightsmanager.asmx"
+        PKTestServerURIDomains="http://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(d:true,svcid:DEB47F00-8A3B-416D-9B1E-5D55FD023044,aid:33343536-3132-3930-3837-363534333231)"
+        PKTestServerURIDomains2="http://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(d:true,svcid:DEB47F00-8A3B-416D-9B1E-5D55FD023044,aid:3435E635-3233-3031-3938-373635343332)"
+        PKTestServerURIDomainsExpired="http://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(d:true,svcid:DEB47F00-8A3B-416D-9B1E-5D55FD023044,aid:33343536-3132-3930-3837-363534333231,err:0x8004C606)"
+        PKTestServerURISimpleNonPersist="http://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(simple:true)"
+        PKTestServerURIKid="http://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(kid:54FE161B-A18B-4483-8F1E-22491BC53314)"
+        PKTestServerURISecureStop="http://test.playready.microsoft.com/service/rightsmanager.asmx?cfg=(per:false,ss:true,ss2key:NBI0EjQSNBISNBI0EjQSNA==)"
+        PKTestServerFeatureLicenseAck="TRUE"
+        PKTestServerFeatureLicenseAckDomains="TRUE"
+        PKTestServerFeatureDomains="TRUE"
+        PKTestServerFeatureDomainsExpiredData="TRUE"
+        PKTestServerFeatureSilverlight="TRUE"
+        PKTestServerFeatureCustomDataInResponse="FALSE"
+        PKTestServerFeatureCustomDataInResponseDomains="FALSE"
+        PKTestServerFeatureCustomDataInResponseSilverlight="TRUE"
+        PKTestServerFeatureCustomDataInAckResponse="TRUE"
+        PKTestServerFeatureCustomDataInAckResponseDomains="FALSE"
+        PKTestServerFeatureSupportEmptyV41Header="TRUE"
+        PKTestServerFeatureEmptyV41HeaderErrorLegacy="FALSE"
+        PKTestServerFeatureSecureStop="TRUE"
+        PKTestServerFeatureSecureStop2="FALSE"
+    ></SERVER>
+
+    <!-- Note: These are public and versioned servers to do regression testing-->
+    <SERVER
+        PKTestServerVersion="4.2.0"
+        PKTestServerURI="http://test.playready.microsoft.com/directtaps/svc/pr42/rightsmanager.asmx"
+        PKTestServerURIDomains="http://test.playready.microsoft.com/directtaps/svc/pr42/rightsmanager.asmx?cfg=(d:true,svcid:DEB47F00-8A3B-416D-9B1E-5D55FD023044,aid:33343536-3132-3930-3837-363534333231)"
+        PKTestServerURIDomains2="http://test.playready.microsoft.com/directtaps/svc/pr42/rightsmanager.asmx?cfg=(d:true,svcid:DEB47F00-8A3B-416D-9B1E-5D55FD023044,aid:3435E635-3233-3031-3938-373635343332)"
+        PKTestServerURIDomainsExpired="http://test.playready.microsoft.com/directtaps/svc/pr42/rightsmanager.asmx?cfg=(d:true,svcid:DEB47F00-8A3B-416D-9B1E-5D55FD023044,aid:33343536-3132-3930-3837-363534333231,err:0x8004C606)"
+        PKTestServerURISimpleNonPersist="http://test.playready.microsoft.com/directtaps/svc/pr42/rightsmanager.asmx?cfg=(simple:true)"
+        PKTestServerURIKid="http://test.playready.microsoft.com/directtaps/svc/pr42/rightsmanager.asmx?cfg=(kid:54FE161B-A18B-4483-8F1E-22491BC53314)"
+        PKTestServerURISecureStop="http://test.playready.microsoft.com/directtaps/svc/pr42/rightsmanager.asmx?cfg=(per:false,ss:true,ss2key:NBI0EjQSNBISNBI0EjQSNA==)"
+        PKTestServerFeatureLicenseAck="TRUE"
+        PKTestServerFeatureLicenseAckDomains="TRUE"
+        PKTestServerFeatureDomains="TRUE"
+        PKTestServerFeatureDomainsExpiredData="TRUE"
+        PKTestServerFeatureSilverlight="TRUE"
+        PKTestServerFeatureCustomDataInResponse="FALSE"
+        PKTestServerFeatureCustomDataInResponseDomains="FALSE"
+        PKTestServerFeatureCustomDataInResponseSilverlight="TRUE"
+        PKTestServerFeatureCustomDataInAckResponse="FALSE"
+        PKTestServerFeatureCustomDataInAckResponseDomains="FALSE"
+        PKTestServerFeatureSupportEmptyV41Header="TRUE"
+        PKTestServerFeatureEmptyV41HeaderErrorLegacy="FALSE"
+        PKTestServerFeatureSecureStop="TRUE"
+        PKTestServerFeatureSecureStop2="TRUE"
+    ></SERVER>
+    <SERVER
+        PKTestServerVersion="4.0.0"
+        PKTestServerURI="http://test.playready.microsoft.com/directtaps/svc/pr40/rightsmanager.asmx"
+        PKTestServerURIDomains="http://test.playready.microsoft.com/directtaps/svc/pr40/rightsmanager.asmx?cfg=(d:true,svcid:DEB47F00-8A3B-416D-9B1E-5D55FD023044,aid:33343536-3132-3930-3837-363534333231)"
+        PKTestServerURIDomains2="http://test.playready.microsoft.com/directtaps/svc/pr40/rightsmanager.asmx?cfg=(d:true,svcid:DEB47F00-8A3B-416D-9B1E-5D55FD023044,aid:3435E635-3233-3031-3938-373635343332)"
+        PKTestServerURIDomainsExpired="http://test.playready.microsoft.com/directtaps/svc/pr40/rightsmanager.asmx?cfg=(d:true,svcid:DEB47F00-8A3B-416D-9B1E-5D55FD023044,aid:33343536-3132-3930-3837-363534333231,err:0x8004C606)"
+        PKTestServerURISimpleNonPersist="http://test.playready.microsoft.com/directtaps/svc/pr40/rightsmanager.asmx?cfg=(simple:true)"
+        PKTestServerURIKid="http://test.playready.microsoft.com/directtaps/svc/pr40/rightsmanager.asmx?cfg=(kid:54FE161B-A18B-4483-8F1E-22491BC53314)"
+        PKTestServerURISecureStop="http://test.playready.microsoft.com/directtaps/svc/pr40/rightsmanager.asmx?cfg=(per:false,ss:true,ss2key:NBI0EjQSNBISNBI0EjQSNA==)"
+        PKTestServerFeatureLicenseAck="TRUE"
+        PKTestServerFeatureLicenseAckDomains="TRUE"
+        PKTestServerFeatureDomains="TRUE"
+        PKTestServerFeatureDomainsExpiredData="TRUE"
+        PKTestServerFeatureSilverlight="TRUE"
+        PKTestServerFeatureCustomDataInResponse="FALSE"
+        PKTestServerFeatureCustomDataInResponseDomains="FALSE"
+        PKTestServerFeatureCustomDataInResponseSilverlight="TRUE"
+        PKTestServerFeatureCustomDataInAckResponse="FALSE"
+        PKTestServerFeatureCustomDataInAckResponseDomains="FALSE"
+        PKTestServerFeatureSupportEmptyV41Header="TRUE"
+        PKTestServerFeatureEmptyV41HeaderErrorLegacy="FALSE"
+        PKTestServerFeatureSecureStop="TRUE"
+        PKTestServerFeatureSecureStop2="FALSE"
+    ></SERVER>
+    <SERVER
+        PKTestServerVersion="3.3.0"
+        PKTestServerURI="http://test.playready.microsoft.com/directtaps/svc/pr33/rightsmanager.asmx"
+        PKTestServerURIDomains="http://test.playready.microsoft.com/directtaps/svc/pr33/rightsmanager.asmx?cfg=(d:true,svcid:DEB47F00-8A3B-416D-9B1E-5D55FD023044,aid:33343536-3132-3930-3837-363534333231)"
+        PKTestServerURIDomains2="http://test.playready.microsoft.com/directtaps/svc/pr33/rightsmanager.asmx?cfg=(d:true,svcid:DEB47F00-8A3B-416D-9B1E-5D55FD023044,aid:3435E635-3233-3031-3938-373635343332)"
+        PKTestServerURIDomainsExpired="http://test.playready.microsoft.com/directtaps/svc/pr33/rightsmanager.asmx?cfg=(d:true,svcid:DEB47F00-8A3B-416D-9B1E-5D55FD023044,aid:33343536-3132-3930-3837-363534333231,err:0x8004C606)"
+        PKTestServerURISimpleNonPersist="http://test.playready.microsoft.com/directtaps/svc/pr33/rightsmanager.asmx?cfg=(simple:true)"
+        PKTestServerURIKid="http://test.playready.microsoft.com/directtaps/svc/pr33/rightsmanager.asmx?cfg=(kid:54FE161B-A18B-4483-8F1E-22491BC53314)"
+        PKTestServerURISecureStop="http://test.playready.microsoft.com/directtaps/svc/pr33/rightsmanager.asmx?cfg=(per:false,ss:true,ss2key:NBI0EjQSNBISNBI0EjQSNA==)"
+        PKTestServerFeatureLicenseAck="TRUE"
+        PKTestServerFeatureLicenseAckDomains="TRUE"
+        PKTestServerFeatureDomains="TRUE"
+        PKTestServerFeatureDomainsExpiredData="FALSE"
+        PKTestServerFeatureSilverlight="TRUE"
+        PKTestServerFeatureCustomDataInResponse="FALSE"
+        PKTestServerFeatureCustomDataInResponseDomains="FALSE"
+        PKTestServerFeatureCustomDataInResponseSilverlight="TRUE"
+        PKTestServerFeatureCustomDataInAckResponse="FALSE"
+        PKTestServerFeatureCustomDataInAckResponseDomains="FALSE"
+        PKTestServerFeatureSupportEmptyV41Header="FALSE"
+        PKTestServerFeatureEmptyV41HeaderErrorLegacy="FALSE"
+        PKTestServerFeatureSecureStop="TRUE"
+        PKTestServerFeatureSecureStop2="FALSE"
+    ></SERVER>
+    <SERVER
+        PKTestServerVersion="2.1.0"
+        PKTestServerURI="http://test.playready.microsoft.com/directtaps/pr/svc/rightsmanager.asmx"
+        PKTestServerURIDomains="http://test.playready.microsoft.com/directtaps/pr/svc/rightsmanager.asmx?UseDomains=1"
+        PKTestServerURIDomains2="http://test.playready.microsoft.com/directtaps/pr/svc/rightsmanager.asmx?UseDomains=1"
+        PKTestServerURIDomainsExpired="http://test.playready.microsoft.com/directtaps/pr/svc/rightsmanager.asmx?UseDomains=1"
+        PKTestServerURISimpleNonPersist="http://test.playready.microsoft.com/directtaps/pr/svc/rightsmanager.asmx?UseSimpleNonPersistentLicense=1"
+        PKTestServerURIKid="http://test.playready.microsoft.com/directtaps/pr/svc/rightsmanager.asmx"
+        PKTestServerFeatureLicenseAck="TRUE"
+        PKTestServerFeatureLicenseAckDomains="FALSE"
+        PKTestServerFeatureDomains="FALSE"
+        PKTestServerFeatureDomainsExpiredData="FALSE"
+        PKTestServerFeatureSilverlight="TRUE"
+        PKTestServerFeatureCustomDataInResponse="FALSE"
+        PKTestServerFeatureCustomDataInResponseDomains="FALSE"
+        PKTestServerFeatureCustomDataInResponseSilverlight="TRUE"
+        PKTestServerFeatureCustomDataInAckResponse="FALSE"
+        PKTestServerFeatureCustomDataInAckResponseDomains="FALSE"
+        PKTestServerFeatureSupportEmptyV41Header="FALSE"
+        PKTestServerFeatureEmptyV41HeaderErrorLegacy="FALSE"
+        PKTestServerFeatureSecureStop="FALSE"
+    ></SERVER>
+    <SERVER
+        PKTestServerVersion="2.0.0"
+        PKTestServerURI="http://test.playready.microsoft.com/directtaps/svc/pr20/rightsmanager.asmx?PlayRight=1"
+        PKTestServerURIDomains="http://test.playready.microsoft.com/directtaps/svc/pr20/rightsmanager.asmx?UseDomains=1"
+        PKTestServerURIDomains2="http://test.playready.microsoft.com/directtaps/svc/pr20/rightsmanager.asmx?UseDomains=1"
+        PKTestServerURIDomainsExpired="http://test.playready.microsoft.com/directtaps/svc/pr20/rightsmanager.asmx?UseDomains=1"
+        PKTestServerURISimpleNonPersist="http://test.playready.microsoft.com/directtaps/svc/pr20/rightsmanager.asmx?UseSimpleNonPersistentLicense=1"
+        PKTestServerURIKid="http://test.playready.microsoft.com/directtaps/svc/pr20/rightsmanager.asmx?PlayRight=1"
+        PKTestServerFeatureLicenseAck="TRUE"
+        PKTestServerFeatureLicenseAckDomains="FALSE"
+        PKTestServerFeatureDomains="FALSE"
+        PKTestServerFeatureDomainsExpiredData="FALSE"
+        PKTestServerFeatureSilverlight="TRUE"
+        PKTestServerFeatureCustomDataInResponse="TRUE"
+        PKTestServerFeatureCustomDataInResponseDomains="FALSE"
+        PKTestServerFeatureCustomDataInResponseSilverlight="TRUE"
+        PKTestServerFeatureCustomDataInAckResponse="FALSE"
+        PKTestServerFeatureCustomDataInAckResponseDomains="FALSE"
+        PKTestServerFeatureSupportEmptyV41Header="FALSE"
+        PKTestServerFeatureEmptyV41HeaderErrorLegacy="FALSE"
+        PKTestServerFeatureSecureStop="FALSE"
+    ></SERVER>
+    <SERVER
+        PKTestServerVersion="1.5.2"
+        PKTestServerURI="http://test.playready.microsoft.com/directtaps/svc/pr152/rightsmanager.asmx?PlayRight=1"
+        PKTestServerURIDomains="http://test.playready.microsoft.com/directtaps/svc/pr152/rightsmanager.asmx?UseDomains=1"
+        PKTestServerURIDomains2="http://test.playready.microsoft.com/directtaps/svc/pr152/rightsmanager.asmx?UseDomains=1"
+        PKTestServerURIDomainsExpired="http://test.playready.microsoft.com/directtaps/svc/pr152/rightsmanager.asmx?UseDomains=1"
+        PKTestServerURISimpleNonPersist="http://test.playready.microsoft.com/directtaps/svc/pr152/rightsmanager.asmx?UseSimpleNonPersistentLicense=1"
+        PKTestServerURIKid="http://test.playready.microsoft.com/directtaps/svc/pr152/rightsmanager.asmx?PlayRight=1"
+        PKTestServerFeatureLicenseAck="FALSE"
+        PKTestServerFeatureLicenseAckDomains="FALSE"
+        PKTestServerFeatureDomains="FALSE"
+        PKTestServerFeatureDomainsExpiredData="FALSE"
+        PKTestServerFeatureSilverlight="FALSE"
+        PKTestServerFeatureCustomDataInResponse="TRUE"
+        PKTestServerFeatureCustomDataInResponseDomains="FALSE"
+        PKTestServerFeatureCustomDataInResponseSilverlight="FALSE"
+        PKTestServerFeatureCustomDataInAckResponse="TRUE"
+        PKTestServerFeatureCustomDataInAckResponseDomains="TRUE"
+        PKTestServerFeatureSupportEmptyV41Header="FALSE"
+        PKTestServerFeatureEmptyV41HeaderErrorLegacy="TRUE"
+        PKTestServerFeatureSecureStop="FALSE"
+    ></SERVER>
+</SERVERLIST>
+

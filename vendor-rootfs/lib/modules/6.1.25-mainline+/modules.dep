@@ -1,0 +1,16 @@
+kernel/lib/crypto/libarc4.ko:
+kernel/drivers/gpu/drm/drm_exec.ko:
+kernel/drivers/gpu/drm/drm_gpuvm.ko: kernel/drivers/gpu/drm/drm_exec.ko
+kernel/drivers/gpu/drm/drm_shmem_helper.ko:
+kernel/drivers/gpu/drm/scheduler/gpu-sched.ko:
+kernel/drivers/gpu/drm/panthor/panthor.ko: kernel/drivers/gpu/drm/drm_gpuvm.ko kernel/drivers/gpu/drm/drm_exec.ko kernel/drivers/gpu/drm/drm_shmem_helper.ko kernel/drivers/gpu/drm/scheduler/gpu-sched.ko
+kernel/drivers/misc/amazon_logger_test.ko:
+kernel/net/ipv4/tcp_bic.ko:
+kernel/net/ipv4/tcp_westwood.ko:
+kernel/net/ipv4/tcp_htcp.ko:
+kernel/net/wireless/cfg80211.ko:
+kernel/net/mac80211/mac80211.ko: kernel/lib/crypto/libarc4.ko kernel/net/wireless/cfg80211.ko
+device_module/drivers/gpu/arm/midgard/mali_kbase.ko:
+device_module/drivers/misc/mediatek/et/mtk_et.ko:
+mediatek/wifi/wlan_mt76x3_sdio_prealloc.ko:
+mediatek/wifi/wlan_mt76x3_sdio.ko: mediatek/wifi/wlan_mt76x3_sdio_prealloc.ko kernel/net/wireless/cfg80211.ko

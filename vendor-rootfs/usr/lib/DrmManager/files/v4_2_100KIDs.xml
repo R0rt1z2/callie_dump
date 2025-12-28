@@ -1,0 +1,116 @@
+<WRMHEADER version="4.2.0.0">
+    <DATA>
+        <LA_URL>http://www.contoso.com/licenseacq.asp</LA_URL>
+        <LUI_URL>http://www.contoso.com/licenseuiacq.asp</LUI_URL>
+        <DS_ID>AH+03juKbUGbHl1V/QIwRA==</DS_ID>
+        <CID>188</CID>
+        <PROTECTINFO>
+            <KIDS> 
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhIw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhJA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhJQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhJg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhJw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhKA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhKQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhKg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhKw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhLA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhLQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhLg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhLw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhMA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhMQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhMg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhMw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhNA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhNQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhNg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhNw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhOA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhOQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhOg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhOw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhPA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhPQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhPg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhPw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhQA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhQQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhQg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhQw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhRA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhRQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhRg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhRw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhSA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhSQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhSg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhSw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhTA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhTQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhTg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhTw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhUA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhUQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhUg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhUw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhVA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhVQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhVg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhVw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhWA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhWQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhWg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhWw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhXA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhXQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhXg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhXw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhYA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhYQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhYg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhYw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhZA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhZQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhZg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhZw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhaA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhaQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhag=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhaw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhbA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhbQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhbg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhbw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhcA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhcQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhcg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhcw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhdA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhdQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhdg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhdw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQheA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQheQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQheg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhew=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhfA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhfQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhfg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhfw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhgA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhgQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhgg=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhgw=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhhA=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhhQ=="></KID>
+                <KID ALGID="AESCTR" VALUE="nz/NueNnHDgdPwHsbrQhhg=="></KID>
+            </KIDS>                
+        </PROTECTINFO>
+        <DECRYPTORSETUP>ONDEMAND</DECRYPTORSETUP>
+        <NAME>V4Indiv22.wma</NAME>
+        <OWNER>V4SRV</OWNER>
+        <SECURITYVERSION>2.2</SECURITYVERSION>
+    </DATA>
+</WRMHEADER>

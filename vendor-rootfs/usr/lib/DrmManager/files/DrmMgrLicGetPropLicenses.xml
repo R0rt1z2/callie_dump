@@ -1,0 +1,89 @@
+<RightsPool>
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple Can Persist"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple Cannot Persist"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    LID="NONCE"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    CannotPersist="TRUE"
+  />
+  
+  <LicenseRights
+   Type="Root"
+   TestCaseID="Root Can Persist"
+   AllowPlay="TRUE"
+   KID="pgUadCv6D0KmSrTgf1HV0w=="
+   ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+  
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root Cannot Persist"
+    AllowPlay="TRUE"
+    KID="pgUadCv6D0KmSrTgf1HV0w=="
+    LID="NONCE"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    CannotPersist="TRUE"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf Can Persist"
+    AllowPlay="TRUE"
+    UplinkKIDs="pgUadCv6D0KmSrTgf1HV0w=="
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf Cannot Persist"
+    AllowPlay="TRUE"
+    UplinkKIDs="pgUadCv6D0KmSrTgf1HV0w=="
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    LID="NONCE"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    CannotPersist="TRUE"
+  />
+
+  <LicenseRights
+    Type="Simple"
+    TestCaseID="Simple SL150"
+    AllowPlay="TRUE"
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    MinimumSecurityLevel="150"
+  />
+
+  <LicenseRights
+    Type="Root"
+    TestCaseID="Root SL150"
+    AllowPlay="TRUE"
+    KID="pgUadCv6D0KmSrTgf1HV0w=="
+    LID="NONCE"
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    MinimumSecurityLevel="150"
+  />
+
+  <LicenseRights
+    Type="Leaf"
+    TestCaseID="Leaf SL100"
+    AllowPlay="TRUE"
+    UplinkKIDs="pgUadCv6D0KmSrTgf1HV0w=="
+    KID="nz/NueNnHDgdPwHsbrQhIw=="
+    ServerSeed="XVBovsmzhP9gRIZxWfFta3VVRPzVEWmJsazEJ46I"
+    MinimumSecurityLevel="100"
+  />
+
+</RightsPool>
+

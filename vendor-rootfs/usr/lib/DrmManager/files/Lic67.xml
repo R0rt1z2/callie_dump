@@ -1,0 +1,8 @@
+<WRMHEADER xmlns="http://schemas.microsoft.com/DRM/2007/03/PlayReadyHeader" version="4.2.0.0">
+<DATA>
+<KID ALGID="AESCTR" VALUE="YjI5NmU3M2UtMjY3ZC00ZA=="/>
+<LA_URL>http://www.contoso.com/rightsmanager.asmx</LA_URL>
+<LUI_URL>http://www.contoso.com/rightsmanager.asmx</LUI_URL>
+<CUSTOMATTRIBUTES xmlns="">null</CUSTOMATTRIBUTES>
+</DATA>
+</WRMHEADER>

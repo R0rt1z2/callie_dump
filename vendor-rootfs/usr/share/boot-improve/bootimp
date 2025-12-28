@@ -1,0 +1,10 @@
+#!/bin/bash
+echo $1
+
+if [ "$1" = "on_late_fs" ]; then
+    echo "Set 2048 to /sys/block/mmcblk0/queue/read_ahead_kb"
+    echo 2048 > /sys/block/mmcblk0/queue/read_ahead_kb
+elif [ "$1" = "on_boot_complete" ]; then
+    echo "Set 128 to /sys/block/mmcblk0/queue/read_ahead_kb"
+    echo 128 > /sys/block/mmcblk0/queue/read_ahead_kb
+fi

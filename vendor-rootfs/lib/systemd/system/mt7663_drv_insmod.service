@@ -1,0 +1,13 @@
+[Unit]
+Description=mt7663_drv_insmod
+DefaultDependencies=no
+
+[Service]
+User=system
+Grop=system
+AmbientCapabilities=CAP_SYS_MODULE CAP_SYS_BOOT CAP_SYS_ADMIN CAP_NET_ADMIN
+Type=simple
+ExecStart=/bin/sh /vendor/etc/mt7663_drv_insmod.sh
+
+[Install]
+WantedBy=sysinit.target
