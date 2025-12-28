@@ -1,0 +1,46 @@
+FIT description: U-Boot fitImage for Yocto Basic Baseline/6.1/callie
+Created:         Thu Oct 23 22:02:28 2025
+ Image 0 (kernel-1)
+  Description:  Linux
+  Created:      Thu Oct 23 22:02:28 2025
+  Type:         Kernel Image
+  Compression:  uncompressed
+  Data Size:    7668736 Bytes = 7489.00 KiB = 7.31 MiB
+  Architecture: ARM
+  OS:           Linux
+  Load Address: 0x40080000
+  Entry Point:  0x40080000
+  Hash algo:    sha256
+  Hash value:   87ef738541f3445dbf9fe69ca3f62a15e5af6b91cb4df22a174949c0e049355f
+ Image 1 (ramdisk-1)
+  Description:  Ramdisk Image
+  Created:      Thu Oct 23 22:02:28 2025
+  Type:         RAMDisk Image
+  Compression:  uncompressed
+  Data Size:    13112219 Bytes = 12804.90 KiB = 12.50 MiB
+  Architecture: ARM
+  OS:           Linux
+  Load Address: 0x62000000
+  Entry Point:  0x62000000
+  Hash algo:    sha256
+  Hash value:   cd5d95d31ff7710d71fd2c077fe8a15b9a900475ecef2d220083b1c8fe95317d
+ Image 2 (fdt-1)
+  Description:  Flattened Device Tree blob for Callie
+  Created:      Thu Oct 23 22:02:28 2025
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    73371 Bytes = 71.65 KiB = 0.07 MiB
+  Architecture: ARM
+  Load Address: 0x46000000
+  Hash algo:    sha256
+  Hash value:   0cdcc7e2a6ab272cb86845deee52b9b15cfdb34b645ab2d35b03c6f0f5a87dc9
+ Default Configuration: 'conf-1'
+ Configuration 0 (conf-1)
+  Description:  Boot Linux kernel with FDT blob for Callie
+  Kernel:       kernel-1
+  Init Ramdisk: ramdisk-1
+  FDT:          fdt-1
+  Sign algo:    sha256,rsa2048:fireos-production
+  Sign padding: pss
+  Sign value:   b2c92863fcffe991e7613aaa6ec36e8c7f0b8ef29d7d9852e94b27863108ff727725e1e02844d3d791af251f0570b3166b2887d6dba0280090ce7ad1655f8b833e85388cf30add3d1493614a73efb00b9c7a61d14b64f42edab4000550c95f29217ed6048c4f3a9d530d10eac546bb01ce46dccdca0a020bc54ffd5bea2ad0e3ae04e9e0ef3b78beda92abfba583dafb18e8c22446bad2b79e371d761c426e63d828d5f9d9cec2b93090478f2e99cc799a2388e3a0503dc0c9af9f1e560e023a1a47886574ae09efd893b11559a2660ecff5e7f48dd36e8f26c4f5261008405945aace8888ddf8d7f504b75ba961d17bfed4939a2d496780895e897b178daf58
+  Timestamp:    Thu Oct 23 22:02:28 2025

@@ -1,0 +1,7 @@
+# Platform specific udev rules
+ 
+# hw nodes used for Video
+ACTION=="add", KERNEL=="video*", OWNER="root", GROUP="media", MODE="0660"
+
+# override the imgrz node (video0) for graphics use
+ACTION=="add", KERNEL=="video0", OWNER="graphic", GROUP="graphic", MODE="0660"
