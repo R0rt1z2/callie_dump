@@ -1,0 +1,14 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 49,
+    "gender": "Female",
+    "language_codes": [
+        "de-DE"
+    ],
+    "language_model_name": "german",
+    "lex_addenda_file_path": "de_vicki_addenda.lex",
+    "name": "de_vicki",
+    "visible_name": "Vicki",
+    "ntts_pitch_dsp_min_f0": 150
+}

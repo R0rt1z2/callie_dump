@@ -1,0 +1,242 @@
+{
+  "type": "APL",
+  "version": "1.7",
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts-2.0.0.json",
+      "version": "2.0.0-development"
+    },
+    {
+      "name": "alexa-icon",
+      "version": "1.0.0",
+      "source": "file:///usr/share/alerts/apldocument/packages/alexa-icon-1.0.0.json"
+    }
+  ],
+  "settings": {
+    "Alert": {
+      "isImplicitDismissSupported": true
+    },
+    "supportsResizing": true
+  },
+  "resources": [
+    {
+      "description": "Common dimensions between round and rectangle displays",
+      "dimension": {
+        "iconSize": "60dp"
+      }
+    }
+  ],
+  "styles": {
+    "greeting": {
+      "values": [
+        {
+          "fontSize": "@fontSizeLarge",
+          "fontWeight": "@fontWeightRegular"
+        }
+      ]
+    }
+  },
+  "extensions": [
+    {
+      "name": "Alert",
+      "uri": "aplext:alert:10"
+    }
+  ],
+  "layouts": {
+    "mainText": {
+      "description": "Layout for greeting, alarm ringing text, and time",
+      "parameters": [
+        {
+          "name": "preTimeText",
+          "type": "string"
+        },
+        {
+          "name": "postTimeText",
+          "type": "string"
+        }
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "alignItems": "center",
+          "justifyContent": "center",
+          "bind": [
+            {
+              "name": "h",
+              "value": "${Time.hours(localTime)}"
+            },
+            {
+              "name": "accessibilityGreeting",
+              "value": "${h < '${payload.alarmRingingData.afternoonThreshold}' ? '${payload.alarmRingingData.morning}' : (h < '${payload.alarmRingingData.eveningThreshold}' ? '${payload.alarmRingingData.afternoon}' : '${payload.alarmRingingData.evening}')}"
+            },
+            {
+              "name": "accessibilityTimePeriodText",
+              "value": "${h < 12 ? '${payload.alarmRingingData.am}' : '${payload.alarmRingingData.pm}'}"
+            },
+            {
+              "name": "accessibilityTimePeriodBefore",
+              "value": "${payload.alarmRingingData.period == 'before' ? accessibilityTimePeriodText : ''}"
+            },
+            {
+              "name": "accessibilityTimePeriodAfter",
+              "value": "${payload.alarmRingingData.period == 'after' ? accessibilityTimePeriodText : ''}"
+            },
+            {
+              "name": "accessibilityTimeFormat12",
+              "value": "${payload.alarmRingingData.mode == '12hour' ? Time.format('h:mm', localTime) : ''}"
+            },
+            {
+              "name": "accessibilityTimeFormat24",
+              "value": "${payload.alarmRingingData.mode == '24hour' ? Time.format('H:mm', localTime) : ''}"
+            },
+            {
+              "name": "accessibilityTime",
+              "value": "${accessibilityGreeting}. ${preTimeText} ${accessibilityTimePeriodBefore} ${accessibilityTimeFormat12}${accessibilityTimeFormat24} ${accessibilityTimePeriodAfter} ${postTimeText}"
+            }
+          ],
+          "accessibilityLabel": "${accessibilityTime}",
+          "items": [
+            {
+              "type": "Container",
+              "direction": "row",
+              "items": [
+                {
+                  "type": "Text",
+                  "text": " ${accessibilityGreeting} ${preTimeText} ${accessibilityTimePeriodBefore} ${accessibilityTimeFormat24}${accessibilityTimeFormat12} ${accessibilityTimePeriodAfter} ${postTimeText}",
+                  "style": "greeting"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "onMount": [
+    {
+      "type": "Sequential",
+      "sequencer": "MountSequencer",
+      "commands": [
+        {
+          "type": "Alert:SetScreenID",
+          "notificationId": "${payload.timedEventRingingData.notificationId}"
+        }
+      ]
+    },
+    {
+      "type": "SetFocus",
+      "componentId": "dismissButton"
+    }
+  ],
+  "mainTemplate": {
+    "parameters": [
+      "payload"
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "height": "100%",
+        "width": "100%",
+        "item": [
+          {
+            "type": "Container",
+            "height": "100vh",
+            "items": [
+              {
+                "type": "AlexaBackground"
+              },
+              {
+                "type": "Container",
+                "id": "mainView",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "paddingTop": "@spacingMedium",
+                "items": [
+                  {
+                    "type": "AlexaIcon",
+                    "iconName": "ic_alarm",
+                    "iconColor": "@colorWhite",
+                    "iconSize": "@iconSize"
+                  },
+                  {
+                    "type": "mainText",
+                    "paddingTop": "@spacingSmall",
+                    "preTimeText": "${payload.alarmRingingData.preTimeText}",
+                    "postTimeText": "${payload.alarmRingingData.postTimeText}"
+                  },
+                  {
+                    "type": "Container",
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "paddingTop": "@spacingSmall",
+                    "alignSelf": "center",
+                    "direction": "row",
+                    "items": [
+                      {
+                        "when": "${payload.alarmRingingData.isSnoozeSupported}",
+                        "type": "AlexaButton",
+                        "id": "snoozeButton",
+                        "buttonStyle": "secondary",
+                        "buttonText": "${payload.alarmRingingData.snooze}",
+                        "primaryAction": {
+                          "type": "snoozeAlarm"
+                        },
+                        "buttonSize": "medium",
+                        "accessibilityLabel": "${payload.accessibilityLabels.tapToSnooze}"
+                      },
+                      {
+                        "type": "AlexaButton",
+                        "id": "dismissButton",
+                        "buttonText": "${payload.alarmRingingData.dismiss}",
+                        "primaryAction": {
+                          "type": "dismissAlarm"
+                        },
+                        "buttonSize": "medium",
+                        "spacing": "1vw",
+                        "accessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "AlexaFooter",
+                "position": "absolute",
+                "bottom": "0",
+                "id": "mainViewHint",
+                "hintText": "",
+                "display": "invisible"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "commands": {
+    "dismissAlarm": {
+      "command": {
+        "type": "Parallel",
+        "commands": [
+          {
+            "type": "Alert:Dismiss",
+            "notificationId": "${payload.timedEventRingingData.notificationId}"
+          }
+        ]
+      }
+    },
+    "snoozeAlarm": {
+      "when": "${payload.alarmRingingData.isSnoozeSupported}",
+      "command": {
+        "type": "Parallel",
+        "commands": [
+          {
+            "type": "Alert:Snooze",
+            "notificationId": "${payload.timedEventRingingData.notificationId}"
+          }
+        ]
+      }
+    }
+  }
+}

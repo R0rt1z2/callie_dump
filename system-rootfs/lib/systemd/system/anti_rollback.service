@@ -1,0 +1,16 @@
+[Unit]
+Description=anti_rollback
+After=amzn-update-verifier.service
+
+[Service]
+User=system
+Group=tee
+ExecStart=/usr/bin/anti_rollback
+Type=oneshot
+StandardOutput=tty
+StandardError=tty
+FailureAction=reboot
+
+[Install]
+Alias=anti-rollback
+WantedBy=multi-user.target

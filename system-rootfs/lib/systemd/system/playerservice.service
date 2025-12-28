@@ -1,0 +1,44 @@
+[Unit]
+Description=Launch PlayerService for mediacontroller/mediasession
+Conflicts=shutdown.target
+After=service-registrar.service
+Wants=service-registrar.service
+PartOf=service-registrar.service
+
+[Service]
+Type=simple
+User=media
+Group=media
+ExecStart=/usr/bin/PlayerService
+DynamicUser=yes
+Restart=always
+SmackProcessLabel=System
+SupplementaryGroups=aipc graphic
+ReadWritePaths=/var/lib/data/ace/aipc/
+ReadWritePaths=-/dev/binder
+BindPaths=-/dev/binder
+PrivateDevices=yes
+DeviceAllow=/dev/binder rw
+
+# Fortifying the service
+# PrivateNetwork=true        # Exposed due to VTrace.
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.media.playersession.service

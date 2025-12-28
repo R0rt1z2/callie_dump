@@ -1,0 +1,26 @@
+{
+    "note": "Resources for Inputd Dialogs",
+    "dir": "ltr",
+    "resources": {
+        "log-upload-start-title": {
+            "note": "Title for the log upload start toast",
+            "value": "ჟურნალის ატვირთვა დაიწყო"
+        },
+        "log-upload-start-body": {
+            "note": "Body text for the log upload start toast",
+            "value": "თქვენი ჟურნალები იტვირთება სერვერზე შემდეგი წარწერით: „{tag}“."
+        },
+        "log-upload-end-title": {
+            "note": "Title for the log upload end toast",
+            "value": "ჟურნალის ატვირთვა დასრულდა"
+        },
+        "log-upload-end-body": {
+            "note": "Body text for the log upload success end toast",
+            "value": "ჟურნალის ატვირთვა დასრულებულია."
+        },
+        "log-upload-end-fail-body": {
+            "note": "Body text for the log upload failed end toast",
+            "value": "ჩანაწერების ჟურნალი ვერ აიტვირთა."
+        }
+    }
+}

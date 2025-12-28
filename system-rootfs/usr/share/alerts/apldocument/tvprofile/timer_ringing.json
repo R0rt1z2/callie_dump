@@ -1,0 +1,206 @@
+{
+  "type": "APL",
+  "version": "1.7",
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts-2.0.0.json",
+      "version": "2.0.0-development"
+    },
+    {
+      "name": "alexa-icon",
+      "version": "1.0.0",
+      "source": "file:///usr/share/alerts/apldocument/packages/alexa-icon-1.0.0.json"
+    }
+  ],
+  "settings": {
+    "Alert": {
+      "isImplicitDismissSupported": true
+    },
+    "supportsResizing": true
+  },
+  "resources": [
+    {
+      "description": "Common dimensions between round and rectangle displays",
+      "dimension": {
+        "mainTextWidth": "75vw",
+        "iconSize": "60dp"
+      }
+    }
+  ],
+  "styles": {
+    "mainText": {
+      "values": [
+        {
+          "fontSize": "@fontSizeLarge",
+          "fontWeight": "@fontWeightRegular"
+        }
+      ]
+    }
+  },
+  "extensions": [
+    {
+      "name": "Alert",
+      "uri": "aplext:alert:10"
+    }
+  ],
+  "layouts": {
+    "mainText": {
+      "description": "Layout for timer label",
+      "parameters": [
+        "timerLabel"
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "alignItems": "center",
+          "justifyContent": "center",
+          "items": [
+            {
+              "type": "Text",
+              "text": "${timerLabel}",
+              "accessibilityLabel": "${timerLabel}",
+              "style": "mainText",
+              "maxLines": 2,
+              "width": "@mainTextWidth",
+              "textAlign": "center"
+            }
+          ]
+        }
+      ]
+    },
+    "TarFooter" : {
+      "description": "Custom layout for footer component to display hint ",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "items":[
+        {
+          "type": "AlexaFooter",
+          "hintText": "${text}"
+        }
+      ]
+    }
+  },
+  "onMount": [
+    {
+      "type": "Sequential",
+      "sequencer": "MountSequencer",
+      "commands": [
+        {
+          "type": "Alert:SetScreenID",
+          "notificationId": "${payload.timedEventRingingData.notificationId}"
+        }
+      ]
+    },
+    {
+      "type": "SetFocus",
+      "componentId": "dismissButton"
+    }
+  ],
+  "mainTemplate": {
+    "parameters": [
+      "payload"
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "height": "100vh",
+        "width": "100vw",
+        "item": [
+          {
+            "type": "AlexaBackground"
+          },
+          {
+            "type": "Container",
+            "id": "mainView",
+            "justifyContent": "center",
+            "alignItems": "center",
+            "paddingTop": "@spacingMedium",
+            "items": [
+              {
+                "type": "AlexaIcon",
+                "iconName": "ic_timer",
+                "iconColor": "@colorWhite",
+                "iconSize": "@iconSize"
+              },
+              {
+                "type": "mainText",
+                "paddingTop": "@spacingSmall",
+                "timerLabel": "${payload.timerRingingData.timerLabel}"
+              },
+              {
+                "type": "Container",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "alignSelf": "center",
+                "direction": "row",
+                "paddingTop": "@spacingSmall",
+                "items": [
+                  {
+                    "when": "${payload.timerRingingData.isSnoozeSupported}",
+                    "type": "AlexaButton",
+                    "id": "snoozeButton",
+                    "buttonStyle": "secondary",
+                    "buttonText": "${payload.timerRingingData.snooze}",
+                    "primaryAction": {
+                      "type": "snoozeTimer"
+                    },
+                    "buttonSize": "medium",
+                    "accessibilityLabel": "${payload.accessibilityLabels.tapToAddFiveMinutes}"
+                  },
+                  {
+                    "type": "AlexaButton",
+                    "id": "dismissButton",
+                    "buttonText": "${payload.timerRingingData.dismiss}",
+                    "primaryAction": {
+                      "type": "dismissTimer"
+                    },
+                    "buttonSize": "medium",
+                    "spacing": "3vw",
+                    "accessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "TarFooter",
+            "id": "mainViewHint",
+            "text": "",
+            "display": "invisible"
+          }
+        ]
+      }
+    ]
+  },
+  "commands": {
+    "dismissTimer": {
+      "command": {
+        "type": "Parallel",
+        "commands": [
+          {
+            "type": "Alert:Dismiss",
+            "notificationId": "${payload.timedEventRingingData.notificationId}"
+          }
+        ]
+      }
+    },
+    "snoozeTimer": {
+      "when": "${payload.timerPreRingingData.isSnoozeSupported}",
+      "command": {
+        "type": "Sequential",
+        "commands": [
+          {
+            "type": "Alert:Snooze",
+            "notificationId": "${payload.timedEventRingingData.notificationId}"
+          }
+        ]
+      }
+    }
+  }
+}

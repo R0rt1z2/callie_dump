@@ -1,0 +1,26 @@
+{
+    "note": "Resources for Inputd Dialogs",
+    "dir": "ltr",
+    "resources": {
+        "log-upload-start-title": {
+            "note": "Title for the log upload start toast",
+            "value": "Bắt đầu tải nhật ký lên"
+        },
+        "log-upload-start-body": {
+            "note": "Body text for the log upload start toast",
+            "value": "Nhật ký của bạn đang được tải lên máy chủ với thẻ \"{tag}\"."
+        },
+        "log-upload-end-title": {
+            "note": "Title for the log upload end toast",
+            "value": "Đã kết thúc quá trình tải nhật ký lên"
+        },
+        "log-upload-end-body": {
+            "note": "Body text for the log upload success end toast",
+            "value": "Quá trình tải nhật ký lên đã hoàn tất."
+        },
+        "log-upload-end-fail-body": {
+            "note": "Body text for the log upload failed end toast",
+            "value": "Tải nhật ký lên không thành công."
+        }
+    }
+}

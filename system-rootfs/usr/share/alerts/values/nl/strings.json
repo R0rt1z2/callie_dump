@@ -1,0 +1,58 @@
+{
+    "Alexa": "Alexa",
+    "Amazon": "Amazon",
+    "Computer": "Computer",
+    "Echo": "Echo",
+    "Ziggy": "Ziggy",
+    "HINT_OPTIONS_TIMER_TRIGGERED": {
+        "TIMER_TRIGGERED_1": "Probeer: '{wakeword}, voeg 5 minuten toe aan mijn timer'",
+        "TIMER_TRIGGERED_2": "Probeer: '{wakeword}, stop'"
+    },
+    "HINT_OPTIONS_ALARM_TRIGGERED": {
+        "ALARM_TRIGGERED_1": "Probeer: '{wakeword}, stop'"
+    },
+    "HINT_OPTIONS_REMINDER_TRIGGERED": {
+        "REMINDER_TRIGGERED_1": "Probeer: '{wakeword}, herinner me opnieuw over 30 minuten'",
+        "REMINDER_TRIGGERED_2": "Probeer: '{wakeword}, stop'",
+        "REMINDER_TRIGGERED_3": "Probeer: '{wakeword}, een half uur sluimeren'"
+    },
+    "HINT_OPTIONS_REMINDER_FOLLOW_UP": {
+        "REMINDER_FOLLOW_UP_1": "Probeer: '{wakeword}, ik heb deze herinnering niet meer nodig'"
+    },
+    "HINT_DEFAULT": "Probeer: '{wakeword}, stop'",
+    "afternoon": "Goedemiddag!",
+    "alarm_ringing_text": "Het is {time}",
+    "am": "voor de middag",
+    "dismiss": "Negeren",
+    "stop": "Stoppen",
+    "snooze": "Sluimeren",
+    "evening": "Goedenavond!",
+    "morning": "Goedemorgen!",
+    "named_timer_ringing_text": "Je timer {timerName} is klaar",
+    "pm": "Na de middag",
+    "regular_timer_ringing_text": "Je timer is klaar",
+    "reminder_ringing_time": "Om {time}",
+    "reminder_ringing_title": "Herinnering",
+    "snooze_alarm_text": "Wekker gesluimerd<br>tot ",
+    "alarm_list_title": "Wekkers",
+    "alarm_list_no_alarm": "Er zijn geen wekkers ingesteld",
+    "alarm_next_day_of_week": "Volgende wekker, {dayOfWeek}",
+    "alarm_details_list_string": "Wekkers weergeven",
+    "tap_to_cancel_string": "Tik om dit wekker te annuleren",
+    "tap_to_view_all_alarms_string":"Tik om een lijst met alle wekkers te bekijken",
+    "cancel_alarm_string": "Wekker annuleren",
+    "cancel_string": "Annuleren",
+    "alarm_canceled_text": "Wekker geannuleerd",
+    "timer_list_title": "Timers",
+    "timer_list_no_timer": "Er zijn geen timers ingesteld.",
+    "timer_hour_label": "uur",
+    "timer_minute_label": "min.",
+    "timer_second_label": "sec.",
+    "Monday": "Maandag",
+    "Tuesday": "Dinsdag",
+    "Wednesday": "Woensdag",
+    "Thursday": "Donderdag",
+    "Friday": "Vrijdag",
+    "Saturday": "Zaterdag",
+    "Sunday": "Zondag"
+}

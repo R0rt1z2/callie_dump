@@ -1,0 +1,57 @@
+[Unit]
+Description=hdmi.hdcp
+Wants=service-registrar.service
+After=service-registrar.service
+PartOf=service-registrar.service
+
+[Service]
+
+ExecStart=/usr/bin/hdmiHdcpd
+Restart=always
+
+Type=simple
+User=drm
+Group=tee
+
+SupplementaryGroups=aipc net system graphic video audio
+
+SmackProcessLabel=System
+
+ReadWritePaths=/var/lib/data/ace/aipc/
+
+# Required for logging
+ReadWritePaths=-/dev/socket -/dev/log -/dev/binder
+BindPaths=-/dev/socket -/dev/log -/dev/binder
+
+ReadWritePaths=-/dev/tee0
+BindPaths=-/dev/tee0
+
+
+### Fortifying the service ###
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_UNIX AF_INET
+RestrictNamespaces=true
+NoNewPrivileges=true
+
+# Exposed since access to many paths in /dev required
+# Including /dev/tee0 /dev/***_mma /dev/binder /dev/log 
+#PrivateDevices=true
+
+DeviceAllow=/dev/binder rw
+DeviceAllow=/dev/tee0 rw
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelLogs=true
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.service.hdmihdcp

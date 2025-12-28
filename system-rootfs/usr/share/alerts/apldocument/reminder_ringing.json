@@ -1,0 +1,2181 @@
+{
+    "type": "APL",
+    "version": "2023.3",
+    "theme": "dark",
+    "onConfigChange": {
+    "type": "Reinflate"
+    },
+    "import": [
+    {
+        "name": "alexa-layouts",
+        "version": "1.8.0-eifjcbfcricnvrkrhlgjgenukunicfjckifgllhclecv",
+        "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts.json"
+    },
+    {
+        "when": "${viewport.width > viewport.height && viewport.width >= 0 && viewport.width < 600 && viewport.height >= 0 && viewport.height < 600 && viewport.mode == 'hub'}",
+        "name": "alexa-color-theme-style",
+        "version": "1.0.0",
+        "source": "file://usr/share/apl-runtime/assets/color-theme/color-theme-1.0.0.json"
+    }
+    ],
+    "extensions": [
+    {
+        "name": "Alert",
+        "uri": "aplext:alert:10"
+    },
+    {
+        "name": "SkillConnections",
+        "uri": "alexaext:skillconnections:10"
+    }
+    ],
+    "settings": {
+    "Alert": {
+        "isImplicitDismissSupported": true
+    },
+    "supportsResizing": true
+    },
+    "resources": [
+    {
+        "description": "Common dimensions between all displays",
+        "dimension": {
+        "displayUnit": "${1vw > 1vh ? 1vh : 1vw}",
+        "midMargin": "${@displayUnit * 1}",
+        "hintFontSize": "${@displayUnit * 5}",
+        "width": "85%",
+        "buttonWidth": "40vw",
+        "buttonHeight": "20vh",
+        "buttonPaddingBottom": "10vh",
+        "buttonSpacing": "3vw",
+        "mainTextPaddingTop": "2vh",
+        "reminderHeaderPaddingTop": "0dp",
+        "reminderHeaderPaddingBottom": "25px",
+        "mainTextHeight": "${@displayUnit * 45}",
+        "weatherFontSize": "48px",
+        "timeFontSize": "84px",
+        "weather": "67px",
+        "subTextFontSize": "${@displayUnit * 4}",
+        "buttonTextSize": "${@displayUnit * 6}",
+        "dividerWidth": "9vw",
+        "weatherLeftPadding": "75px",
+        "weatherTopPadding": "140px",
+        "localTimeTopPadding": "3vh",
+        "localTimeLeftPadding": "5vw",
+        "standardFontSize": "${@displayUnit * 8}",
+        "reminderTimeFontSize": "${@displayUnit * 8}",
+        "weatherTextTopPadding": "0",
+        "weatherIconPadding": "8px",
+        "weatherSeparator": "20px",
+        "headerHeight": "21%",
+        "reminderHeaderHeight": "10%",
+        "middleBar": "40%",
+        "buttonContainerHeight": "auto",
+        "hintHeight": "25%",
+        "mainTextOffsetTop": "8vh",
+        "mainTextMaxLines": 2,
+        "mainTextMaxLinesFollowUp": 1,
+        "hintLeftPadding": "@localTimeLeftPadding",
+        "hintTopOffset": "8vh",
+        "subTextPaddingTop": "0vh",
+        "reminderTimeOpacity": "1",
+        "periodWidth": "auto"
+        },
+        "string": {
+            "dismissIconVector": "M9,19c-0.256,0-0.512-0.098-0.707-0.293l-6-6c-0.391-0.391-0.391-1.023,0-1.414s1.023-0.391,1.414,0L9,16.586L20.293,5.293c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-12,12C9.512,18.902,9.256,19,9,19z",
+            "followUpIconVector": "M13,5H7C6.45,5,6,4.55,6,4v0c0-0.55,0.45-1,1-1h6c0.55,0,1,0.45,1,1v0C14,4.55,13.55,5,13,5z M15.854,19.44C17.182,18.012,18,16.104,18,14c0-4.418-3.582-8-8-8s-8,3.582-8,8c0,2.104,0.818,4.012,2.146,5.44 l-0.853,0.853c-0.391,0.391-0.391,1.023,0,1.414C3.488,21.902,3.744,22,4,22s0.512-0.098,0.707-0.293l0.978-0.978C6.93,21.53,8.409,22,10,22s3.07-0.47,4.315-1.271l0.978,0.978C15.488,21.902,15.744,22,16,22s0.512-0.098,0.707-0.293c0.391-0.391,0.391-1.023,0-1.414L15.854,19.44z M9.293,14.707l-3-3c-0.391-0.391-0.391-1.023,0-1.414s1.023-0.391,1.414,0L10.414,13H14c0.552,0,1,0.448,1,1s-0.448,1-1,1h-4C9.735,15,9.48,14.895,9.293,14.707z M15.164,5c-0.058,0-0.1-0.014-0.125-0.04C15.012,4.933,15,4.888,15,4.827V4.388c0-0.065,0.006-0.117,0.019-0.155c0.012-0.039,0.043-0.089,0.09-0.15l1.683-2.24h-1.546c-0.058,0-0.101-0.013-0.126-0.04c-0.025-0.027-0.038-0.071-0.038-0.132V1.173c0-0.065,0.013-0.11,0.038-0.136 C15.145,1.013,15.188,1,15.246,1h2.558c0.062,0,0.105,0.013,0.128,0.038c0.024,0.025,0.036,0.07,0.036,0.136v0.439 c0,0.065-0.006,0.117-0.019,0.156c-0.013,0.039-0.043,0.088-0.09,0.15l-1.666,2.24h1.645c0.062,0,0.105,0.013,0.129,0.038 C17.988,4.22,18,4.265,18,4.331v0.496c0,0.062-0.012,0.106-0.036,0.133C17.941,4.986,17.898,5,17.836,5H15.164z M19.164,7 c-0.058,0-0.1-0.014-0.125-0.04C19.012,6.933,19,6.888,19,6.827V6.388c0-0.065,0.006-0.117,0.019-0.155 c0.012-0.039,0.043-0.089,0.09-0.15l1.683-2.24h-1.546c-0.058,0-0.101-0.013-0.126-0.04c-0.025-0.027-0.038-0.071-0.038-0.132 V3.173c0-0.065,0.013-0.11,0.038-0.136C19.145,3.013,19.188,3,19.246,3h2.558c0.062,0,0.105,0.013,0.128,0.038 c0.024,0.025,0.036,0.07,0.036,0.136v0.439c0,0.065-0.006,0.117-0.019,0.156c-0.013,0.039-0.043,0.088-0.09,0.15l-1.666,2.24h1.645 c0.062,0,0.105,0.013,0.129,0.038C21.988,6.22,22,6.265,22,6.331v0.496c0,0.062-0.012,0.106-0.036,0.133 C21.941,6.986,21.898,7,21.836,7H19.164z"
+        }
+    },
+    {
+        "when": "${viewport.width < viewport.height}",
+        "description": "for portrait view",
+        "dimension": {
+        "mainTextMaxLines": 2,
+        "mainTextMaxLinesFollowUp": 2,
+        "mainTextPaddingTop": "${@displayUnit * 7}",
+        "standardFontSize": "${@displayUnit * 8}",
+        "reminderTimeFontSize": "${@displayUnit * 8}",
+        "headerHeight": " 15%",
+        "reminderHeaderHeight": "20%",
+        "buttonWidth": "60vw",
+        "buttonHeight": "8vh",
+        "buttonPaddingBottom": "200px",
+        "buttonTextBottomPadding": "100px",
+        "buttonTextTopPadding": "0",
+        "reminderHeaderPaddingBottom": "2vh",
+        "reminderHeaderPaddingTop": "13vh",
+        "dividerWidth": "20%",
+        "weatherIconPadding": "7px",
+        "localTimeLeftPadding": "5vw",
+        "localTimeTopPadding": "3vh",
+        "weatherFontSize": "${@displayUnit * 7}",
+        "timeFontSize": "${@displayUnit * 10}",
+        "weather": "${@displayUnit * 10}",
+        "weatherSeparator": "5px",
+        "middleBar": "31%",
+        "buttonContainerHeight": "15%",
+        "hintHeight": "25%",
+        "hintLeftPadding": "@localTimeLeftPadding",
+        "subTextPaddingTop": "2vh",
+        "hintTopOffset": "5vh"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @mobileMedium}",
+        "dimension": {
+        "buttonWidth": "360px",
+        "buttonHeight": "90px",
+        "mainTextPaddingTop": "${@displayUnit * 7}",
+        "middleBar": "45%",
+        "timeFontSize": "54px",
+        "weatherFontSize": "30px",
+        "weatherSeparator": "0px"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubRoundSmall}",
+        "dimension": {
+        "greeting": "${@displayUnit * 38}",
+        "reminderHeaderPaddingTop": "15vh",
+        "mainTextPaddingTop": "7vh",
+        "mainTextMaxLinesFollowUp": 1,
+        "reminderHeaderPaddingBottom": "20px",
+        "reminderHeaderHeight": "30%",
+        "middleBar": "50%",
+        "standardFontSize": "${@displayUnit * 10}",
+        "reminderTimeFontSize": "${@displayUnit * 10}",
+        "subTextFontSize": "21px",
+        "hintFontSize": "35px",
+        "buttonContainerHeight": "25%",
+        "mainTextOffsetTop": "0"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeSmall}",
+        "dimension": {
+        "subTextFontSize": "24px",
+        "standardFontSize": "48px",
+        "reminderTimeFontSize": "48px",
+        "buttonWidth": "410px",
+        "buttonPaddingBottom": "59px",
+        "buttonHeight": "70px",
+        "buttonTextTopPadding": "2px",
+        "reminderHeaderPaddingBottom": "5px",
+        "buttonTextSize": "36px",
+        "reminderHeaderPaddingTop": "0vh",
+        "timeFontSize": "54px",
+        "weather": "34px",
+        "weatherIconPadding": "10px",
+        "weatherFontSize": "30px",
+        "weatherLeftPadding": "36px",
+        "hintLeftPadding": "@weatherLeftPadding",
+        "weatherTopPadding": "90px",
+        "localTimeTopPadding": "14px",
+        "localTimeLeftPadding": "36px",
+        "weatherSeparator": "10px",
+        "headerHeight": "15%",
+        "reminderHeaderHeight": "8%",
+        "middleBar": "47%",
+        "buttonContainerHeight": "auto",
+        "hintFontSize": "35px",
+        "hintTopOffset": "7vh",
+        "hintHeight": "25%"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeMedium}",
+        "dimension": {
+        "buttonWidth": "450px",
+        "buttonHeight": "100px",
+        "buttonPaddingBottom": "65px",
+        "buttonTextSize": "${@displayUnit * 6}",
+        "buttonTextTopPadding": "1px",
+        "reminderHeaderPaddingBottom": "17px",
+        "reminderHeaderPaddingTop": "0",
+        "timeFontSize": "74px",
+        "weather": "48px",
+        "weatherFontSize": "40px",
+        "weatherLeftPadding": "50px",
+        "hintLeftPadding": "@weatherLeftPadding",
+        "weatherTopPadding": "95px",
+        "localTimeTopPadding": "20px",
+        "localTimeLeftPadding": "48px",
+        "weatherIconPadding": "10px",
+        "weatherSeparator": "10px",
+        "headerHeight": "18%",
+        "reminderHeaderHeight": "10%",
+        "middleBar": "45%",
+        "buttonContainerHeight": "11%",
+        "hintHeight": "23%"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeLarge}",
+        "dimension": {
+        "mainTextOffsetTop": "2vh",
+        "mainTextPaddingTop": "${@displayUnit * 10}",
+        "buttonWidth": "560px",
+        "buttonHeight": "120px",
+        "buttonPaddingBottom": "80px",
+        "buttonTextSize": "${@displayUnit * 6}",
+        "reminderHeaderPaddingBottom": "22px",
+        "buttonTextTopPadding": "1px",
+        "timeFontSize": "74px",
+        "dividerWidth": "10%",
+        "weather": "48px",
+        "weatherIconPadding": "8px",
+        "weatherFontSize": "40px",
+        "weatherLeftPadding": "78px",
+        "weatherTopPadding": "110px",
+        "localTimeTopPadding": "31px",
+        "localTimeLeftPadding": "75px",
+        "weatherSeparator": "10px",
+        "headerHeight": "22%",
+        "reminderHeaderHeight": "10%",
+        "middleBar": "46%",
+        "buttonContainerHeight": "auto",
+        "hintTopOffset": "5vh",
+        "hintHeight": "27%"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeXLarge}",
+        "dimension": {
+        "buttonWidth": "750px",
+        "buttonHeight": "170px",
+        "buttonTextSize": "64px",
+        "standardFontSize": "110px",
+        "reminderTimeFontSize": "110px",
+        "middleBar": "46%",
+        "weather": "48px",
+        "weatherFontSize": "48px",
+        "weatherSeparator": "10px",
+        "timeFontSize": "84px",
+        "hintTopOffset": "5vh",
+        "weatherIconPadding": "0"
+        }
+    },
+    {
+      "when": "${@viewportProfile == @hubLandscapeXSmall}",
+      "dimension": {
+        "width": "312dp",
+        "buttonContainerHeight": "88dp",
+        "buttonSpacing": "32dp",
+        "buttonSize":"72dp",
+        "reminderHeaderHeight": "72dp",
+        "reminderHeaderPaddingRight": "12dp",
+        "mainTextHeight": "154dp",
+        "mainTextPaddingTop": "12dp",
+        "mainTextPaddingBottom": "12dp",
+        "mainTextPaddingLeft": "12dp",
+        "mainTextPaddingRight": "12dp",
+        "standardFontSize": "32dp",
+        "reminderTimeFontSize": "24dp",
+        "reminderTimeOpacity": "0.8",
+        "topGradientHeight": "32",
+        "bottomGradientHeight": "32"
+      }
+    },
+    {
+        "when": "${environment.lang == 'ar-SA'}",
+        "dimension": {
+            "periodWidth": "${@viewportProfile == @hubLandscapeXSmall ? '21vw' : '13vw'}"
+        }
+    }
+    ],
+    "styles": {
+    "mainText": {
+        "values": [
+        {
+            "fontSize": "@standardFontSize",
+            "color": "#FFFFFF",
+            "fontWeight": "${@viewportProfile == @hubLandscapeXSmall ? '400' : '200'}",
+            "fontFamily": "amazon-ember"
+        }
+        ]
+    },
+    "reminderTimeTextBold": {
+        "values": [
+        {
+            "fontSize": "@standardFontSize",
+            "color": "white",
+            "fontWeight": "600",
+            "fontFamily": "amazon-ember"
+        }
+        ]
+    },
+    "reminderTimeStyle": {
+        "values": [
+          {
+            "fontSize": "@reminderTimeFontSize",
+            "color": "#FFFFFF",
+            "fontWeight": "${@viewportProfile == @hubLandscapeXSmall ? '400' : '200'}",
+            "fontFamily": "amazon-ember",
+            "opacity": "@reminderTimeOpacity"
+          }
+        ]
+      },
+    "subText": {
+        "values": [
+        {
+            "fontSize": "@subTextFontSize",
+            "color": "white",
+            "fontWeight": "200",
+            "fontFamily": "amazon-ember"
+        }
+        ]
+    },
+    "SmallLight": {
+        "values": [
+        {
+            "fontSize": "@subTextFontSize",
+            "color": "white",
+            "fontWeight": "500",
+            "fontFamily": "amazon-ember"
+        }
+        ]
+    },
+    "timeStyle": {
+        "values": [
+        {
+            "fontSize": "@timeFontSize",
+            "color": "white",
+            "fontWeight": "400",
+            "fontFamily": "amazon-ember"
+        }
+        ]
+    },
+    "weatherStyle": {
+        "values": [
+        {
+            "fontSize": "@weatherFontSize",
+            "color": "white",
+            "fontWeight": "500",
+            "fontFamily": "amazon-ember",
+            "paddingTop": "@weatherTextTopPadding",
+            "paddingLeft": "@weatherSeparator"
+        }
+        ]
+    },
+    "Hint": {
+        "values": [
+        {
+            "fontSize": "@hintFontSize",
+            "color": "white",
+            "fontStyle": "italic",
+            "textAlignVertical": "center",
+            "fontFamily": "serif"
+        }
+        ]
+    },
+    "dismissText": {
+        "extends": "textStyleActionHint",
+        "values": [
+        {
+            "fontStyle": "italic",
+            "fontFamily": "bookerly",
+            "fontSize": "@buttonTextSize",
+            "fontWeight": "400",
+            "color": "white",
+            "paddingTop": "@buttonTextTopPadding",
+            "paddingBottom": "@buttonTextBottomPadding"
+        }
+        ]
+    },
+    "completeText": {
+        "extends": "textStyleActionHint",
+        "values": [
+        {
+            "fontStyle": "italic",
+            "fontFamily": "bookerly",
+            "fontSize": "@buttonTextSize",
+            "fontWeight": "400",
+            "color": "black",
+            "paddingTop": "@buttonTextTopPadding",
+            "paddingBottom": "@buttonTextBottomPadding"
+        }
+        ]
+    }
+    },
+    "graphics": {
+    "backgroundVector": {
+        "type": "AVG",
+        "version": "1.2",
+        "description": "gradient background ",
+        "height": 100,
+        "width": 100,
+        "scaleTypeWidth": "stretch",
+        "scaleTypeHeight": "stretch",
+        "resources": {
+        "gradients": {
+            "blueGradient": {
+            "inputRange": [
+                0,
+                1
+            ],
+            "colorRange": [
+                "#083B4A",
+                "#138174"
+            ],
+            "type": "radial",
+            "units": "boundingBox",
+            "centerX": 1,
+            "centerY": 0,
+            "radius": 1.6
+            }
+        }
+        },
+        "items": [
+        {
+            "type": "path",
+            "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+            "fill": "@blueGradient",
+            "fillTransform": "scale(0.5)"
+        }
+        ]
+    },
+    "black_backgroundVector": {
+        "type": "AVG",
+        "version": "1.2",
+        "height": 100,
+        "width": 100,
+        "scaleTypeWidth": "stretch",
+        "scaleTypeHeight": "stretch",
+        "resources": {
+          "gradients": {
+            "blackGradient": {
+              "colorRange": [
+                "#000000",
+                "#000000"
+              ],
+              "type": "linear",
+              "units": "boundingBox"
+            }
+          }
+        },
+        "items": [
+          {
+            "type": "path",
+            "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+            "fill": "@blackGradient"
+          }
+        ]
+    },
+    "snoozeButtonBackgroundVector": {
+        "type": "AVG",
+        "version": "1.2",
+        "height": 100,
+        "width": 100,
+        "scaleTypeWidth": "stretch",
+        "scaleTypeHeight": "stretch",
+        "resources": {
+        "gradients": {
+            "whiteGradient": {
+            "inputRange": [
+                0.4,
+                1
+            ],
+            "x1": 0.5,
+            "y1": 0,
+            "x2": 0.5,
+            "y2": 1,
+            "colorRange": [
+                "#FFFFFF00",
+                "#FFFFFF76"
+            ],
+            "type": "linear",
+            "units": "boundingBox"
+            }
+        }
+        },
+        "items": [
+        {
+            "type": "path",
+            "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+            "fill": "@whiteGradient"
+        }
+        ]
+    },
+    "ft_backgroundVector": {
+        "type": "AVG",
+        "version": "1.2",
+        "height": 100,
+        "width": 100,
+        "scaleTypeWidth": "stretch",
+        "scaleTypeHeight": "stretch",
+        "resources": {
+        "gradients": {
+            "grayGradient": {
+            "inputRange": [
+                0,
+                1
+            ],
+            "colorRange": [
+                "#f084dd",
+                "#8c297c"
+            ],
+            "type": "radial",
+            "units": "boundingBox",
+            "centerX": 1,
+            "centerY": 0,
+            "radius": 2
+            }
+        }
+        },
+        "items": [
+        {
+            "type": "path",
+            "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+            "fill": "@grayGradient",
+            "fillTransform": "scale(0.5)",
+            "fillOpacity": "${elapsedTime/600}"
+        }
+        ]
+    },
+    "f_ic_weather_clear_night": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M3.091,16.1c-0.846-0.064-1.408,0.893-0.894,1.571C4.226,20.348,7.528,22,11.241,22C17,22,22,17,22,11.286 c0-4.02-2.478-7.478-5.963-9.186c-0.744-0.364-1.573,0.324-1.381,1.132c0.167,0.703,0.263,1.433,0.276,2.187 c0.101,5.809-4.71,10.606-10.757,10.712C3.81,16.138,3.448,16.127,3.091,16.1z"
+        }
+        ]
+    },
+    "f_ic_weather_cloudy": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M6,14.5c0-2.135,1.521-3.952,3.564-4.386c0.418-0.867,1.054-1.585,1.818-2.119 C10.673,7.383,9.76,7,8.75,7C6.981,7,5.493,8.141,4.941,9.721C3.301,9.83,2,11.182,2,12.85C2,14.59,3.41,16,5.15,16h1.126 C6.108,15.529,6,15.029,6,14.5z"
+        },
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M19,10c-0.247,0-0.486,0.03-0.72,0.073C17.479,8.829,16.089,8,14.5,8c-1.965,0-3.618,1.268-4.232,3.023 C8.445,11.145,7,12.646,7,14.5c0,1.933,1.567,3.5,3.5,3.5H19c2.209,0,4-1.791,4-4C23,11.791,21.209,10,19,10z"
+        }
+        ]
+    },
+    "f_ic_weather_lightning": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M6,11.5c0-2.135,1.521-3.952,3.564-4.386c0.418-0.867,1.054-1.585,1.818-2.119 C10.673,4.383,9.76,4,8.75,4C6.981,4,5.493,5.141,4.941,6.721C3.301,6.83,2,8.182,2,9.85C2,11.59,3.41,13,5.15,13h1.126 C6.108,12.529,6,12.029,6,11.5z"
+        },
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M19.964,16.379l-2.5,4.5C17.334,21.096,17,21.003,17,20.75V17h-1.75c-0.194,0-0.314-0.212-0.214-0.379l2.5-4.5 C17.666,11.904,18,11.997,18,12.25V16h1.75C19.944,16,20.064,16.212,19.964,16.379z M15.75,18H14v-3.75 c0-0.254-0.334-0.346-0.464-0.129l-2.5,4.5C10.936,18.788,11.056,19,11.25,19H13v3.75c0,0.254,0.334,0.346,0.464,0.129l2.5-4.5 C16.064,18.212,15.944,18,15.75,18z M19,7c-0.247,0-0.486,0.03-0.72,0.073C17.479,5.829,16.089,5,14.5,5 c-1.965,0-3.618,1.268-4.232,3.023C8.445,8.145,7,9.646,7,11.5c0,1.933,1.567,3.5,3.5,3.5h1.404l0.758-1.364 c0.31-0.516,0.873-0.742,1.422-0.59C14.632,13.198,15,13.682,15,14.25v0.378l1.662-2.992c0.309-0.516,0.875-0.741,1.422-0.59 C18.632,11.198,19,11.682,19,12.25V15c2.209,0,4-1.791,4-4C23,8.791,21.209,7,19,7z"
+        }
+        ]
+    },
+    "f_ic_weather_partly_cloudy": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M9.5,6C9.223,6,9,5.776,9,5.5v-2C9,3.224,9.223,3,9.5,3S10,3.224,10,3.5v2C10,5.776,9.776,6,9.5,6z M6.941,6.048l-1-1.735 C5.803,4.074,5.497,3.992,5.258,4.13C5.018,4.269,4.936,4.575,5.075,4.814l1,1.735c0.138,0.24,0.444,0.322,0.683,0.183 C6.998,6.594,7.08,6.288,6.941,6.048z M4.561,8.053L2.828,7.051C2.589,6.913,2.283,6.995,2.145,7.235 C2.007,7.474,2.089,7.78,2.328,7.919L4.061,8.92C4.3,9.058,4.606,8.976,4.744,8.737S4.801,8.191,4.561,8.053z M3.5,11h-2 C1.224,11,1,11.224,1,11.5C1,11.776,1.224,12,1.5,12h2C3.776,12,4,11.776,4,11.5C4,11.224,3.776,11,3.5,11z M4.045,14.046 l-1.733,1.001c-0.239,0.138-0.321,0.444-0.183,0.684c0.138,0.24,0.444,0.322,0.683,0.183l1.733-1.001 c0.239-0.138,0.321-0.444,0.183-0.684S4.285,13.907,4.045,14.046z M12.928,6.565l1-1.735c0.138-0.24,0.056-0.546-0.183-0.684 c-0.239-0.138-0.545-0.056-0.683,0.183l-1,1.735c-0.138,0.24-0.056,0.546,0.183,0.684C12.485,6.886,12.79,6.804,12.928,6.565z M1.5,8.5 M3.871,16.919 M9.557,10.103c0.5-1.027,1.315-1.865,2.312-2.414C11.179,7.259,10.372,7,9.5,7C7.015,7,5,9.015,5,11.5 c0,1.072,0.39,2.043,1.016,2.816C6.102,12.242,7.587,10.525,9.557,10.103z"
+        },
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M19,10c-0.247,0-0.486,0.03-0.72,0.073C17.479,8.829,16.089,8,14.5,8c-1.965,0-3.618,1.268-4.232,3.023 C8.445,11.145,7,12.646,7,14.5c0,1.933,1.567,3.5,3.5,3.5H19c2.209,0,4-1.791,4-4C23,11.791,21.209,10,19,10z"
+        }
+        ]
+    },
+    "f_ic_weather_partly_cloudy_night": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M9.564,10.114c0.346-0.719,0.84-1.34,1.433-1.836c-0.012-1.842-1.177-3.507-2.979-4.247 C7.866,3.968,7.691,4.003,7.574,4.12C7.458,4.237,7.422,4.412,7.485,4.565C7.688,5.06,7.844,5.478,7.844,5.968 c0,2.138-1.739,3.877-3.877,3.877c-0.49,0-0.908-0.156-1.403-0.359C2.412,9.422,2.236,9.458,2.12,9.574 c-0.117,0.117-0.152,0.292-0.089,0.445c0.738,1.797,2.397,2.96,4.233,2.978C6.783,11.555,8.024,10.441,9.564,10.114z"
+        },
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M19,10c-0.247,0-0.486,0.03-0.72,0.073C17.479,8.829,16.089,8,14.5,8c-1.965,0-3.618,1.268-4.232,3.023 C8.445,11.145,7,12.646,7,14.5c0,1.933,1.567,3.5,3.5,3.5H19c2.209,0,4-1.791,4-4C23,11.791,21.209,10,19,10z"
+        }
+        ]
+    },
+    "f_ic_weather_partly_cloudy_rain": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M6.854,19.854l2-2c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-2,2 c-0.195,0.195-0.195,0.512,0,0.707C6.244,19.951,6.372,20,6.5,20S6.756,19.951,6.854,19.854z M7.854,22.854l5-5 c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-5,5c-0.195,0.195-0.195,0.512,0,0.707C7.244,22.951,7.372,23,7.5,23 S7.756,22.951,7.854,22.854z M12.854,21.854l4-4c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-4,4 c-0.195,0.195-0.195,0.512,0,0.707C12.244,21.951,12.372,22,12.5,22S12.756,21.951,12.854,21.854z M17.854,20.854l3-3 c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-3,3c-0.195,0.195-0.195,0.512,0,0.707C17.244,20.951,17.372,21,17.5,21 S17.756,20.951,17.854,20.854z M9.5,4C9.224,4,9,3.776,9,3.5v-2C9,1.224,9.224,1,9.5,1S10,1.224,10,1.5v2C10,3.776,9.776,4,9.5,4z M6.941,4.048l-1-1.735C5.803,2.074,5.497,1.992,5.258,2.13C5.018,2.269,4.936,2.575,5.075,2.814l1,1.735 c0.138,0.24,0.444,0.322,0.683,0.183C6.998,4.594,7.08,4.288,6.941,4.048z M4.561,6.053L2.828,5.051 C2.589,4.913,2.283,4.995,2.145,5.235C2.007,5.474,2.089,5.78,2.328,5.919L4.061,6.92C4.3,7.058,4.606,6.976,4.744,6.737 C4.883,6.497,4.801,6.191,4.561,6.053z M3.5,9h-2C1.224,9,1,9.224,1,9.5C1,9.776,1.224,10,1.5,10h2C3.776,10,4,9.776,4,9.5 C4,9.224,3.776,9,3.5,9z M4.045,12.046l-1.733,1.001c-0.239,0.138-0.321,0.444-0.183,0.684c0.138,0.24,0.444,0.322,0.683,0.183 l1.733-1.001c0.239-0.138,0.321-0.444,0.183-0.684S4.285,11.907,4.045,12.046z M12.928,4.565l1-1.735 c0.138-0.24,0.056-0.546-0.183-0.684s-0.545-0.056-0.683,0.183l-1,1.735c-0.138,0.24-0.056,0.546,0.183,0.684 C12.485,4.886,12.79,4.804,12.928,4.565z M9.564,8.114c0.504-1.046,1.324-1.879,2.309-2.423C11.183,5.26,10.374,5,9.5,5 C7.015,5,5,7.015,5,9.5c0,1.072,0.39,2.043,1.016,2.816C6.102,10.263,7.581,8.536,9.564,8.114z"
+        },
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M19,8c-0.247,0-0.486,0.03-0.72,0.073C17.479,6.829,16.089,6,14.5,6c-1.965,0-3.618,1.268-4.232,3.023 C8.445,9.145,7,10.646,7,12.5c0,1.933,1.567,3.5,3.5,3.5H19c2.209,0,4-1.791,4-4C23,9.791,21.209,8,19,8z"
+        }
+        ]
+    },
+    "f_ic_weather_partly_cloudy_rain_night": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M19,8c-0.247,0-0.486,0.03-0.72,0.073C17.479,6.829,16.089,6,14.5,6c-1.965,0-3.618,1.268-4.232,3.023 C8.445,9.145,7,10.646,7,12.5c0,1.933,1.567,3.5,3.5,3.5H19c2.209,0,4-1.791,4-4C23,9.791,21.209,8,19,8z"
+        },
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M6.264,10.997c-1.836-0.018-3.495-1.181-4.233-2.978C1.968,7.866,2.003,7.691,2.12,7.574 c0.117-0.117,0.292-0.152,0.445-0.089C3.06,7.689,3.478,7.844,3.968,7.844c2.138,0,3.877-1.739,3.877-3.877 c0-0.49-0.156-0.908-0.359-1.403C7.422,2.412,7.458,2.237,7.574,2.12c0.117-0.117,0.292-0.152,0.445-0.089 c1.802,0.74,2.967,2.405,2.979,4.247c-0.594,0.496-1.087,1.117-1.433,1.836C8.024,8.441,6.783,9.555,6.264,10.997z M6.854,19.854 l2-2c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-2,2c-0.195,0.195-0.195,0.512,0,0.707C6.244,19.951,6.372,20,6.5,20 S6.756,19.951,6.854,19.854z M7.854,22.854l5-5c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-5,5 c-0.195,0.195-0.195,0.512,0,0.707C7.244,22.951,7.372,23,7.5,23S7.756,22.951,7.854,22.854z M12.854,21.854l4-4 c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-4,4c-0.195,0.195-0.195,0.512,0,0.707C12.244,21.951,12.372,22,12.5,22 S12.756,21.951,12.854,21.854z M17.854,20.854l3-3c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-3,3 c-0.195,0.195-0.195,0.512,0,0.707C17.244,20.951,17.372,21,17.5,21S17.756,20.951,17.854,20.854z"
+        }
+        ]
+    },
+    "f_ic_weather_rainy": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M3.854,17.854l2-2c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-2,2 c-0.195,0.195-0.195,0.512,0,0.707C3.244,17.951,3.372,18,3.5,18S3.756,17.951,3.854,17.854z M4.854,20.854l5-5 c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-5,5c-0.195,0.195-0.195,0.512,0,0.707C4.244,20.951,4.372,21,4.5,21 S4.756,20.951,4.854,20.854z M9.854,19.854l4-4c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-4,4 c-0.195,0.195-0.195,0.512,0,0.707C9.244,19.951,9.372,20,9.5,20S9.756,19.951,9.854,19.854z M14.854,18.854l3-3 c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-3,3c-0.195,0.195-0.195,0.512,0,0.707C14.244,18.951,14.372,19,14.5,19 S14.756,18.951,14.854,18.854z"
+        },
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M16,6c-0.247,0-0.486,0.03-0.72,0.073C14.479,4.829,13.089,4,11.5,4C9.535,4,7.882,5.268,7.268,7.023 C5.445,7.145,4,8.646,4,10.5C4,12.433,5.567,14,7.5,14H16c2.209,0,4-1.791,4-4C20,7.791,18.209,6,16,6z"
+        }
+        ]
+    },
+    "f_ic_weather_snow": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M21.16,16.134l-1.373-0.793l0.4-0.107c0.267-0.071,0.479-0.244,0.607-0.466c0.128-0.222,0.171-0.492,0.1-0.759 c-0.143-0.534-0.691-0.85-1.225-0.707l-2.332,0.625L14,12l3.338-1.927l2.332,0.625c0.534,0.143,1.082-0.173,1.225-0.707 c0.071-0.267,0.028-0.537-0.1-0.759c-0.128-0.222-0.34-0.394-0.607-0.466l-0.4-0.107l1.373-0.793 c0.478-0.276,0.642-0.888,0.366-1.366s-0.888-0.642-1.366-0.366l-1.373,0.793l0.107-0.4c0.143-0.534-0.173-1.082-0.707-1.225 c-0.534-0.143-1.082,0.173-1.225,0.707l-0.625,2.332L13,10.268V6.414l1.707-1.707c0.391-0.391,0.391-1.023,0-1.414 s-1.023-0.391-1.414,0L13,3.586V2c0-0.552-0.448-1-1-1s-1,0.448-1,1v1.586l-0.293-0.293c-0.391-0.391-1.023-0.391-1.414,0 s-0.391,1.023,0,1.414L11,6.414v3.854L7.662,8.341L7.038,6.009c-0.143-0.534-0.691-0.85-1.225-0.707 c-0.534,0.143-0.85,0.691-0.707,1.225l0.107,0.4L3.84,6.134C3.362,5.858,2.75,6.022,2.474,6.5S2.362,7.59,2.84,7.866l1.373,0.793 l-0.4,0.107c-0.534,0.143-0.85,0.691-0.707,1.225c0.143,0.534,0.691,0.85,1.225,0.707l2.332-0.625L10,12l-3.338,1.927l-2.332-0.625 c-0.534-0.143-1.082,0.173-1.225,0.707c-0.143,0.534,0.173,1.082,0.707,1.225l0.4,0.107L2.84,16.134 C2.362,16.41,2.198,17.022,2.474,17.5s0.888,0.642,1.366,0.366l1.373-0.793l-0.107,0.4c-0.143,0.534,0.173,1.082,0.707,1.225 c0.534,0.143,1.082-0.173,1.225-0.707l0.625-2.332L11,13.732v3.854l-1.707,1.707c-0.391,0.391-0.391,1.023,0,1.414 s1.023,0.391,1.414,0L11,20.414V22c0,0.552,0.448,1,1,1s1-0.448,1-1v-1.586l0.293,0.293C13.488,20.902,13.744,21,14,21 s0.512-0.098,0.707-0.293c0.391-0.391,0.391-1.023,0-1.414L13,17.586v-3.854l3.338,1.927l0.625,2.332 c0.143,0.534,0.691,0.85,1.225,0.707c0.534-0.143,0.85-0.691,0.707-1.225l-0.107-0.4l1.373,0.793 c0.478,0.276,1.09,0.112,1.366-0.366S21.638,16.41,21.16,16.134z"
+        }
+        ]
+    },
+    "f_ic_weather_sunny": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M 12 6 C 15.313708499 6 18 8.68629150102 18 12 C 18 15.313708499 15.313708499 18 12 18 C 8.68629150102 18 6 15.313708499 6 12 C 6 8.68629150102 8.68629150102 6 12 6 Z"
+        },
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M14.815,23c-0.218,0-0.418-0.146-0.478-0.366l-0.768-2.865c-0.07-0.265,0.086-0.535,0.35-0.606 c0.267-0.065,0.535,0.087,0.606,0.35l0.768,2.865c0.07,0.265-0.086,0.535-0.35,0.606C14.9,22.994,14.857,23,14.815,23z M10.081,4.837c0.264-0.07,0.42-0.342,0.35-0.605L9.662,1.367c-0.071-0.264-0.34-0.42-0.605-0.35 c-0.264,0.07-0.42,0.342-0.35,0.605l0.768,2.865c0.059,0.221,0.259,0.366,0.477,0.366C9.995,4.854,10.038,4.849,10.081,4.837z M20.04,20.04c0.193-0.193,0.193-0.506,0-0.699l-2.097-2.097c-0.193-0.193-0.506-0.193-0.699,0c-0.193,0.193-0.193,0.506,0,0.699 l2.097,2.097c0.097,0.097,0.223,0.145,0.35,0.145S19.944,20.137,20.04,20.04z M6.757,6.757c0.193-0.193,0.193-0.506,0-0.699 L4.659,3.96c-0.193-0.193-0.506-0.193-0.699,0c-0.193,0.193-0.193,0.506,0,0.699l2.098,2.098c0.097,0.097,0.223,0.145,0.35,0.145 C6.534,6.901,6.66,6.853,6.757,6.757z M22.983,14.943c0.07-0.265-0.086-0.535-0.35-0.606l-2.865-0.768 c-0.265-0.064-0.534,0.087-0.606,0.35c-0.07,0.265,0.086,0.535,0.35,0.606l2.865,0.768c0.043,0.011,0.086,0.016,0.128,0.016 C22.723,15.309,22.923,15.163,22.983,14.943z M4.837,10.081c0.071-0.264-0.086-0.535-0.35-0.605L1.623,8.707 C1.36,8.638,1.088,8.793,1.017,9.057c-0.071,0.264,0.086,0.535,0.35,0.605l2.865,0.768c0.043,0.012,0.086,0.017,0.128,0.017 C4.578,10.447,4.778,10.302,4.837,10.081z M19.769,10.431l2.865-0.768c0.264-0.07,0.42-0.342,0.35-0.605 c-0.071-0.264-0.339-0.42-0.606-0.35l-2.865,0.768c-0.264,0.07-0.42,0.342-0.35,0.605c0.06,0.221,0.26,0.366,0.478,0.366 C19.683,10.447,19.725,10.442,19.769,10.431z M1.623,15.293l2.865-0.768c0.264-0.071,0.42-0.342,0.35-0.606 c-0.07-0.263-0.341-0.413-0.605-0.35l-2.865,0.768c-0.264,0.071-0.42,0.342-0.35,0.606c0.059,0.22,0.259,0.366,0.477,0.366 C1.537,15.309,1.58,15.303,1.623,15.293z M17.943,6.757l2.097-2.098c0.193-0.193,0.193-0.506,0-0.699 c-0.193-0.193-0.506-0.193-0.699,0l-2.097,2.098c-0.193,0.193-0.193,0.506,0,0.699c0.097,0.097,0.223,0.145,0.35,0.145 C17.72,6.901,17.846,6.853,17.943,6.757z M4.659,20.04l2.098-2.097c0.193-0.193,0.193-0.506,0-0.699 c-0.193-0.193-0.506-0.193-0.699,0L3.96,19.341c-0.193,0.193-0.193,0.506,0,0.699c0.097,0.097,0.223,0.145,0.35,0.145 C4.436,20.185,4.562,20.137,4.659,20.04z M14.525,4.488l0.768-2.865c0.07-0.264-0.086-0.535-0.35-0.605 c-0.265-0.07-0.535,0.086-0.606,0.35l-0.768,2.865c-0.07,0.264,0.086,0.535,0.35,0.605c0.043,0.012,0.086,0.017,0.128,0.017 C14.265,4.854,14.465,4.709,14.525,4.488z M9.662,22.634l0.768-2.865c0.071-0.265-0.086-0.535-0.35-0.606 c-0.264-0.064-0.534,0.087-0.605,0.35l-0.768,2.865c-0.071,0.265,0.086,0.535,0.35,0.606C9.1,22.994,9.143,23,9.185,23 C9.404,23,9.603,22.854,9.662,22.634z"
+        }
+        ]
+    },
+    "f_ic_weather_wind": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+        {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M18.616,14H5c-0.552,0-1-0.448-1-1s0.448-1,1-1h13.616c0.73,0,1.412-0.329,1.869-0.902 c0.424-0.531,0.578-1.176,0.433-1.815c-0.266-1.092-1.139-1.955-2.186-2.197c-0.942-0.218-1.863-0.019-2.597,0.564 C15.414,8.223,15,9.08,15,10c0,0.552-0.448,1-1,1s-1-0.448-1-1c0-1.534,0.689-2.961,1.892-3.917 c1.203-0.956,2.767-1.301,4.293-0.946c1.792,0.416,3.229,1.837,3.665,3.62c0.298,1.308-0.001,2.586-0.8,3.588 C21.209,13.397,19.958,14,18.616,14z M16.884,21.931c1.535-0.29,2.793-1.569,3.069-3.174c0.142-0.91-0.129-1.843-0.742-2.559 C18.559,15.437,17.611,15,16.609,15H8c-0.552,0-1,0.448-1,1s0.448,1,1,1h8.609c0.41,0,0.815,0.187,1.082,0.499 c0.137,0.16,0.355,0.496,0.28,0.982c-0.127,0.736-0.726,1.347-1.458,1.484c-1.083,0.206-1.897-0.482-2.143-1.265 c-0.166-0.527-0.729-0.818-1.254-0.654c-0.527,0.166-0.82,0.727-0.654,1.254c0.512,1.629,2.029,2.699,3.695,2.699 C16.397,21.999,16.641,21.976,16.884,21.931z M11.352,9.896c0.534-0.656,0.744-1.496,0.564-2.357 c-0.271-1.208-1.225-2.17-2.43-2.449C8.141,4.777,6.77,5.305,5.999,6.436c-0.311,0.456-0.193,1.079,0.263,1.39 c0.456,0.312,1.079,0.193,1.39-0.263C7.892,7.21,8.383,6.886,9.036,7.038C9.482,7.141,9.865,7.527,9.97,7.999 c0.058,0.281-0.06,0.5-0.169,0.634C9.614,8.863,9.326,9,9.031,9H2c-0.552,0-1,0.448-1,1s0.448,1,1,1h7.031 C9.921,11,10.789,10.587,11.352,9.896z"
+        }
+        ]
+    },
+    "reminderIconHeader": {
+        "type": "AVG",
+        "version": "1.2",
+        "width": 96,
+        "height": 96,
+        "description": "Animated reminder header converted from Lottie to AVG. Setting repeatCount to -1 will play the animation indefinitely in a loop",
+        "parameters": [
+            {
+                "name": "playbackSpeed",
+                "default": 1
+            },
+            {
+                "name": "repeatMode",
+                "default": "restart"
+            },
+            {
+                "name": "repeatCount",
+                "default": 0
+            },
+            {
+                "name": "__ELAPSED_TIME",
+                "default": 0
+            }
+        ],
+        "items": {
+            "type": "group",
+            "items": [
+                {
+                    "items": [
+                        {
+                            "type": "path",
+                            "pathData": "M18.669,${@ease103(frame)} C18.669,${@ease103(frame)} ${@ease104(frame)},${@ease105(frame)} ${@ease104(frame)},${@ease105(frame)} C${@ease104(frame)},${@ease105(frame)} ${(-4.5+@ease74(frame))},${(@ease106(frame)+@ease75(frame))} -4.5,${@ease106(frame)} C${(-4.5+@ease88(frame))},${(@ease106(frame)+@ease89(frame))} ${(@ease107(frame)+@ease76(frame))},${(@ease108(frame)+@ease77(frame))} ${@ease107(frame)},${@ease108(frame)} C${(@ease107(frame)+-3.389)},${(@ease108(frame)+@ease90(frame))} -13.473,${(@ease109(frame)+-1.595)} -13.5,${@ease109(frame)} C${(-13.5+@ease91(frame))},${(@ease109(frame)+@ease92(frame))} ${(@ease110(frame)+@ease78(frame))},${(@ease111(frame)+@ease79(frame))} ${@ease110(frame)},${@ease111(frame)} C${(@ease110(frame)+@ease93(frame))},${(@ease111(frame)+@ease94(frame))} ${(@ease112(frame)+@ease80(frame))},${(@ease113(frame)+@ease81(frame))} ${@ease112(frame)},${@ease113(frame)} C${(@ease112(frame)+@ease95(frame))},${(@ease113(frame)+@ease96(frame))} ${(@ease114(frame)+@ease82(frame))},${(@ease115(frame)+@ease83(frame))} ${@ease114(frame)},${@ease115(frame)} C${(@ease114(frame)+@ease97(frame))},${(@ease115(frame)+@ease98(frame))} ${(@ease116(frame)+@ease84(frame))},${(@ease117(frame)+@ease85(frame))} ${@ease116(frame)},${@ease117(frame)} C${(@ease116(frame)+@ease99(frame))},${(@ease117(frame)+@ease100(frame))} ${(@ease118(frame)+@ease86(frame))},${(@ease119(frame)+@ease87(frame))} ${@ease118(frame)},${@ease119(frame)} C${(@ease118(frame)+@ease101(frame))},${(@ease119(frame)+@ease102(frame))} -13.5,${@ease120(frame)} -13.5,${@ease120(frame)} C-13.5,${@ease120(frame)} -13.5,3 -13.5,3 C-13.5,3 -13.5,10.5 -13.5,10.5 C-15.156,10.5 -16.5,9.156 -16.5,7.5 C-16.5,7.5 -16.5,-1.5 -16.5,-1.5 C-16.5,-1.5 -20.61,3.909 -20.61,3.909 C-21.834,5.523 -22.5,7.497 -22.5,9.522 C-22.5,9.522 -22.5,15.654 -22.5,15.654 C-22.5,18.117 -21.519,20.478 -19.779,22.218 C-19.779,22.218 -12.255,29.742 -12.255,29.742 C-11.13,30.867 -9.606,31.5 -8.013,31.5 C-8.013,31.5 16.5,31.5 16.5,31.5 C19.815,31.5 22.5,28.812 22.5,25.5 C22.5,25.5 22.5,16.518 22.5,16.518 C22.5,16.518 22.5,10.749 22.5,10.749 C22.5,10.749 22.5,${@ease121(frame)} 22.5,${@ease121(frame)} C22.5,${(@ease121(frame)+-2.307)} 20.949,${(@ease103(frame)+0.678)} 18.669,${@ease103(frame)} z",
+                            "fill": "@colorPrimary"
+                        }
+                    ],
+                    "type": "group",
+                    "translateX": 52.499,
+                    "translateY": "${(@ease22(frame)-66.214)+34.501}",
+                    "pivotX": -4.499000000000002,
+                    "pivotY": 31.713,
+                    "scaleX": 1.33333,
+                    "scaleY": "${(@ease23(frame)*0.01)}",
+                    "opacity": "${frame >= 0 && frame <= 34 ? 1 : 0}"
+                },
+                {
+                    "items": [
+                        {
+                            "type": "path",
+                            "pathData": "M18.669,${@ease63(frame)} C18.669,${@ease63(frame)} ${@ease64(frame)},${@ease65(frame)} ${@ease64(frame)},${@ease65(frame)} C${@ease64(frame)},${@ease65(frame)} ${(@ease66(frame)+@ease51(frame))},${(@ease67(frame)+@ease52(frame))} ${@ease66(frame)},${@ease67(frame)} C${(@ease66(frame)+@ease57(frame))},${(@ease67(frame)+@ease58(frame))} ${(@ease68(frame)+@ease53(frame))},${(@ease69(frame)+@ease54(frame))} ${@ease68(frame)},${@ease69(frame)} C${(@ease68(frame)+@ease59(frame))},${(@ease69(frame)+@ease60(frame))} ${(@ease70(frame)+@ease55(frame))},${(@ease71(frame)+@ease56(frame))} ${@ease70(frame)},${@ease71(frame)} C${(@ease70(frame)+@ease61(frame))},${(@ease71(frame)+@ease62(frame))} -13.5,${@ease72(frame)} -13.5,${@ease72(frame)} C-13.5,${@ease72(frame)} -13.5,3 -13.5,3 C-13.5,3 -13.5,10.5 -13.5,10.5 C-15.156,10.5 -16.5,9.156 -16.5,7.5 C-16.5,7.5 -16.5,-1.5 -16.5,-1.5 C-16.5,-1.5 -20.61,3.909 -20.61,3.909 C-21.834,5.523 -22.5,7.497 -22.5,9.522 C-22.5,9.522 -22.5,15.654 -22.5,15.654 C-22.5,18.117 -21.519,20.478 -19.779,22.218 C-19.779,22.218 -12.255,29.742 -12.255,29.742 C-11.13,30.867 -9.606,31.5 -8.013,31.5 C-8.013,31.5 16.5,31.5 16.5,31.5 C19.815,31.5 22.5,28.812 22.5,25.5 C22.5,25.5 22.5,16.518 22.5,16.518 C22.5,16.518 22.5,10.749 22.5,10.749 C22.5,10.749 22.5,${@ease73(frame)} 22.5,${@ease73(frame)} C22.5,${(@ease73(frame)+-2.307)} 20.949,${(@ease63(frame)+0.678)} 18.669,${@ease63(frame)} z",
+                            "fill": "@colorPrimary"
+                        }
+                    ],
+                    "type": "group",
+                    "translateX": 52.499,
+                    "translateY": "${(@ease22(frame)-66.214)+34.501}",
+                    "pivotX": -4.499000000000002,
+                    "pivotY": 31.713,
+                    "scaleX": 1.33333,
+                    "scaleY": "${(@ease23(frame)*0.01)}",
+                    "opacity": "${frame >= 34 && frame <= 90 ? 1 : 0}"
+                },
+                {
+                    "items": [
+                        {
+                            "type": "path",
+                            "pathData": "M${@ease41(frame)},${@ease42(frame)} C${@ease41(frame)},${@ease42(frame)} ${(-4.5+@ease24(frame))},${(@ease43(frame)+@ease25(frame))} -4.5,${@ease43(frame)} C${(-4.5+@ease32(frame))},${(@ease43(frame)+@ease33(frame))} ${(@ease44(frame)+@ease26(frame))},${(@ease45(frame)+@ease27(frame))} ${@ease44(frame)},${@ease45(frame)} C${(@ease44(frame)+-3.389)},${(@ease45(frame)+@ease34(frame))} -13.473,${(@ease46(frame)+-1.595)} -13.5,${@ease46(frame)} C${(-13.5+@ease35(frame))},${(@ease46(frame)+@ease36(frame))} ${(@ease47(frame)+@ease28(frame))},${(@ease48(frame)+@ease29(frame))} ${@ease47(frame)},${@ease48(frame)} C${(@ease47(frame)+@ease37(frame))},${(@ease48(frame)+@ease38(frame))} ${(@ease49(frame)+@ease30(frame))},${(@ease50(frame)+@ease31(frame))} ${@ease49(frame)},${@ease50(frame)} C${(@ease49(frame)+@ease39(frame))},${(@ease50(frame)+@ease40(frame))} ${@ease41(frame)},${@ease42(frame)} ${@ease41(frame)},${@ease42(frame)} z",
+                            "fill": "@colorPrimary"
+                        }
+                    ],
+                    "type": "group",
+                    "translateX": 52.499,
+                    "translateY": "${(@ease22(frame)-66.214)+34.501}",
+                    "pivotX": -4.499000000000002,
+                    "pivotY": 31.713,
+                    "scaleX": 1.33333,
+                    "scaleY": "${(@ease23(frame)*0.01)}",
+                    "opacity": "${frame >= 34 && frame <= 90 ? 1 : 0}"
+                },
+                {
+                    "items": [
+                        {
+                            "type": "path",
+                            "pathData": "M-45.563,-59.812 C-45.563,-59.812 -13.688,-39.188 -13.688,-39.188 C-13.688,-39.188 3.125,-38.625 3.125,-38.625 C3.125,-38.625 -23.75,-38.375 -23.75,-38.375 C-23.75,-38.375 3.75,-45.75 3.75,-45.75 C3.75,-45.75 ${@ease19(frame)},${@ease20(frame)} ${@ease19(frame)},${@ease20(frame)}",
+                            "stroke": "@colorPrimary",
+                            "strokeWidth": 7,
+                            "strokeLineCap": "round",
+                            "strokeLineJoin": "round",
+                            "strokeDashArray": [
+                                100,
+                                100
+                            ],
+                            "strokeDashOffset": "-${@ease21(frame)}",
+                            "pathLength": 100
+                        }
+                    ],
+                    "type": "group",
+                    "translateX": 48,
+                    "translateY": 48,
+                    "scaleX": 0.57143,
+                    "scaleY": 0.57143
+                },
+                {
+                    "items": [
+                        {
+                            "type": "path",
+                            "pathData": "M-15.781,-23.25 C-15.781,-23.25 ${(@ease15(frame)+@ease3(frame))},${(@ease16(frame)+@ease4(frame))} ${@ease15(frame)},${@ease16(frame)} C${(@ease15(frame)+@ease9(frame))},${(@ease16(frame)+@ease10(frame))} ${(@ease17(frame)+@ease5(frame))},${(@ease18(frame)+@ease6(frame))} ${@ease17(frame)},${@ease18(frame)} C${(@ease17(frame)+@ease11(frame))},${(@ease18(frame)+@ease12(frame))} ${(-14.766+@ease7(frame))},${(-19.734+@ease8(frame))} -14.766,-19.734 C${(-14.766+@ease13(frame))},${(-19.734+@ease14(frame))} -15.781,-23.25 -15.781,-23.25 z",
+                            "fill": "@colorPrimary"
+                        }
+                    ],
+                    "type": "group",
+                    "translateX": "${(@ease1(frame)+21.025)}",
+                    "translateY": "${(@ease2(frame)+18.18)}",
+                    "opacity": "${frame >= 51 && frame <= 90 ? 1 : 0}"
+                }
+            ],
+            "bind": [
+                {
+                    "name": "frames",
+                    "value": 90
+                },
+                {
+                    "name": "startFrame",
+                    "value": 0
+                },
+                {
+                    "name": "__ELLAPSED_FRAME",
+                    "value": "${Math.abs(playbackSpeed) * ((__ELAPSED_TIME ? __ELAPSED_TIME : elapsedTime) * 0.06)}"
+                },
+                {
+                    "name": "__ELLAPSED_FRAME_CONSTRAINED",
+                    "value": "${repeatCount == -1 ? __ELLAPSED_FRAME : __ELLAPSED_FRAME < frames * (repeatCount + 1) ? __ELLAPSED_FRAME : frames * (repeatCount + 1) - 1}"
+                },
+                {
+                    "name": "__FRAME",
+                    "value": "${__ELLAPSED_FRAME_CONSTRAINED % frames}"
+                },
+                {
+                    "name": "__SEESAWED_FRAME",
+                    "value": "${__ELLAPSED_FRAME_CONSTRAINED % (frames * 2) > frames ? frames * 2 - __ELLAPSED_FRAME_CONSTRAINED % (frames * 2) - 1 : __ELLAPSED_FRAME_CONSTRAINED % (frames * 2)}"
+                },
+                {
+                    "name": "__CURRENT_FRAME",
+                    "value": "${repeatMode == 'reverse' ? __SEESAWED_FRAME : __FRAME}"
+                },
+                {
+                    "name": "frame",
+                    "value": "${startFrame + (playbackSpeed < 0 ? (frames - __CURRENT_FRAME - 1) : __CURRENT_FRAME)}"
+                }
+            ]
+        },
+        "resources": [
+            {
+                "easing": {
+                    "ease1": "spatial(3,0) scurve(51,27.131,29.695,0,0,0,0,0,0,0,0.167,0.167,0.833,0.833) send(71,27.506,29.632,0)",
+                    "ease2": "spatial(3,1) scurve(51,27.131,29.695,0,0,0,0,0,0,0,0.167,0.167,0.833,0.833) send(71,27.506,29.632,0)",
+                    "ease3": "curve(44,-0.031,0.5,0,0.1,1) end(81,3.257)",
+                    "ease4": "curve(44,0.008,0.5,0,0.1,1) end(81,-2.21)",
+                    "ease5": "curve(44,-1.953,0.5,0,0.1,1) end(81,-2.875)",
+                    "ease6": "curve(44,0.422,0.5,0,0.1,1) end(81,2.031)",
+                    "ease7": "curve(44,0,0.5,0,0.1,1) end(81,-2.328)",
+                    "ease8": "curve(44,0,0.5,0,0.1,1) end(81,1.578)",
+                    "ease9": "curve(44,-2.628,0.5,0,0.1,1) end(81,-2.625)",
+                    "ease10": "curve(44,1.776,0.5,0,0.1,1) end(81,1.781)",
+                    "ease11": "curve(44,0.087,0.5,0,0.1,1) end(81,1.938)",
+                    "ease12": "curve(44,-0.019,0.5,0,0.1,1) end(81,-1.375)",
+                    "ease13": "curve(44,0,0.5,0,0.1,1) end(81,-2.078)",
+                    "ease14": "curve(44,0,0.5,0,0.1,1) end(81,-2.016)",
+                    "ease15": "curve(44,-15.766,0.5,0,0.1,1) end(81,-26.062)",
+                    "ease16": "curve(44,-23.258,0.5,0,0.1,1) end(81,-16.594)",
+                    "ease17": "curve(44,-14.773,0.5,0,0.1,1) end(81,-23.812)",
+                    "ease18": "curve(44,-19.719,0.5,0,0.1,1) end(81,-13.781)",
+                    "ease19": "curve(28,-69.75,0.167,0.167,0.1,1) end(81,-20.625)",
+                    "ease20": "curve(28,-45.25,0.167,0.167,0.1,1) end(81,-45)",
+                    "ease21": "curve(28,100,0.167,0.167,0.1,1) end(81,0)",
+                    "ease22": "spatial(3,1) scurve(3,48,95.143,0,0,0,0,0,0,0,0.5,0,0.1,1) send(53,48,88.286,0)",
+                    "ease23": "curve(3,124.762,0.5,0,0.1,1) end(53,133.333)",
+                    "ease24": "curve(3,0.082,0.5,0,0.833,0.833) line(34,0.007) line(35,0.007) line(43,0.007) end(53,0.007)",
+                    "ease25": "curve(3,0.998,0.5,0,0.833,0.833) line(34,1.531) line(35,1.531) line(43,1.531) end(53,1.531)",
+                    "ease26": "curve(3,3.398,0.5,0,0.833,0.833) line(34,3.39) line(35,3.39) line(43,3.39) end(53,3.39)",
+                    "ease27": "curve(3,-0.004,0.5,0,0.833,0.833) line(34,0.013) line(35,0.013) line(43,0.013) end(53,0.013)",
+                    "ease28": "curve(3,0.004,0.5,0,0.833,0.833) line(34,0.003) line(35,0) line(43,0) end(53,0)",
+                    "ease29": "curve(3,-0.44,0.5,0,0.833,0.833) line(34,-1.336) line(35,0) line(43,0) end(53,0)",
+                    "ease30": "curve(3,0.001,0.5,0,0.833,0.833) line(34,-2.162) line(35,0) line(43,0) end(53,0)",
+                    "ease31": "curve(3,-0.788,0.5,0,0.833,0.833) line(34,-1.152) line(35,0) line(43,0) end(53,0)",
+                    "ease32": "curve(3,-0.751,0.5,0,0.833,0.833) line(34,-0.065) line(35,-0.065) line(43,-0.065) end(53,-0.065)",
+                    "ease33": "curve(3,-0.994,0.5,0,0.833,0.833) line(34,-1.531) line(35,-1.531) line(43,-1.531) end(53,-1.531)",
+                    "ease34": "curve(3,0.004,0.5,0,0.833,0.833) line(34,-0.013) line(35,-0.013) line(43,-0.013) end(53,-0.013)",
+                    "ease35": "curve(3,-0.006,0.5,0,0.833,0.833) line(34,-0.01) line(35,-0.01) line(43,-0.01) end(53,-0.01)",
+                    "ease36": "curve(3,0.107,0.5,0,0.833,0.833) line(34,0.167) line(35,0.167) line(43,0.167) end(53,0.167)",
+                    "ease37": "curve(3,-0.004,0.5,0,0.833,0.833) line(34,1.51) line(35,0) line(43,0) end(53,0)",
+                    "ease38": "curve(3,0.495,0.5,0,0.833,0.833) line(34,0.066) line(35,0) line(43,0) end(53,0)",
+                    "ease39": "curve(3,-0.001,0.5,0,0.833,0.833) line(34,1.225) line(35,0) line(43,0) end(53,0)",
+                    "ease40": "curve(3,0.446,0.5,0,0.833,0.833) line(34,0.653) line(35,0) line(43,0) end(53,0)",
+                    "ease41": "curve(3,-4.38,0.5,0,0.833,0.833) line(34,-4.482) line(35,-4.487) line(43,-4.487) end(53,-4.487)",
+                    "ease42": "curve(3,-9.054,0.5,0,0.833,0.833) line(34,-20.709) line(35,-23.748) line(43,-23.748) end(53,-23.748)",
+                    "ease43": "curve(3,-19.738,0.5,0,0.833,0.833) line(34,-26.268) line(35,-26.268) line(43,-26.268) end(53,-26.268)",
+                    "ease44": "curve(3,-8.997,0.5,0,0.833,0.833) line(34,-8.999) line(35,-8.999) line(43,-8.999) end(53,-8.999)",
+                    "ease45": "curve(3,-22.627,0.5,0,0.833,0.833) line(34,-30.725) line(35,-30.725) line(43,-30.725) end(53,-30.725)",
+                    "ease46": "curve(3,-18.408,0.5,0,0.833,0.833) line(34,-26.152) line(35,-26.152) line(43,-26.152) end(53,-26.152)",
+                    "ease47": "curve(3,-13.515,0.5,0,0.833,0.833) line(34,-13.52) line(35,-13.516) line(43,-13.517) end(53,-13.526)",
+                    "ease48": "curve(3,-17.563,0.5,0,0.833,0.833) line(34,-23.75) line(35,-23.184) line(43,-22.73) end(53,-22.531)",
+                    "ease49": "curve(3,-13.523,0.5,0,0.833,0.833) line(34,-6.477) line(35,-4.487) line(43,-4.489) end(53,-4.497)",
+                    "ease50": "curve(3,-15.604,0.5,0,0.833,0.833) line(34,-23.073) line(35,-23.18) line(43,-22.725) end(53,-22.527)",
+                    "ease51": "curve(3,0,0.5,0,0.833,0.833) line(34,0.109) line(35,0) line(38,0) line(39,0) line(40,0) line(47,0) end(53,0)",
+                    "ease52": "curve(3,-0.506,0.5,0,0.833,0.833) line(34,-2.158) line(35,0) line(38,0) line(39,0) line(40,0) line(47,0) end(53,0)",
+                    "ease53": "curve(3,-0.001,0.5,0,0.833,0.833) line(34,1.531) line(35,0) line(38,0) line(39,0) line(40,0) line(47,0) end(53,0)",
+                    "ease54": "curve(3,-0.631,0.5,0,0.833,0.833) line(34,-0.586) line(35,0) line(38,0) line(39,0) line(40,0) line(47,0) end(53,0)",
+                    "ease55": "curve(3,-0.002,0.5,0,0.833,0.833) line(34,1.451) line(35,0) line(38,0) line(39,0) line(40,0) line(47,0) end(53,0)",
+                    "ease56": "curve(3,-0.842,0.5,0,0.833,0.833) line(34,-0.096) line(35,0) line(38,0) line(39,0) line(40,0) line(47,0) end(53,0)",
+                    "ease57": "curve(3,0,0.5,0,0.833,0.833) line(34,-0.13) line(35,0) line(38,0) line(39,0) line(40,0) line(47,0) end(53,0)",
+                    "ease58": "curve(3,0.587,0.5,0,0.833,0.833) line(34,2.553) line(35,0) line(38,0) line(39,0) line(40,0) line(47,0) end(53,0)",
+                    "ease59": "curve(3,0.001,0.5,0,0.833,0.833) line(34,-2.046) line(35,0) line(38,0) line(39,0) line(40,0) line(47,0) end(53,0)",
+                    "ease60": "curve(3,0.843,0.5,0,0.833,0.833) line(34,0.783) line(35,0) line(38,0) line(39,0) line(40,0) line(47,0) end(53,0)",
+                    "ease61": "curve(3,0.007,0.5,0,0.833,0.833) line(34,0.007) line(35,0) line(38,0) line(39,0) line(40,0) line(47,0) end(53,0)",
+                    "ease62": "curve(3,3.19,0.5,0,0.833,0.833) line(34,5.037) line(35,0) line(38,0) line(39,0) line(40,0) line(47,0) end(53,0)",
+                    "ease63": "curve(3,-4.551,0.5,0,0.833,0.833) line(34,-3.133) line(35,-3.133) line(38,-3.133) line(39,-3.133) line(40,-3.133) line(47,-3.133) end(53,-3.133)",
+                    "ease64": "curve(3,-4.38,0.5,0,0.833,0.833) line(34,-4.49) line(35,-4.49) line(38,-4.49) line(39,-4.49) line(40,-4.49) line(47,-4.49) end(53,-4.49)",
+                    "ease65": "curve(3,-9.054,0.5,0,0.833,0.833) line(34,-9.818) line(35,-9.818) line(38,-9.818) line(39,-9.818) line(40,-9.818) line(47,-9.818) end(53,-9.818)",
+                    "ease66": "curve(3,-13.524,0.5,0,0.833,0.833) line(34,-4.525) line(35,-4.505) line(38,-4.51) line(39,-4.521) line(40,-4.518) line(47,-4.512) end(53,-4.512)",
+                    "ease67": "curve(3,-14.169,0.5,0,0.833,0.833) line(34,-19.066) line(35,-14.128) line(38,-13.235) line(39,-12.201) line(40,-11.073) line(47,-10.464) end(53,-10.464)",
+                    "ease68": "curve(3,-13.522,0.5,0,0.833,0.833) line(34,-7.386) line(35,-4.548) line(38,-4.524) line(39,-4.525) line(40,-4.527) line(47,-4.531) end(53,-4.531)",
+                    "ease69": "curve(3,-12.334,0.5,0,0.833,0.833) line(34,-14.696) line(35,-14.148) line(38,-13.22) line(39,-12.256) line(40,-11.105) line(47,-10.426) end(53,-10.426)",
+                    "ease70": "curve(3,-13.518,0.5,0,0.833,0.833) line(34,-13.519) line(35,-13.52) line(38,-13.517) line(39,-13.51) line(40,-13.51) line(47,-13.514) end(53,-13.514)",
+                    "ease71": "curve(3,-9.783,0.5,0,0.833,0.833) line(34,-14.187) line(35,-14.157) line(38,-11.594) line(39,-11.054) line(40,-11.054) line(47,-10.374) end(53,-10.374)",
+                    "ease72": "curve(3,-3.743,0.5,0,0.833,0.833) line(34,-4.434) line(35,-4.434) line(38,-4.434) line(39,-4.434) line(40,-4.434) line(47,-4.434) end(53,-4.434)",
+                    "ease73": "curve(3,0.468,0.5,0,0.833,0.833) line(34,1.886) line(35,1.886) line(38,1.886) line(39,1.886) line(40,1.886) line(47,1.886) end(53,1.886)",
+                    "ease74": "curve(3,0.082,0.5,0,0.833,0.833) line(32,0.008) line(33,0.007) line(34,0.007) line(35,0.006) line(37,0.004) line(38,0.004) curve(42,0.001,0.167,0.167,0.833,1) end(53,-0.001)",
+                    "ease75": "curve(3,0.998,0.5,0,0.833,0.833) line(32,1.522) line(33,1.526) line(34,1.531) line(35,1.535) line(37,1.548) line(38,1.55) curve(42,1.574,0.167,0.167,0.833,1) end(53,1.582)",
+                    "ease76": "curve(3,3.398,0.5,0,0.833,0.833) line(32,3.39) line(33,3.39) line(34,3.39) line(35,3.39) line(37,3.39) line(38,3.39) curve(42,3.389,0.167,0.167,0.833,1) end(53,3.389)",
+                    "ease77": "curve(3,-0.004,0.5,0,0.833,0.833) line(32,0.013) line(33,0.013) line(34,0.013) line(35,0.013) line(37,0.014) line(38,0.014) curve(42,0.015,0.167,0.167,0.833,1) end(53,0.015)",
+                    "ease78": "curve(3,0.004,0.5,0,0.833,0.833) line(32,0.003) line(33,0.003) line(34,0.003) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease79": "curve(3,-0.44,0.5,0,0.833,0.833) line(32,-1.46) line(33,-1.398) line(34,-1.336) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease80": "curve(3,0.001,0.5,0,0.833,0.833) line(32,0) line(33,-0.477) line(34,-2.162) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease81": "curve(3,-0.788,0.5,0,0.833,0.833) line(32,-1.036) line(33,-1.307) line(34,-1.152) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease82": "curve(3,0,0.5,0,0.833,0.833) line(32,0) line(33,0) line(34,0.109) line(35,0.087) line(37,0.064) line(38,0.06) curve(42,0.016,0.167,0.167,0.833,1) end(53,0)",
+                    "ease83": "curve(3,-0.506,0.5,0,0.833,0.833) line(32,-0.634) line(33,-0.644) line(34,-2.158) line(35,-1.779) line(37,-1.514) line(38,-1.413) curve(42,-0.367,0.167,0.167,0.833,1) end(53,0)",
+                    "ease84": "curve(3,-0.001,0.5,0,0.833,0.833) line(32,-0.001) line(33,0.364) line(34,1.531) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease85": "curve(3,-0.631,0.5,0,0.833,0.833) line(32,-0.648) line(33,-0.884) line(34,-0.586) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease86": "curve(3,-0.002,0.5,0,0.833,0.833) line(32,-0.001) line(33,1.58) line(34,1.451) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease87": "curve(3,-0.842,0.5,0,0.833,0.833) line(32,-0.872) line(33,0.011) line(34,-0.096) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease88": "curve(3,-0.751,0.5,0,0.833,0.833) line(32,-0.077) line(33,-0.071) line(34,-0.065) line(35,-0.059) line(37,-0.044) line(38,-0.041) curve(42,-0.01,0.167,0.167,0.833,1) end(53,0.001)",
+                    "ease89": "curve(3,-0.994,0.5,0,0.833,0.833) line(32,-1.521) line(33,-1.526) line(34,-1.531) line(35,-1.535) line(37,-1.547) line(38,-1.55) curve(42,-1.573,0.167,0.167,0.833,1) end(53,-1.582)",
+                    "ease90": "curve(3,0.004,0.5,0,0.833,0.833) line(32,-0.013) line(33,-0.013) line(34,-0.013) line(35,-0.013) line(37,-0.014) line(38,-0.014) curve(42,-0.015,0.167,0.167,0.833,1) end(53,-0.015)",
+                    "ease91": "curve(3,-0.006,0.5,0,0.833,0.833) line(32,-0.011) line(33,-0.01) line(34,-0.01) line(35,-0.01) line(37,-0.009) line(38,-0.009) curve(42,-0.007,0.167,0.167,0.833,1) end(53,-0.006)",
+                    "ease92": "curve(3,0.107,0.5,0,0.833,0.833) line(32,0.178) line(33,0.173) line(34,0.167) line(35,0.162) line(37,0.148) line(38,0.145) curve(42,0.117,0.167,0.167,0.833,1) end(53,0.107)",
+                    "ease93": "curve(3,-0.004,0.5,0,0.833,0.833) line(32,-0.002) line(33,1.644) line(34,1.51) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease94": "curve(3,0.495,0.5,0,0.833,0.833) line(32,0.804) line(33,0.008) line(34,0.066) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease95": "curve(3,-0.001,0.5,0,0.833,0.833) line(32,0) line(33,0.27) line(34,1.225) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease96": "curve(3,0.446,0.5,0,0.833,0.833) line(32,0.587) line(33,0.741) line(34,0.653) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease97": "curve(3,0,0.5,0,0.833,0.833) line(32,0) line(33,0) line(34,-0.13) line(35,-0.103) line(37,-0.076) line(38,-0.071) curve(42,-0.018,0.167,0.167,0.833,1) end(53,0)",
+                    "ease98": "curve(3,0.587,0.5,0,0.833,0.833) line(32,0.623) line(33,0.643) line(34,2.553) line(35,2.1) line(37,1.784) line(38,1.665) curve(42,0.432,0.167,0.167,0.833,1) end(53,0)",
+                    "ease99": "curve(3,0.001,0.5,0,0.833,0.833) line(32,0.001) line(33,-0.486) line(34,-2.046) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease100": "curve(3,0.843,0.5,0,0.833,0.833) line(32,0.866) line(33,1.182) line(34,0.783) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease101": "curve(3,0.007,0.5,0,0.833,0.833) line(32,0.007) line(33,0.007) line(34,0.007) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease102": "curve(3,3.19,0.5,0,0.833,0.833) line(32,5.056) line(33,5.047) line(34,5.037) line(35,0) line(37,0) line(38,0) curve(42,0,0.167,0.167,0.833,1) end(53,0)",
+                    "ease103": "curve(3,-4.551,0.5,0,0.833,0.833) line(32,-3.157) line(33,-3.145) line(34,-3.133) line(35,-3.121) line(37,-3.088) line(38,-3.082) curve(42,-3.019,0.167,0.167,0.833,1) end(53,-2.997)",
+                    "ease104": "curve(3,-4.38,0.5,0,0.833,0.833) line(32,-4.488) line(33,-4.489) line(34,-4.49) line(35,-4.49) line(37,-4.493) line(38,-4.493) curve(42,-4.498,0.167,0.167,0.833,1) end(53,-4.5)",
+                    "ease105": "curve(3,-9.054,0.5,0,0.833,0.833) line(32,-9.805) line(33,-9.811) line(34,-9.818) line(35,-9.824) line(37,-9.842) line(38,-9.845) curve(42,-9.879,0.167,0.167,0.833,1) end(53,-9.891)",
+                    "ease106": "curve(3,-19.738,0.5,0,0.833,0.833) line(32,-26.156) line(33,-26.212) line(34,-26.268) line(35,-26.323) line(37,-26.473) line(38,-26.501) curve(42,-26.791,0.167,0.167,0.833,1) end(53,-26.893)",
+                    "ease107": "curve(3,-8.997,0.5,0,0.833,0.833) line(32,-8.999) line(33,-8.999) line(34,-8.999) line(35,-8.999) line(37,-8.999) line(38,-8.999) curve(42,-8.999,0.167,0.167,0.833,1) end(53,-8.999)",
+                    "ease108": "curve(3,-22.627,0.5,0,0.833,0.833) line(32,-30.587) line(33,-30.656) line(34,-30.725) line(35,-30.793) line(37,-30.979) line(38,-31.014) curve(42,-31.374,0.167,0.167,0.833,1) end(53,-31.5)",
+                    "ease109": "curve(3,-18.408,0.5,0,0.833,0.833) line(32,-26.02) line(33,-26.086) line(34,-26.152) line(35,-26.217) line(37,-26.394) line(38,-26.428) curve(42,-26.772,0.167,0.167,0.833,1) end(53,-26.893)",
+                    "ease110": "curve(3,-13.515,0.5,0,0.833,0.833) line(32,-13.52) line(33,-13.52) line(34,-13.52) line(35,-13.519) line(37,-13.51) line(38,-13.508) curve(42,-13.489,0.167,0.167,0.833,1) end(53,-13.483)",
+                    "ease111": "curve(3,-17.563,0.5,0,0.833,0.833) line(32,-23.396) line(33,-23.574) line(34,-23.75) line(35,-23.924) line(37,-23.586) line(38,-23.523) curve(42,-22.868,0.167,0.167,0.833,1) end(53,-22.639)",
+                    "ease112": "curve(3,-13.523,0.5,0,0.833,0.833) line(32,-13.523) line(33,-10.442) line(34,-6.477) line(35,-4.519) line(37,-4.532) line(38,-4.531) curve(42,-4.516,0.167,0.167,0.833,1) end(53,-4.511)",
+                    "ease113": "curve(3,-15.604,0.5,0,0.833,0.833) line(32,-20.608) line(33,-21.09) line(34,-23.073) line(35,-23.954) line(37,-23.617) line(38,-23.553) curve(42,-22.898,0.167,0.167,0.833,1) end(53,-22.669)",
+                    "ease114": "curve(3,-13.524,0.5,0,0.833,0.833) line(32,-13.523) line(33,-10.055) line(34,-4.525) line(35,-4.517) line(37,-4.507) line(38,-4.506) curve(42,-4.497,0.167,0.167,0.833,1) end(53,-4.494)",
+                    "ease115": "curve(3,-14.169,0.5,0,0.833,0.833) line(32,-18.771) line(33,-18.92) line(34,-19.066) line(35,-19.196) line(37,-19.572) line(38,-19.643) curve(42,-20.374,0.167,0.167,0.833,1) end(53,-20.631)",
+                    "ease116": "curve(3,-13.522,0.5,0,0.833,0.833) line(32,-13.522) line(33,-10.547) line(34,-7.386) line(35,-4.5) line(37,-4.498) line(38,-4.498) curve(42,-4.497,0.167,0.167,0.833,1) end(53,-4.497)",
+                    "ease117": "curve(3,-12.334,0.5,0,0.833,0.833) line(32,-16.861) line(33,-16.434) line(34,-14.696) line(35,-14.154) line(37,-13.169) line(38,-12.984) curve(42,-11.064,0.167,0.167,0.833,1) end(53,-10.39)",
+                    "ease118": "curve(3,-13.518,0.5,0,0.833,0.833) line(32,-13.519) line(33,-13.519) line(34,-13.519) line(35,-13.519) line(37,-13.547) line(38,-13.546) curve(42,-13.538,0.167,0.167,0.833,1) end(53,-13.536)",
+                    "ease119": "curve(3,-9.783,0.5,0,0.833,0.833) line(32,-14.242) line(33,-14.214) line(34,-14.187) line(35,-14.16) line(37,-11.375) line(38,-11.307) curve(42,-10.609,0.167,0.167,0.833,1) end(53,-10.364)",
+                    "ease120": "curve(3,-3.743,0.5,0,0.833,0.833) line(32,-4.422) line(33,-4.428) line(34,-4.434) line(35,-4.44) line(37,-4.456) line(38,-4.459) curve(42,-4.489,0.167,0.167,0.833,1) end(53,-4.5)",
+                    "ease121": "curve(3,0.468,0.5,0,0.833,0.833) line(32,1.862) line(33,1.874) line(34,1.886) line(35,1.898) line(37,1.931) line(38,1.937) curve(42,2,0.167,0.167,0.833,1) end(53,2.022)"
+                }
+            }
+        ]
+      },
+      "top_gradient": {
+        "type": "AVG",
+        "version": "1.2",
+        "width": "${viewport.width}",
+        "height": "@topGradientHeight",
+        "items": [
+          {
+            "type": "path",
+            "pathData": "M0 0h${width}v${height}H0z",
+            "fill": {
+              "type": "linear",
+              "colorRange": [
+                "rgba(0,0,0,1)",
+                "rgba(0,0,0,0)"
+              ],
+              "x1": 160,
+              "x2": 160,
+              "y1": 0,
+              "y2": 31,
+              "inputRange": [
+                0,
+                1
+              ],
+              "units": "userSpace"
+            }
+          }
+        ]
+      },
+      "bottom_gradient": {
+        "type": "AVG",
+        "version": "1.2",
+        "width": "${viewport.width}",
+        "height": "@bottomGradientHeight",
+        "items": [
+          {
+            "type": "path",
+            "pathData": "M0 0h${width}v${height}H0z",
+            "fill": {
+              "type": "linear",
+              "colorRange": [
+                "rgba(0,0,0,0)",
+                "rgba(0,0,0,1)"
+              ],
+              "x1": 160,
+              "x2": 160,
+              "y1": 0,
+              "y2": 31,
+              "inputRange": [
+                0,
+                1
+              ],
+              "units": "userSpace"
+            }
+          }
+        ]
+      }
+    },
+    "layouts": {
+    "mainText": {
+        "parameters": [
+        "preTimeText",
+        "postTimeText",
+        "reminderPeriodBefore",
+        "reminderTime",
+        "reminderPeriodAfter",
+        "reminderSecondaryText",
+        "reminderLabel",
+        "labelMaxLines",
+        "labelMaxLinesFollowUp"
+        ],
+        "items": [
+        {
+            "type": "Container",
+            "alignItems": "center",
+            "accessibilityLabel": "${preTimeText} ${reminderPeriodBefore} ${reminderTime} ${reminderPeriodAfter} ${postTimeText}, ${reminderLabel}",
+            "items": [
+            {
+                "type": "Container",
+                "direction": "row",
+                "items": [
+                {
+                    "type": "Text",
+                    "text": "${preTimeText}",
+                    "style": "reminderTimeStyle",
+                    "wrap": "wrap",
+                    "maxLines": 1,
+                    "textAlign": "center",
+                    "paddingRight": "10px"
+                },
+                {
+                    "type": "Text",
+                    "text": "${reminderPeriodBefore}",
+                    "style": "reminderTimeStyle",
+                    "wrap": "wrap",
+                    "maxLines": 1,
+                    "textAlign": "center",
+                    "paddingRight": ""
+                },
+                {
+                    "when": "${@viewportProfile != @hubLandscapeXSmall}",
+                    "type": "Text",
+                    "text": "${reminderTime}",
+                    "style": "reminderTimeTextBold",
+                    "wrap": "wrap",
+                    "maxLines": 1,
+                    "textAlign": "center",
+                    "paddingRight": "1.4vw",
+                    "paddingLeft": "1.4vw"
+                },
+                {
+                    "when": "${@viewportProfile == @hubLandscapeXSmall}",
+                    "type": "Text",
+                    "text": "${reminderTime}",
+                    "style": "reminderTimeStyle",
+                    "wrap": "wrap",
+                    "maxLines": 1,
+                    "textAlign": "center",
+                    "paddingRight": "1.4vw"
+                },
+                {
+                    "type": "Text",
+                    "text": "${reminderPeriodAfter}",
+                    "style": "reminderTimeStyle",
+                    "wrap": "wrap",
+                    "width": "@periodWidth",
+                    "maxLines": 1,
+                    "textAlign": "center"
+                },
+                {
+                    "type": "Text",
+                    "text": "${postTimeText}",
+                    "style": "reminderTimeStyle",
+                    "wrap": "wrap",
+                    "maxLines": 1,
+                    "textAlign": "center"
+                }
+                ]
+            },
+            {
+                "text": "${reminderLabel}",
+                "maxLines": "${labelMaxLines}",
+                "textAlign": "center",
+                "type": "Text",
+                "style": "mainText",
+                "width": "@width",
+                "wrap": "wrap"
+            },
+            {
+                "text": "${reminderSecondaryText}",
+                "textAlign": "center",
+                "maxLines": "${labelMaxLinesFollowUp}",
+                "type": "Text",
+                "paddingTop": "@subTextPaddingTop",
+                "style": "subText",
+                "width": "@width"
+            }
+            ]
+        }
+        ]
+    },
+    "localTimeDisplay": {
+        "parameters": [
+        {
+            "name": "reminderRingingData",
+            "description": "data used to generate the time display"
+        }
+        ],
+        "bind": [
+        {
+            "name": "h",
+            "value": "${Time.hours(localTime)}",
+            "type": "number"
+        },
+        {
+            "name": "localPeriod",
+            "value": "${h >= 12 ? reminderRingingData.pm : reminderRingingData.am}",
+            "type": "string"
+        },
+        {
+            "name": "localTime12HourPeriodBefore",
+            "value": "${localPeriod} ${Time.format('h:mm', localTime)}",
+            "type": "string"
+        },
+        {
+            "name": "localTime12HourPeriodAfter",
+            "value": "${Time.format('h:mm', localTime)} ${localPeriod}",
+            "type": "string"
+        },
+        {
+            "name": "localTime12Hour",
+            "value": "${reminderRingingData.period == 'before' ? localTime12HourPeriodBefore : localTime12HourPeriodAfter}",
+            "type": "string"
+        }
+        ],
+        "items": [
+        {
+            "type": "Container",
+            "items": [
+            {
+                "type": "Text",
+                "when": "${payload.reminderRingingData.mode == '24hour'}",
+                "style": "timeStyle",
+                "text": "${Time.format('HH:mm', localTime)}",
+                "accessibilityLabel": "${Time.format('HH:mm', localTime)}"
+            },
+            {
+                "type": "Text",
+                "when": "${payload.reminderRingingData.mode == '12hour'}",
+                "style": "timeStyle",
+                "text": "${Time.format('h:mm', localTime)}",
+                "accessibilityLabel": "${Time.format('h:mm', localTime)}"
+            }
+            ]
+        }
+        ]
+    },
+    "callToActionButtons" : {
+        "description": "Layout for buttons (CTA) bar overlay",
+        "items" :[
+        {
+            "type": "Container",
+            "alignItems": "start",
+            "justifyContent": "center",
+            "direction": "row",
+            "width": "100%",
+            "height": "@buttonContainerHeight",
+            "items": [
+                {
+                    "type": "VectorGraphic",
+                    "source": "black_backgroundVector",
+                    "width": "100%",
+                    "height": "100%",
+                    "scale": "best-fill",
+                    "position": "absolute"
+                },
+                {
+                    "when": "${payload.reminderRingingData.reminderRequiresFollowUp}",
+                    "type": "AlexaIconButton",
+                    "id": "icon_follow_up",
+                    "vectorSource": "@followUpIconVector",
+                    "buttonSize": "@buttonSize",
+                    "buttonStyle": "contained",
+                    "primaryAction": {
+                    "type": "completeReminder"
+                    },
+                    "accessibilityLabel": "${payload.accessibilityLabels.tapToComplete}"
+                },
+                {
+                    "type": "AlexaIconButton",
+                    "id": "icon_dismiss",
+                    "vectorSource": "@dismissIconVector",
+                    "buttonSize": "@buttonSize",
+                    "buttonStyle": "contained",
+                    "primaryAction": {
+                    "type": "dismissReminder"
+                    },
+                    "spacing": "${payload.reminderRingingData.reminderRequiresFollowUp ? @buttonSpacing : 0}",
+                    "accessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}"
+                }
+            ]
+        }
+        ]
+    }
+    },
+    "onMount": [
+{
+        "when" : "${@viewportProfile == @hubLandscapeXSmall}",
+        "type": "Sequential",
+        "sequencer": "ScrollAnimationSequencer",
+        "delay": 3700,
+        "commands": [
+        {
+            "type": "Scroll",
+            "description": "This will auto scroll the ringing screen from top to bottom",
+            "componentId": "scrollView",
+            "distance": 10000,
+            "targetDuration": 3000
+        },
+        {
+            "type": "Scroll",
+            "description": "This will auto scroll the ringing screen back to the top from the bottom",
+            "componentId": "scrollView",
+            "delay": 2500,
+            "distance": -10000,
+            "targetDuration": 3000
+        },
+        {
+            "type": "SetValue",
+            "componentId": "mainContainer",
+            "property": "isAnimating",
+            "value": true
+        }
+    ]
+    },
+    {
+        "type": "Sequential",
+        "sequencer": "MountSequencer",
+        "commands": [
+        {
+            "type": "Alert:SetScreenID",
+            "notificationId": "${payload.reminderRingingData.notificationId}"
+        }
+        ]
+    }
+    ],
+    "mainTemplate": {
+    "parameters": [
+        "payload"
+    ],
+    "items": [
+        {
+        "when": "${@viewportProfile != @hubLandscapeXSmall}",
+        "type": "Container",
+        "items": [
+            {
+            "type": "VectorGraphic",
+            "source": "backgroundVector",
+            "display": "${payload.reminderRingingData.isFreetime ? 'invisible' : 'normal'}",
+            "width": "100%",
+            "height": "100%",
+            "scale": "best-fill",
+            "position": "absolute"
+            },
+            {
+            "type": "VectorGraphic",
+            "source": "ft_backgroundVector",
+            "display": "${payload.reminderRingingData.isFreetime ? 'normal' : 'invisible'}",
+            "width": "100%",
+            "height": "100%",
+            "scale": "best-fill",
+            "position": "absolute"
+            },
+            {
+            "type": "Container",
+            "description": "Container for the localTimeDisplay and the weatherView in top left",
+            "position": "absolute",
+            "paddingLeft": "@localTimeLeftPadding",
+            "paddingTop": "@localTimeTopPadding",
+            "height": "100%",
+            "width": "100%",
+            "alignItems": "begin",
+            "direction": "column",
+            "justifyContent": "begin",
+            "when": "${@viewportProfile != @hubRoundSmall}",
+            "items": [
+                {
+                "type": "localTimeDisplay",
+                "reminderRingingData": "${payload.reminderRingingData}"
+                },
+                {
+                "type": "Container",
+                "id": "weatherView",
+                "display": "normal",
+                "direction": "row",
+                "width": "100vw",
+                "justifyContent": "start",
+                "alignItems": "center",
+                "items": [
+                    {
+                    "type": "Container",
+                    "id": "weatherIconBox",
+                    "height": "@weather",
+                    "width": "@weather",
+                    "alignItems": "center",
+                    "display": "normal",
+                    "items": [
+                        {
+                        "type": "VectorGraphic",
+                        "id": "icon_cloudy",
+                        "scale": "best-fit",
+                        "display": "none",
+                        "height": "@weather",
+                        "width": "@weather",
+                        "source": "f_ic_weather_cloudy"
+                        },
+                        {
+                        "type": "VectorGraphic",
+                        "scale": "best-fit",
+                        "id": "icon_clearNight",
+                        "display": "none",
+                        "height": "@weather",
+                        "width": "@weather",
+                        "source": "f_ic_weather_clear_night"
+                        },
+                        {
+                        "type": "VectorGraphic",
+                        "id": "icon_lightning",
+                        "scale": "best-fit",
+                        "display": "none",
+                        "height": "@weather",
+                        "width": "@weather",
+                        "source": "f_ic_weather_lightning"
+                        },
+                        {
+                        "type": "VectorGraphic",
+                        "id": "icon_partlyCloudy",
+                        "scale": "best-fit",
+                        "display": "none",
+                        "height": "@weather",
+                        "width": "@weather",
+                        "source": "f_ic_weather_partly_cloudy"
+                        },
+                        {
+                        "type": "VectorGraphic",
+                        "id": "icon_partlyCloudyNight",
+                        "scale": "best-fit",
+                        "display": "none",
+                        "height": "@weather",
+                        "width": "@weather",
+                        "source": "f_ic_weather_partly_cloudy_night"
+                        },
+                        {
+                        "type": "VectorGraphic",
+                        "id": "icon_partlyCloudyRain",
+                        "scale": "best-fit",
+                        "display": "none",
+                        "height": "@weather",
+                        "width": "@weather",
+                        "source": "f_ic_weather_partly_cloudy_rain"
+                        },
+                        {
+                        "type": "VectorGraphic",
+                        "id": "icon_partlyCloudyRainNight",
+                        "scale": "best-fit",
+                        "display": "none",
+                        "height": "@weather",
+                        "width": "@weather",
+                        "source": "f_ic_weather_partly_cloudy_rain_night"
+                        },
+                        {
+                        "type": "VectorGraphic",
+                        "id": "icon_rainy",
+                        "scale": "best-fit",
+                        "display": "none",
+                        "height": "@weather",
+                        "width": "@weather",
+                        "source": "f_ic_weather_rainy"
+                        },
+                        {
+                        "type": "VectorGraphic",
+                        "id": "icon_snow",
+                        "scale": "best-fit",
+                        "display": "none",
+                        "height": "@weather",
+                        "width": "@weather",
+                        "source": "f_ic_weather_snow"
+                        },
+                        {
+                        "type": "VectorGraphic",
+                        "id": "icon_sunny",
+                        "scale": "best-fit",
+                        "display": "none",
+                        "height": "@weather",
+                        "width": "@weather",
+                        "source": "f_ic_weather_sunny"
+                        },
+                        {
+                        "type": "VectorGraphic",
+                        "id": "icon_wind",
+                        "scale": "best-fit",
+                        "display": "none",
+                        "height": "@weather",
+                        "width": "@weather",
+                        "source": "f_ic_weather_wind"
+                        }
+                    ]
+                    },
+                    {
+                    "type": "Text",
+                    "id": "temperatureText",
+                    "text": "",
+                    "accessibilityLabel": "",
+                    "style": "weatherStyle"
+                    }
+                ]
+                }
+            ]
+            },
+            {
+            "type": "Container",
+            "height": "@reminderHeaderHeight",
+            "description": "Header for the reminder",
+            "when": "${@viewportProfile != @hubRoundSmall}",
+            "direction": "column",
+            "alignItems": "center",
+            "top": "10vh",
+            "items": [
+                {
+                "type": "Text",
+                "text": "${String.toUpperCase(payload.reminderRingingData.reminderHeader)}",
+                "accessibilityLabel": "${payload.reminderRingingData.reminderHeader}",
+                "style": "SmallLight",
+                "paddingTop": "@reminderHeaderPaddingTop",
+                "paddingBottom": "@reminderHeaderPaddingBottom"
+                },
+                {
+                "type": "Frame",
+                "description": "divider under the Reminder header",
+                "height": "3dp",
+                "backgroundColor": "${theme == 'light' ? '@colorComponentReversed' : '@colorComponent'}",
+                "width": "@dividerWidth",
+                "opacity": 0.2
+                }
+            ]
+            },
+            {
+            "type": "Container",
+            "paddingTop": "@mainTextPaddingTop",
+            "top": "@mainTextOffsetTop",
+            "bind": [
+                {
+                "name": "reminderPeriod",
+                "value": "${(String.slice(payload.reminderRingingData.reminderTime24Hour, 0, 1) == '1' && String.slice(payload.reminderRingingData.reminderTime24Hour, 1, 2) >= '2') || String.slice(payload.reminderRingingData.reminderTime24Hour, 0, 1) == '2' ? payload.reminderRingingData.pm : payload.reminderRingingData.am}",
+                "type": "string"
+                }
+            ],
+            "height": "@middleBar",
+            "justifyContent": "center",
+            "items": [
+                {
+                "type": "mainText",
+                "description": "label and triggertime for reminder",
+                "id": "mainView",
+                "preTimeText": "${payload.reminderRingingData.preTimeText}",
+                "postTimeText": "${payload.reminderRingingData.postTimeText}",
+                "reminderPeriodBefore": "${payload.reminderRingingData.period == 'before' ? reminderPeriod : ''}",
+                "reminderTime": "${payload.reminderRingingData.mode == '12hour' ? payload.reminderRingingData.reminderTime12Hour : payload.reminderRingingData.reminderTime24Hour}",
+                "reminderPeriodAfter": "${payload.reminderRingingData.period == 'after' ? reminderPeriod : ''}",
+                "reminderSecondaryText": "${payload.reminderRingingData.reminderSecondaryText}",
+                "reminderLabel": "${payload.reminderRingingData.reminderLabel}",
+                "labelMaxLines": "@mainTextMaxLines",
+                "labelMaxLinesFollowUp": "@mainTextMaxLinesFollowUp",
+                "textAlign": "center",
+                "onMount": [
+                    {
+                    "type": "AnimateItem",
+                    "easing": "ease-in-out",
+                    "componentId": "mainView",
+                    "duration": 1000,
+                    "value": [
+                        {
+                        "property": "opacity",
+                        "to": 1
+                        },
+                        {
+                        "property": "transform",
+                        "from": [
+                            {
+                            "translateY": 20
+                            }
+                        ],
+                        "to": [
+                            {
+                            "translateY": 0
+                            }
+                        ]
+                        }
+                    ]
+                    }
+                ]
+                }
+            ]
+            },
+            {
+            "type": "Container",
+            "top": "${@viewportOrientation == @viewportOrientationLandscape ? '10vh' : '15vh'}",
+            "when": "${@viewportProfile != @hubRoundSmall}",
+            "alignItems": "center",
+            "justifyContent": "center",
+            "direction": "${@viewportOrientation == @viewportOrientationLandscape ? 'row' : 'column'}",
+            "items": [
+                {
+                "when": "${payload.timerPreRingingData.isSnoozeSupported && !payload.reminderRingingData.reminderRequiresFollowUp}",
+                "onPress": {
+                    "type": "snoozeReminder"
+                },
+                "item": {
+                    "borderRadius": 100,
+                    "backgroundColor": "",
+                    "borderWidth": "1px",
+                    "borderColor": "#FAFAFA",
+                    "item": {
+                    "textAlign": "center",
+                    "textAlignVertical": "center",
+                    "text": "${payload.reminderRingingData.snooze}",
+                    "fontStyle": "italic",
+                    "fontFamily": "@fontFamilyRomanSerif",
+                    "fontSize": "@buttonTextSize",
+                    "type": "Text",
+                    "width": "100%",
+                    "height": "100%"
+                    },
+                    "type": "Frame",
+                    "width": "@buttonWidth",
+                    "height": "@buttonHeight"
+                },
+                "type": "TouchWrapper",
+                "accessibilityLabel": "${payload.accessibilityLabels.tapToAddFiveMinutes}"
+                },
+                {
+                "onPress": {
+                    "type": "dismissReminder"
+                },
+                "item": {
+                    "borderRadius": 100,
+                    "marginLeft": "100px",
+                    "backgroundColor": "#ffffff51",
+                    "borderWidth": "1px",
+                    "borderColor": "#ffffff51",
+                    "item": {
+                    "textAlign": "center",
+                    "textAlignVertical": "center",
+                    "text": "${payload.reminderRingingData.dismiss}",
+                    "fontStyle": "italic",
+                    "fontFamily": "@fontFamilyRomanSerif",
+                    "fontSize": "@buttonTextSize",
+                    "type": "Text",
+                    "width": "100%",
+                    "height": "100%"
+                    },
+                    "type": "Frame",
+                    "width": "@buttonWidth",
+                    "height": "@buttonHeight"
+                },
+                "type": "TouchWrapper",
+                "spacing": "@buttonSpacing",
+                "accessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}"
+                },
+                {
+                "when": "${payload.reminderRingingData.reminderRequiresFollowUp && @viewportProfile != @hubRoundSmall}",
+                "onPress": {
+                    "type": "completeReminder"
+                },
+                "item": {
+                    "borderRadius": 100,
+                    "backgroundColor": "",
+                    "borderWidth": "1px",
+                    "borderColor": "#FAFAFA",
+                    "item": {
+                    "textAlign": "center",
+                    "textAlignVertical": "center",
+                    "text": "${payload.reminderRingingData.complete}",
+                    "fontStyle": "italic",
+                    "fontFamily": "@fontFamilyRomanSerif",
+                    "fontSize": "@buttonTextSize",
+                    "type": "Text",
+                    "width": "100%",
+                    "height": "100%"
+                    },
+                    "type": "Frame",
+                    "width": "@buttonWidth",
+                    "height": "@buttonHeight"
+                },
+                "type": "TouchWrapper",
+                "spacing": "@buttonSpacing",
+                "accessibilityLabel": "${payload.accessibilityLabels.tapToComplete}"
+                }
+            ]
+            },
+            {
+            "type": "Container",
+            "when": "${@viewportProfile == @hubRoundSmall}",
+            "alignItems": "center",
+            "justifyContent": "center",
+            "direction": "column",
+            "height": "50vh",
+            "items": [
+                {
+                "type": "VectorGraphic",
+                "source": "snoozeButtonBackgroundVector",
+                "width": "100%",
+                "height": "50%",
+                "scale": "best-fill",
+                "position": "absolute",
+                "top": 0
+                },
+                {
+                "onPress": {
+                    "type": "snoozeReminder"
+                },
+                "height": "50%",
+                "item": {
+                    "item": {
+                    "textAlign": "center",
+                    "textAlignVertical": "center",
+                    "text": "${payload.reminderRingingData.snooze}",
+                    "fontStyle": "italic",
+                    "fontFamily": "@fontFamilyRomanSerif",
+                    "type": "Text",
+                    "width": "100%",
+                    "height": "100%"
+                    },
+                    "type": "Frame",
+                    "width": "100vw",
+                    "height": "100%",
+                    "display": "${payload.timerPreRingingData.isSnoozeSupported ? 'normal' : 'invisible'}"
+                },
+                "type": "TouchWrapper",
+                "accessibilityLabel": "${payload.accessibilityLabels.tapToAddFiveMinutes}",
+                "when": "${!payload.reminderRingingData.reminderRequiresFollowUp}"
+                },
+                {
+                "onPress": {
+                    "type": "completeReminder"
+                },
+                "height": "50%",
+                "item": {
+                    "item": {
+                    "textAlign": "center",
+                    "textAlignVertical": "center",
+                    "text": "${payload.reminderRingingData.complete}",
+                    "fontStyle": "italic",
+                    "fontFamily": "@fontFamilyRomanSerif",
+                    "type": "Text",
+                    "width": "100%",
+                    "height": "100%"
+                    },
+                    "type": "Frame",
+                    "width": "100vw",
+                    "height": "100%",
+                    "display": "${payload.reminderRingingData.reminderRequiresFollowUp ? 'normal' : 'invisible'}"
+                },
+                "type": "TouchWrapper",
+                "accessibilityLabel": "${payload.accessibilityLabels.tapToComplete}",
+                "when": "${payload.reminderRingingData.reminderRequiresFollowUp}"
+                },
+                {
+                "onPress": {
+                    "type": "dismissReminder"
+                },
+                "height": "50%",
+                "item": {
+                    "backgroundColor": "",
+                    "item": {
+                    "textAlign": "center",
+                    "textAlignVertical": "start",
+                    "paddingTop": "25",
+                    "text": "${payload.reminderRingingData.dismiss}",
+                    "fontStyle": "italic",
+                    "fontFamily": "@fontFamilyRomanSerif",
+                    "type": "Text",
+                    "width": "100%",
+                    "height": "100%"
+                    },
+                    "type": "Frame",
+                    "width": "100vw",
+                    "height": "100%"
+                },
+                "type": "TouchWrapper",
+                "accessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}"
+                }
+            ]
+            },
+            {
+            "when": "${@viewportProfile != @hubRoundSmall}",
+            "type": "Container",
+            "height": "@hintHeight",
+            "direction": "row",
+            "top": "@hintTopOffset",
+            "items": [
+                {
+                "type": "Container",
+                "display": "normal",
+                "direction": "columnReverse",
+                "items": [
+                    {
+                    "type": "Text",
+                    "id": "mainViewHint",
+                    "text": "",
+                    "accessibilityLabel": "",
+                    "style": "Hint",
+                    "display": "invisible",
+                    "paddingBottom": "${@displayUnit * 7}",
+                    "paddingLeft": "@hintLeftPadding"
+                    }
+                ]
+                }
+            ]
+            }
+        ]
+        },
+        {
+        "when": "${@viewportProfile == @hubLandscapeXSmall}",
+        "type": "Container",
+        "height": "100%",
+        "width": "100%",
+        "id": "mainContainer",
+        "bind": [
+            {
+                "name": "scrollContainerHeight",
+                "value": 0
+            },
+            {
+                "name": "scrollPosition",
+                "value": 0
+            },
+            {
+                "name": "scrollViewHeight",
+                "value": 240
+            },
+            {
+                "name": "amountToScroll",
+                "value": "${(scrollContainerHeight - scrollViewHeight)/scrollViewHeight}"
+            },
+            {
+                "name": "isAnimating",
+                "value": false
+            },
+            {
+                "name": "isButtonContainerHidden",
+                "value": false
+            },
+            {
+                "name": "isButtonContainerPeeking",
+                "value": false
+            }
+
+        ],
+        "items": [
+            {
+            "type": "VectorGraphic",
+            "source": "black_backgroundVector",
+            "width": "100%",
+            "height": "100%",
+            "scale": "best-fill",
+            "position": "absolute"
+            },
+            {
+            "type": "ScrollView",
+            "height": "100%",
+            "width": "100%",
+            "id": "scrollView",
+            "onScroll": [
+            {
+                "type": "SetValue",
+                "property": "scrollPosition",
+                "value": "${event.source.position}"
+            },
+            {
+                "when": "${event.source.position == amountToScroll}",
+                "description": "These commands are executed when we are at the bottom of the screen",
+                "type": "Sequential",
+                "commands": [
+                    {
+                        "description": "Show the sticky CTA button bar",
+                        "type": "SetValue",
+                        "componentId": "stickyCallToActionButtonBar",
+                        "property": "opacity",
+                        "value": 1
+                    },
+                    {
+                        "description": "Hide the non sticky CTA button",
+                        "type": "SetValue",
+                        "componentId": "nonStickyCallToActionButtonBar",
+                        "property": "opacity",
+                        "value": 0
+                    },
+                    {
+                        "when": "${isAnimating && isButtonContainerPeeking}",
+                        "type": "Sequential",
+                        "commands" : [
+                            {
+                            "type": "AnimateItem",
+                            "description": "Animation for the CTA buttons to bounce back",
+                            "componentId": "stickyCallToActionButtonBar",
+                            "sequencer": "callToActionButtonSequencer",
+                            "duration": 300,
+                            "value": [
+                                {
+                                    "property": "transform",
+                                    "from": [
+                                        {
+                                            "translateY": 30
+                                        }
+                                    ],
+                                    "to": [
+                                        {
+                                            "translateY": 0
+                                        }
+                                    ]
+                                }
+                            ]
+                            },
+                            {
+                                "type": "SetValue",
+                                "property": "isButtonContainerPeeking",
+                                "value": false
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "when": "${!isButtonContainerHidden && isAnimating}",
+                "type": "Sequential",
+                "commands": [
+                    {
+                        "type": "AnimateItem",
+                        "description": "This will push the CTA down so that it is partially shown",
+                        "componentId": "stickyCallToActionButtonBar",
+                        "sequencer": "callToActionButtonSequencer",
+                        "duration": 300,
+                        "value": [
+                            {
+                                "property": "transform",
+                                "from": [
+                                    {
+                                        "translateY": 0
+                                    }
+                                ],
+                                "to": [
+                                    {
+                                        "translateY": 30
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "SetValue",
+                        "property": "isButtonContainerHidden",
+                        "value": true
+                    },
+                    {
+                        "type": "SetValue",
+                        "property": "isButtonContainerPeeking",
+                        "value": true
+                    }
+                ]
+            },
+            {
+                "when": "${event.source.position == 0 && !isButtonContainerPeeking}",
+                "type": "Sequential",
+                "description": "This will reset the CTA buttons to peek on the next scroll when we are the top of the screen",
+                "commands": [
+                    {
+                        "type": "SetValue",
+                        "property": "isButtonContainerHidden",
+                        "value": false
+                    }
+                ]
+            }
+            ],
+            "onMount": [
+                {
+                    "when": "${event.source.height != 0}",
+                    "type": "SetValue",
+                    "property": "scrollViewHeight",
+                    "value": "${event.source.height}"
+                },
+                {
+                    "type": "AnimateItem",
+                    "description": "Fade in entry animation for reminder ringing screen",
+                    "easing": "ease-in-out",
+                    "componentId": "scrollView",
+                    "duration": 650,
+                    "value": [
+                        {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                        },
+                        {
+                        "property": "transform",
+                        "from": [
+                            {
+                                "scale": "104%"
+                            }
+                        ],
+                        "to": [
+                            {
+                                "scale": "100%"
+                            }
+                        ]
+                        }
+                    ]
+                    }
+                ],
+            "items": [
+                {
+                "type": "Container",
+                "onMount": [
+                    {
+                        "type": "SetValue",
+                        "property": "scrollContainerHeight",
+                        "value": "${event.source.height}"
+                    }
+                ],
+                "firstItem": [
+                    {
+                    "type": "Container",
+                    "description": "Header for the reminder",
+                    "alignItems": "center",
+                    "paddingRight": "@reminderHeaderPaddingRight",
+                    "height": "@reminderHeaderHeight",
+                    "items": [
+                        {
+                            "type": "VectorGraphic",
+                            "description":"Animated header icon which plays once",
+                            "source": "reminderIconHeader",
+                            "width": "100%",
+                            "height": "100%",
+                            "scale": "best-fit",
+                            "align": "center",
+                            "accessibilityLabel": "${payload.reminderRingingData.reminderHeader}",
+                            "bind": [
+                                {
+                                    "name": "maxFrameRate",
+                                    "value": 60
+                                }
+                            ],
+                            "handleTick": [
+                                {
+                                    "description": "Use the above 'maxFrameRate' to adjust the upper limit for animation frame rate.",
+                                    "minimumDelay": "${1000 / Math.max(1, Math.min(60, maxFrameRate || 1))}",
+                                    "commands": [
+                                        {
+                                            "type": "SetValue",
+                                            "property": "__ELAPSED_TIME",
+                                            "value": "${elapsedTime}"
+                                        }
+                                    ]
+                                }
+                            ]
+                            }
+                        ]
+                    }
+                ],
+                "items": [
+                    {
+                    "type": "Container",
+                    "paddingTop": "@mainTextPaddingTop",
+                    "paddingBottom": "@mainTextPaddingBottom",
+                    "bind": [
+                        {
+                        "name": "reminderPeriod",
+                        "value": "${(String.slice(payload.reminderRingingData.reminderTime24Hour, 0, 1) == '1' && String.slice(payload.reminderRingingData.reminderTime24Hour, 1, 2) >= '2') || String.slice(payload.reminderRingingData.reminderTime24Hour, 0, 1) == '2' ? payload.reminderRingingData.pm : payload.reminderRingingData.am}",
+                        "type": "string"
+                        }
+                    ],
+                    "items": [
+                        {
+                        "type": "mainText",
+                        "description": "label and triggertime for reminder",
+                        "id": "mainView",
+                        "paddingLeft": "@mainTextPaddingLeft",
+                        "paddingRight": "@mainTextPaddingRight",
+                        "preTimeText": "${payload.reminderRingingData.preTimeText}",
+                        "postTimeText": "${payload.reminderRingingData.postTimeText}",
+                        "reminderPeriodBefore": "${payload.reminderRingingData.period == 'before' ? reminderPeriod : ''}",
+                        "reminderTime": "${payload.reminderRingingData.mode == '12hour' ? payload.reminderRingingData.reminderTime12Hour : payload.reminderRingingData.reminderTime24Hour}",
+                        "reminderPeriodAfter": "${payload.reminderRingingData.period == 'after' ? reminderPeriod : ''}",
+                        "reminderSecondaryText": "${payload.reminderRingingData.reminderSecondaryText}",
+                        "reminderLabel": "${payload.reminderRingingData.reminderLabel}",
+                        "textAlign": "center"
+                        }
+                    ]
+                    },
+                    {
+                    "type": "Container",
+                    "description": "Non-sticky CTA button bar",
+                    "width": "100%",
+                    "id": "nonStickyCallToActionButtonBar",
+                    "height": "@buttonContainerHeight",
+                    "bottom": 0,
+                    "item":
+                        {
+                            "type": "callToActionButtons"
+                        }
+                    }
+                ]
+                }
+                ]
+            },
+            {
+                "type": "VectorGraphic",
+                "source": "bottom_gradient",
+                "position": "absolute",
+                "bottom": 0,
+                "scale": "fill"
+            },
+            {
+                "type": "Container",
+                "description": "Sticky CTA button bar",
+                "width": "100%",
+                "id": "stickyCallToActionButtonBar",
+                "height": "120dp",
+                "bottom": 0,
+                "opacity": 0,
+                "position": "absolute",
+                "items": [
+                    {
+                        "type": "VectorGraphic",
+                        "source": "bottom_gradient",
+                        "scale": "fill"
+                    },
+                    {
+                        "type": "callToActionButtons"
+                    }
+                ]
+            },
+            {
+              "type": "VectorGraphic",
+              "source": "top_gradient",
+              "position": "absolute",
+              "top": 0,
+              "scale": "fill",
+              "display": "${scrollPosition != 0 ? 'normal': 'none'}"
+            }
+        ]
+        }
+    ]
+    },
+    "commands": {
+    "dismissReminder": {
+        "command": {
+        "type": "Parallel",
+        "commands": [
+            {
+            "type": "Alert:Dismiss",
+            "notificationId": "${payload.reminderRingingData.notificationId}"
+            }
+        ]
+        }
+    },
+    "completeReminder": {
+        "command": {
+        "type": "Sequential",
+        "commands": [
+            {
+            "type": "SkillConnections:StartConnection",
+            "uri": "connection://amzn1.ask.skill.d2353fab-aaa7-4301-aadb-60f66981e72f.CompleteReminder/1?provider=amzn1.ask.skill.d2353fab-aaa7-4301-aadb-60f66981e72f",
+            "input": {
+                "notificationId": "${payload.reminderRingingData.notificationId}"
+            }
+            },
+            {
+            "type": "SendEvent",
+            "arguments": [
+                "REMINDER_COMPLETED",
+                "{\"reminderId\": \"${payload.reminderRingingData.notificationId}\", \"ingressSource\" : \"DEVICE_RINGING_SCREEN\"}"
+            ]
+            },
+            {
+            "type": "Alert:Dismiss",
+            "notificationId": "${payload.reminderRingingData.notificationId}"
+            }
+        ]
+        }
+    },
+    "snoozeReminder": {
+        "when": "${payload.timerPreRingingData.isSnoozeSupported}",
+        "command": {
+        "type": "Parallel",
+        "commands": [
+            {
+            "type": "Alert:Snooze",
+            "notificationId": "${payload.reminderRingingData.notificationId}"
+            }
+        ]
+        }
+    }
+    }
+}

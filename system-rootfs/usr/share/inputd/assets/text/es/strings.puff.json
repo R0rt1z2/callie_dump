@@ -1,0 +1,26 @@
+{
+    "note": "Resources for Inputd Dialogs",
+    "dir": "ltr",
+    "resources": {
+        "log-upload-start-title": {
+            "note": "Title for the log upload start toast",
+            "value": "Carga de registros iniciada"
+        },
+        "log-upload-start-body": {
+            "note": "Body text for the log upload start toast",
+            "value": "Se están cargando los registros en el servidor con la etiqueta \"{tag}\"."
+        },
+        "log-upload-end-title": {
+            "note": "Title for the log upload end toast",
+            "value": "Carga de registros finalizada"
+        },
+        "log-upload-end-body": {
+            "note": "Body text for the log upload success end toast",
+            "value": "Se ha completado la carga de registros."
+        },
+        "log-upload-end-fail-body": {
+            "note": "Body text for the log upload failed end toast",
+            "value": "Error al cargar los registros."
+        }
+    }
+}

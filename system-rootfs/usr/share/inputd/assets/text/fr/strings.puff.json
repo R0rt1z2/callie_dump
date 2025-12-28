@@ -1,0 +1,26 @@
+{
+    "note": "Resources for Inputd Dialogs",
+    "dir": "ltr",
+    "resources": {
+        "log-upload-start-title": {
+            "note": "Title for the log upload start toast",
+            "value": "Téléchargement des journaux débuté"
+        },
+        "log-upload-start-body": {
+            "note": "Body text for the log upload start toast",
+            "value": "Vos journaux sont téléchargés sur le serveur avec la balise « {tag} »."
+        },
+        "log-upload-end-title": {
+            "note": "Title for the log upload end toast",
+            "value": "Téléchargement des journaux terminé"
+        },
+        "log-upload-end-body": {
+            "note": "Body text for the log upload success end toast",
+            "value": "Le téléchargement des journaux est terminé."
+        },
+        "log-upload-end-fail-body": {
+            "note": "Body text for the log upload failed end toast",
+            "value": "Échec du téléchargement des journaux."
+        }
+    }
+}

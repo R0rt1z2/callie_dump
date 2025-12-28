@@ -1,0 +1,38 @@
+{
+    "AplRuntimeLibrary": {
+        "FeatureConfig": {
+            "_commentUseVoltaPerformanceOverlay": "UseVoltaPerformanceOverlay is used for viewhost overlay",
+            "UseVoltaPerformanceOverlay": false,
+            "_commentEnableAccessibility": "EnableAccessibility is used for enabling accessability support",
+            "EnableAccessibility": true,
+            "_commentEnableAPLDocumentInjection": "EnableAPLDocumentInjection is used for enabling apl doc injection into arol",
+            "EnableAPLDocumentInjection": false,
+            "_commentBCM_CachePackagesToDisk": "BCM_CachePackagesToDisk is used for enabling caching packages",
+            "BCM_CachePackagesToDisk": true,
+            "_commentBCM_CacheImagesToDisk": "BCM_CacheImagesToDisk is used for enabling caching images",
+            "BCM_CacheImagesToDisk": true,
+            "_commentBCM_CachePackageCompression": "BCM_CachePackageCompression is used for enabling compression",
+            "BCM_CachePackageCompression": true,
+            "_commentViewHostMediaManagerCapacity": "Capacity of ViewHost Media Manager in MB, set it to 1 or more. Setting it to 0 will end up using unlimited memory",
+            "ViewHostMediaManagerCapacity": 16,
+            "_commentViewhostMediaManagerTotalConcurrentRequests": "ViewhostMediaManagerTotalConcurrentRequests is the maximum total concurrent requests at a time",
+            "ViewhostMediaManagerTotalConcurrentRequests": 2,
+            "_commentViewHostThreadPoolSize": "Size of ViewHost Thread Pool Size, set it to 1 or more",
+            "ViewHostThreadPoolSize": 5,
+            "_commentEnableBackgroundService": "EnableBackgroundService controls if AROL runs as a background service",
+            "EnableBackgroundService": true,
+            "_commentViewportDpi": "DPI value to use in viewport configuration",
+            "ViewportDpi": 320,
+            "_commentViewportScreenShape": "Screen Shape to use in viewport configuration (i.e. rectangle, round)",
+            "ViewportScreenShape": "rectangle",
+            "_commentViewportTheme": "Theme to use in viewport configuration (valid values: dark, light)",
+            "ViewportTheme": "dark",
+            "_commentViewportMode": "Mode to use in viewport configuration (valid values: auto, tv, hub, mobile, pc)",
+            "ViewportMode": "tv",
+            "_commentEnableGrantAllExtensions": "EnableGrantAllExtensions is used for testing new APL extensions",
+            "EnableGrantAllExtensions": false,
+            "_commentAPLDevtoolPort": "APLDevtoolPort number to run APLDebugger service",
+            "APLDevtoolPort": 9003
+        }
+    }
+}

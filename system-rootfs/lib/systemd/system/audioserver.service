@@ -1,0 +1,47 @@
+[Unit]
+Description=Launch AudioServer
+Wants=dbus.socket service-registrar.service
+PartOf=service-registrar.service
+After=sound.target dbus.socket dbus.service
+DefaultDependencies=no
+Conflicts=shutdown.target
+
+[Service]
+Type=notify
+Environment="SHMLIB_DISABLE_ONLOAD=true"
+ExecStart=/usr/bin/mixer
+Restart=always
+SmackProcessLabel=System::Open
+
+User=audio
+Group=audio
+SupplementaryGroups=aipc tee
+
+CapabilityBoundingSet=CAP_SYS_NICE
+AmbientCapabilities=CAP_SYS_NICE
+
+StateDirectory=audioserver
+ConfigurationDirectory=audioserver
+
+# Fortifying the service
+# PrivateNetwork=true        # Exposed due to VTrace.
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictNamespaces=true
+NoNewPrivileges=true
+# PrivateDevices=true
+PrivateTmp=true
+# ProtectClock=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.audio.stream
+OffersService=com.amazon.audio.control

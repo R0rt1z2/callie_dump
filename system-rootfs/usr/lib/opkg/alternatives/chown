@@ -1,0 +1,4 @@
+/bin/chown
+/bin/busybox 50
+/bin/chown.coreutils 100
+/bin/toybox 200

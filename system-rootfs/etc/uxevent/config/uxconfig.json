@@ -1,0 +1,65 @@
+{
+    "comments": "TV UX config",
+    "events":[
+        {
+            "name": "listening",
+            "animation": {"name": "active-start", "transparent": false, "groupId": 0},
+            "controller": "speech-ui-controller"
+        },
+        {
+            "name": "thinking",
+            "animation": {"name": "active-thinking", "transparent": false, "groupId": 0},
+            "controller": "speech-ui-controller"
+        },
+        {
+            "name": "talking",
+            "animation": {"name": "active-end", "transparent": false, "groupId": 0},
+            "controller": "speech-ui-controller"
+        },
+        {
+            "name": "speech-end",
+            "animation": {"name": "active-end", "transparent": false, "groupId": 0},
+            "controller": "speech-ui-controller"
+        },
+        {
+
+            "name": "error-speechinterruptednoalexa",
+            "animation": {"name": "error-server-msg", "transparent": false, "groupId": 0},
+            "controller": "overlay-controller"
+        },
+        {
+            "name": "error-regpostlaunchmsg",
+            "animation": {"name": "error-deregistered-msg", "transparent": false, "groupId": 0},
+            "controller": "overlay-controller"
+        },
+        {
+            "name": "generic-error",
+            "animation": {"name": "error-generic-msg", "transparent": false, "groupId": 0},
+            "controller": "overlay-controller"
+        },
+        {
+            "name": "expect-speech",
+            "animation": {"name": "multi-turn-notification", "transparent": false, "groupId": 0},
+            "controller": "overlay-controller"
+        },
+        {
+            "name": "short-press-overlay",
+            "animation": {"name": "overlay-voice-button", "transparent": false, "groupId": 1},
+            "controller": "overlay-controller"
+        },
+        {
+            "name": "short-press-asp",
+            "animation": {"name": "asp-voice-button", "transparent": false, "groupId": 0},
+            "controller": "overlay-controller"
+        },
+        {
+            "name": "personality",
+            "animation": {"name": "personality", "transparent": false, "groupId": 21}
+        },
+        {
+            "name": "personality-end",
+            "animation": {"name": "personality-end", "transparent": false, "groupId": 21}
+        }
+    ]
+}
+

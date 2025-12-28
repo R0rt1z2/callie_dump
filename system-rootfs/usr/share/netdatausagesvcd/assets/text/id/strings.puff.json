@@ -1,0 +1,12 @@
+{
+    "note": "String resources for Network Data Usage Reaching Limit UI Notifications",
+    "dir": "ltr",
+    "resources": {
+        "network_data_usage_reaching_limit_title": {
+            "value": "{}% Batas Data Terlampaui"
+        },
+        "network_data_usage_reaching_limit_description": {
+            "value": "Anda telah menggunakan {}GB dari batas data {}GB Anda"
+        }
+    }
+}

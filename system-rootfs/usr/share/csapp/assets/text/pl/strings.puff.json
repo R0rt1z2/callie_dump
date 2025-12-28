@@ -1,0 +1,32 @@
+{
+  "note": "pl resources for CSApp. Automatically generated, do not modify.",
+  "resources": {
+    "landing_wifi_tv_step1": "Uruchom ponownie urz\u0105dzenie Fire TV: od\u0142\u0105cz zasilacz, odczekaj minut\u0119, a nast\u0119pnie pod\u0142\u0105cz go ponownie.",
+    "landing_wifi_tv_step2": "Sprawd\u017a stan sieci na urz\u0105dzeniu Fire TV:",
+    "landing_wifi_tv_step2a": "Przejd\u017a do menu Ustawienia.",
+    "landing_wifi_tv_step2b": "Wybierz opcj\u0119 Sie\u0107.",
+    "landing_wifi_tv_step2c": "Znajd\u017a nazw\u0119 sieci.",
+    "landing_wifi_tv_step2d": "Wci\u015bnij przycisk Odtw\u00f3rz/Wstrzymaj na pilocie, aby zobaczy\u0107 stan sieci i wykonaj zalecane czynno\u015bci.",
+    "landing_wifi_tv_step3": "Je\u015bli nie masz po\u0142\u0105czenia lub nie widzisz nazwy sieci, przewi\u0144 w d\u00f3\u0142 do pozycji Wi-Fi. Nast\u0119pnie wy\u0142\u0105cz i w\u0142\u0105cz opcj\u0119 Wi-Fi.",
+    "landing_wifi_tv_step4": "Zapomnij sie\u0107 Wi-Fi, a nast\u0119pnie spr\u00f3buj ponownie nawi\u0105za\u0107 po\u0142\u0105czenie. Aby zapomnie\u0107 sie\u0107:",
+    "landing_wifi_tv_step4a": "Wybierz Ustawienia w urz\u0105dzeniu Fire TV.",
+    "landing_wifi_tv_step4b": "Wybierz opcj\u0119 Sie\u0107.",
+    "landing_wifi_tv_step4c": "Naci\u015bnij na pilocie przycisk Menu, a nast\u0119pnie przycisk Wybierz, aby zapomnie\u0107 sie\u0107.",
+    "landing_wifi_tv_step4d": "Zapomnij sie\u0107 Wi-Fi, a nast\u0119pnie spr\u00f3buj ponownie nawi\u0105za\u0107 po\u0142\u0105czenie. Aby zapomnie\u0107 sie\u0107:",
+    "landing_wifi_tv_step5": "Uruchom ponownie modem i router: Je\u015bli to mo\u017cliwe, przysu\u0144 urz\u0105dzenie Fire TV i router bli\u017cej siebie. Aby ponowne uruchomi\u0107 urz\u0105dzenia w sieci domowej:",
+    "landing_wifi_tv_step5a": "Od\u0142\u0105cz modem i router, a nast\u0119pnie odczekaj minut\u0119.",
+    "landing_wifi_tv_step5b": "Najpierw pod\u0142\u0105cz modem i poczekaj, a\u017c diody si\u0119 w\u0142\u0105cz\u0105 i modem nawi\u0105\u017ce po\u0142\u0105czenie z Internetem (oko\u0142o minuty).",
+    "landing_wifi_tv_step5c": "Pod\u0142\u0105cz router i poczekaj, a\u017c diody si\u0119 w\u0142\u0105cz\u0105 i router nawi\u0105\u017ce po\u0142\u0105czenie z Internetem (oko\u0142o minuty).",
+    "landing_wifi_tv_step6": "Przywr\u00f3\u0107 ustawienia fabryczne urz\u0105dzenia Fire TV.",
+    "landing_wifi_tv_steps": "Spr\u00f3buj przeprowadzi\u0107 t\u0119 procedur\u0119 rozwi\u0105zywania problemu, je\u015bli nie mo\u017cesz si\u0119 po\u0142\u0105czy\u0107 si\u0119 z sieci\u0105 Wi-Fi, filmy s\u0105 buforowane lub wida\u0107 komunikat \u201eStrona g\u0142\u00f3wna jest obecnie niedost\u0119pna\u201d. Spr\u00f3buj po\u0142\u0105czy\u0107 si\u0119 z sieci\u0105 Wi-Fi kolejno po wykonaniu ka\u017cdej z poni\u017cszych czynno\u015bci:",
+    "no_network_header": "Nie mo\u017cna po\u0142\u0105czy\u0107 urz\u0105dzenia Fire TV z sieci\u0105 Wi-Fi",
+    "get_more_help_header": "Uzyskaj dodatkow\u0105 pomoc",
+    "ask_community_title": "Zapytaj spo\u0142eczno\u015b\u0107",
+    "ask_community_content": "Chcesz znale\u017a\u0107 odpowiedzi i porady innych klient\u00f3w Fire\u0020TV?\u003cbr\u003e\u003cbr\u003eOdwied\u017a fora Amazon lub zeskanuj kod QR za pomoc\u0105 aparatu lub aplikacji czytnika kod\u00f3w QR na urz\u0105dzeniu mobilnym.\u003cbr\u003e\u003cbr\u003eJe\u015bli kod QR nie dzia\u0142a, mo\u017cesz wpisa\u0107 adres URL w przegl\u0105darce.",
+    "cantilever_help_article_view_on_phone": "Wy\u015bwietl artyku\u0142 na telefonie",
+    "full_help_content": "Aby zeskanowa\u0107 ten kod QR, wyceluj w niego aparatem urz\u0105dzenia przeno\u015bnego lub aplikacj\u0105 czytnika kod\u00f3w QR. Nast\u0105pi przekierowanie na stron\u0119 Pomoc techniczna dotycz\u0105ca us\u0142ug cyfrowych i urz\u0105dze\u0144.\u003cbr\u003e\u003cbr\u003eJe\u015bli kod QR nie dzia\u0142a, mo\u017cesz wprowadzi\u0107 adres URL w przegl\u0105darce.",
+    "qr_code_description": "Kod\u0020QR",
+    "cantilever_help_qr_code_modal_close": "Zamknij",
+    "offline_alternative_marker": "lub"
+  }
+}

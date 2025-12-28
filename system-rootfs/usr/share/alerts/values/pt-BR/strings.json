@@ -1,0 +1,58 @@
+{
+    "Alexa": "Alexa",
+    "Amazon": "Amazon",
+    "Computer": "Computador",
+    "Echo": "Echo",
+    "Ziggy": "Ziggy",
+    "HINT_OPTIONS_TIMER_TRIGGERED": {
+        "TIMER_TRIGGERED_1": "Diga: {wakeword}, adiciona 5 minutos ao meu timer",
+        "TIMER_TRIGGERED_2": "Diga: {wakeword}, para"
+    },
+    "HINT_OPTIONS_ALARM_TRIGGERED": {
+        "ALARM_TRIGGERED_1": "Diga: {wakeword}, para"
+    },
+    "HINT_OPTIONS_REMINDER_TRIGGERED": {
+        "REMINDER_TRIGGERED_1": "Diga, {wakeword}, me lembra de novo em 30 minutos",
+        "REMINDER_TRIGGERED_2": "Diga: {wakeword}, para",
+        "REMINDER_TRIGGERED_3": "Diga: {wakeword}, adia por meia hora"
+    },
+    "HINT_OPTIONS_REMINDER_FOLLOW_UP": {
+        "REMINDER_FOLLOW_UP_1": "Diga: {wakeword}, esse lembrete já foi usado"
+    },
+    "HINT_DEFAULT": "Diga: {wakeword}, para",
+    "afternoon": "Boa tarde!",
+    "alarm_ringing_text": "{time}",
+    "am": "AM",
+    "dismiss": "Dispensar",
+    "stop": "Parar",
+    "snooze": "Adiar",
+    "evening": "Boa noite!",
+    "morning": "Bom dia!",
+    "named_timer_ringing_text": "Seu timer {timerName} está tocando",
+    "pm": "PM",
+    "regular_timer_ringing_text": "Seu timer está tocando",
+    "reminder_ringing_time": "À(s) {time}",
+    "reminder_ringing_title": "Lembrete",
+    "snooze_alarm_text": "Alarme adiado<br>até ",
+    "alarm_list_title": "Alarmes",
+    "alarm_list_no_alarm": "Não há alarmes configurados",
+    "alarm_next_day_of_week": "Próximo alarme: {dayOfWeek}",
+    "alarm_details_list_string": "Mostrar alarmes",
+    "tap_to_cancel_string": "Toque para cancelar este alarme",
+    "tap_to_view_all_alarms_string":"Toque para ver uma lista de todos os alarmes",
+    "cancel_alarm_string": "Cancelar alarme",
+    "cancel_string": "Cancelar",
+    "alarm_canceled_text": "Alarme cancelado",
+    "timer_list_title": "Timers",
+    "timer_list_no_timer": "Não há timers configurados.",
+    "timer_hour_label": "h",
+    "timer_minute_label": "min",
+    "timer_second_label": "s",
+    "Monday": "Segunda-feira",
+    "Tuesday": "Terça-feira",
+    "Wednesday": "Quarta-feira",
+    "Thursday": "Quinta-feira",
+    "Friday": "Sexta-feira",
+    "Saturday": "Sábado",
+    "Sunday": "Domingo"
+}

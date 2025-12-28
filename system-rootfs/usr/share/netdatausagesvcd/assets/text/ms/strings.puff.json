@@ -1,0 +1,12 @@
+{
+    "note": "String resources for Network Data Usage Reaching Limit UI Notifications",
+    "dir": "ltr",
+    "resources": {
+        "network_data_usage_reaching_limit_title": {
+            "value": "Telah melebihi {}% Had Data"
+        },
+        "network_data_usage_reaching_limit_description": {
+            "value": "Anda telah menggunakan {}GB daripada {}GB had data anda"
+        }
+    }
+}

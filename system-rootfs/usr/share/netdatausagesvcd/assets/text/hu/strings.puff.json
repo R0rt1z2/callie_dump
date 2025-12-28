@@ -1,0 +1,12 @@
+{
+    "note": "String resources for Network Data Usage Reaching Limit UI Notifications",
+    "dir": "ltr",
+    "resources": {
+        "network_data_usage_reaching_limit_title": {
+            "value": "Elérte az adatforgalmi korlát {}%-át"
+        },
+        "network_data_usage_reaching_limit_description": {
+            "value": "{} GB-os adatkeretéből {} GB-ot felhasznált"
+        }
+    }
+}

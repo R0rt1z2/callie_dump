@@ -1,0 +1,85 @@
+{
+    "compatible": "power_subservices_config",
+    "version": 1.0,
+    "subservice": {
+        "ifm": {
+            "module": "/usr/lib/libpowersubservice_ifm.so",
+            "libversion": 1.0,
+            "default": "powersave",
+            "actions": {}
+        },
+        "network": {
+            "module": "/usr/lib/libpowersubservice_network.so",
+            "libversion": 1.0,
+            "default": "powersave",
+            "actions" : {
+                "netstatechange": [
+                    {
+                        "key": "ace_wifi_power_save_on",
+                        "value": "2",
+                        "events": ["event://com.amazon.net/state/connected"
+                        ],
+                        "event_type": ["ACE_EVENT"]
+                    }
+                ],
+                "powersave": [
+                    {
+                        "key": "ace_wifi_power_save_on",
+                        "value": "2",
+                        "events": ["event://com.amazon.idle/state/idle/display_off",
+                                   "event://com.amazon.idle/state/idle/screensaver"
+                        ],
+                        "event_type": ["VEGA_EVENT", "VEGA_EVENT"]
+                    }
+                ],
+                "performance": [
+                    {
+                        "key": "ace_wifi_power_save_off",
+                        "value": "4",
+                        "events": ["event://com.amazon.idle/state/not_idle"
+                        ],
+                        "event_type": ["VEGA_EVENT"]
+                    }
+                ]
+            }
+        },
+        "pwr_supply_metrics": {
+            "module": "/usr/lib/libpowersubservice_pwrsupply_metrics.so",
+            "libversion": 1.0,
+            "default": "powersave",
+            "actions": {
+            }
+        },
+        "residency": {
+            "module": "/usr/lib/libpower_residency.so",
+            "libversion": 1.0,
+            "default": "powersave",
+            "actions": {
+                "power-state:standby": [
+                    {
+                        "key": "",
+                        "value": "2",
+                        "events": ["event://com.amazon.idle/state/idle/display_off"],
+                        "event_type": ["VEGA_EVENT"]
+                    }
+                ],
+                "power-state:idle": [
+                    {
+                        "key": "",
+                        "value": "2",
+                        "events": ["event://com.amazon.idle/state/idle/screensaver"],
+                        "event_type": ["VEGA_EVENT"]
+                    }
+                ],
+                "power-state:active": [
+                    {
+                        "key": "",
+                        "value": "2",
+                        "events": ["event://com.amazon.idle/state/not_idle"],
+                        "event_type": ["VEGA_EVENT"]
+                    }
+                ]
+            }
+        }
+    }
+}

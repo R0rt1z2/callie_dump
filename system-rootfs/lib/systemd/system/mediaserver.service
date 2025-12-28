@@ -1,0 +1,53 @@
+[Unit]
+Description=Launch MediaServer service for MediaTransform
+Conflicts=shutdown.target
+After=device-config-manager.service service-registrar.service
+Wants=device-config-manager.service service-registrar.service
+PartOf=service-registrar.service
+
+[Service]
+Type=simple
+User=media
+Group=media
+SupplementaryGroups=graphic aipc tee
+SmackProcessLabel=System
+AmbientCapabilities=CAP_IPC_LOCK
+CapabilityBoundingSet=CAP_IPC_LOCK
+Restart=always
+ExecStart=/usr/bin/MediaServer
+ReadWritePaths=/var/lib/data/ace/aipc/
+ReadWritePaths=/var/lib/data/gstreamer-1.0/
+CPUSchedulingPolicy=fifo
+CPUSchedulingPriority=10
+
+# Fortifying the service
+# PrivateNetwork=true        # Exposed due to VTrace.
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+
+# Exposed since access to many paths in /dev required
+# Including /dev/tee0 /dev/***_mma /dev/ion etc
+# PrivateDevices=true         
+
+# Exposed since access to many paths in /sys required
+# Including /sys/dev/char for GPU Driver
+# ProtectKernelTunables=true
+
+# Removed for parity with mediatransform
+# LockPersonality=true
+
+# automotive requires this access for playback
+# ProtectClock=true
+
+PrivateTmp=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.media.server

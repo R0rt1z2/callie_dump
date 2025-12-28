@@ -1,0 +1,642 @@
+#!/bin/sh
+
+#
+# SPDX-FileCopyrightText: 2014-2021 Milian Wolff <mail@milianw.de>
+#
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+
+usage() {
+    echo "Usage for native linux app:"
+    echo "$0 [--debug|-d] [--use-inject] DEBUGGEE [ARGUMENT]..."
+    echo "or:    $0 [--debug|-d] -p PID"
+    echo "or:    $0 -a FILE"
+    echo
+    echo "Usage for app framework:"
+    echo "$0 [--debug|-d] [--use-inject] \"DEBUGGEE?ARGUMENT1=value&ARGUMENT2=value...\""
+    echo "or:    $0 [--debug|-d] -p PID"
+    echo "or:    $0 -a FILE"
+    echo
+    echo "A heap memory usage profiler. It uses LD_PRELOAD to track all"
+    echo "calls to the core memory allocation functions and logs these"
+    echo "occurrences. Additionally, backtraces are obtained and logged."
+    echo "Combined this can give interesting answers to questions such as:"
+    echo
+    echo "  * How much heap memory is my application using?"
+    echo "  * Where is heap memory being allocated, and how often?"
+    echo "  * How much space are heap individual allocations requesting?"
+    echo
+    echo "To evaluate the generated heaptrack data, use heaptrack_print or heaptrack_gui."
+    echo
+    echo "Mandatory arguments to heaptrack:"
+    echo "  DEBUGGEE       The name or path to the application that should"
+    echo "                 be run with heaptrack analyzation enabled."
+    echo
+    echo "Alternatively, to attach to a running process:"
+    echo "  -p, --pid PID  The process ID of a running process into which"
+    echo "                 heaptrack will be injected. This only works with"
+    echo "                 applications that already link against libdl."
+    echo "  WARNING: Runtime-attaching heaptrack is UNSTABLE and can lead to CRASHES"
+    echo "           in your application, especially after you detach heaptrack again."
+    echo "           You are hereby warned, use it at your own risk!"
+    echo
+    echo "Optional arguments to heaptrack:"
+    echo "  --adb_host Launches heaptrack through adb, capturing / interpreting results on host system"
+    echo "                 Supports -c, -r options as well as special"
+    echo "                 Interpreter flags:"
+    echo "                 --interpret_root PATH: Root path for module resolution"
+    echo "                 --interpret_module_search: Search for matching related module names (strings version no. from .so end)"
+    echo "                 --interpret_max_lines_cache: Max size delayed processing interpreter cache (default 10MB)"
+    echo "  --stdout       Output stream to standard output."
+    echo "  -r, --raw      Only record raw data, do not interpret it."
+    echo "  -d, --debug    Run the debuggee in GDB and heaptrack."
+    echo "  -c  FILE       Use tracking configuration from specified conf file"
+    echo " --use-inject    Use the same heaptrack_inject symbol interception mechanism instead of relying on"
+    echo "                 the dynamic linker and LD_PRELOAD. This is an experimental flag for now."
+    echo "  ARGUMENT       Any number of arguments that will be passed verbatim"
+    echo "                 to the debuggee."
+    echo "  -h, --help     Show this help message and exit."
+    echo "  -v, --version  Displays version information."
+    echo "  -o, --output   Specifies the data-file for the captured data."
+    echo "                 %h in the file name string is replaced with the hostname of the system."
+    echo "                 %p in the file name string is replaced with the pid of the application being profiled."
+    echo "                 Parent directories will be created if output files are under non-existing directories."
+    echo "                 e.g.,"
+    echo "                   ./%h/%p/outdat will be translated into ./<hostname>/<pid>/outdat."
+    echo "                   The directory ./<hostname>/<pid> will be created if it doesn't exist."
+    echo
+    echo "Alternatively, to analyze a recorded heaptrack data file:"
+    echo "  -a, --analyze FILE    Open the heaptrack data file in heaptrack_gui, if available,"
+    echo "                        or fallback to heaptrack_print otherwise."
+    echo "                        Any options passed after --analyze will be passed along."
+    echo
+    exit 0
+}
+
+debug=
+pid=
+config_file=
+client=
+use_inject_lib=
+write_raw_data=
+write_stream_stdout=
+use_adb_host=
+interpret_root_flag=
+interpret_module_search_flag=
+interpret_max_lines_cache=
+ht_logfile=/tmp/heaptrack.log
+vlcm_package_id=
+app_config=
+
+# path to current heaptrack.sh executable
+SCRIPT_PATH=$(readlink -f "$0")
+SCRIPT_DIR=$(dirname "$SCRIPT_PATH")
+EXE_PATH=$(readlink -f "$SCRIPT_DIR")
+
+# echo override function in support of stdout data stream
+echo() {
+    if [ -z $write_stream_stdout ]; then
+        /bin/echo "$@"
+    else
+        /bin/echo "$@" >> $ht_logfile
+    fi
+}
+
+openHeaptrackDataFiles() {
+    if [ -x "$EXE_PATH/heaptrack_gui" ]; then
+        "$EXE_PATH/heaptrack_gui" "$@"
+    else
+        "$EXE_PATH/heaptrack_print" "$@"
+    fi
+}
+
+is_client_lcm_app() {   
+    vpm list apps 2>/dev/null | grep -wq "${client}$"
+    return $?
+}
+
+is_dev_mode() {
+    dev_mode=$(vdcm get com.amazon.devconf/system/security/developer_mode \
+        | sed -e 's/'\''//g' -e 's/ //g' | awk -F'=' '{print $2}') ;
+    is_dev_mode=$(if [ "$dev_mode" == "enable" ] || [ "$dev_mode" == "authenticating" ] || [ "$dev_mode" == "on" ]; then echo "true"; else echo "false"; fi)
+    if [ "$is_dev_mode" == "true" ]; then
+        return 0
+    else
+        return 1
+    fi
+}
+
+ORIG_CMDLINE=$@
+
+while true; do
+    case "$1" in
+        "--adbhost")
+            if [ ! adb version >/dev/null 2>&1 ]; then
+                echo "ADB was not found."
+                exit 1
+            fi
+            use_adb_host=1
+            shift 1
+            ;;
+        "-d" | "--debug")
+            if [ -z "$(command -v gdb 2> /dev/null)" ]; then
+                echo "GDB is not installed, cannot debug heaptrack."
+                exit 1
+            fi
+            debug=1
+            shift 1
+            ;;
+        "--use-inject")
+            use_inject_lib=1
+            shift 1
+            ;;
+        "--stdout")
+            write_stream_stdout=1
+            echo "Using stdout for heaptrack tracking stream. Default stdout redirected to $ht_logfile"
+            shift 1
+	        ;;
+        "-r" | "--raw")
+            write_raw_data=1
+            shift 1
+            ;;
+        "-h" | "--help")
+            usage
+            exit 0
+            ;;
+        "-o" | "--output" | "--output-file")
+            if [ -z "$2" ]; then
+                echo "Missing output argument."
+                exit 1
+            fi
+            output=$(echo $2 | sed "s/%h/$(hostname)/g" | sed "s/%p/$$/g")
+            if [ -d "$output" ]; then
+                echo "Please specify a file-name or a full path-name for output."
+                exit 1
+            fi
+            if [ ! -d $(dirname $output) ]; then
+              mkdir -p $(dirname $output)
+            fi
+            output=$(readlink -f $output)
+            shift 2
+            ;;
+        "-c")
+            config_file=$2
+            if [ -z "$config_file" ]; then
+                echo "Missing file with config parameters."
+                exit 1
+            fi
+            shift 2
+            ;;
+        "--interpret_root")
+            interpret_root_flag=" -s $2 "
+            shift 2
+            ;;
+        "--interpret_module_search")
+            interpret_module_search_flag=" -g "
+            shift 1
+            ;;
+        "--interpret_max_lines_cache")
+            interpret_max_lines_cache=" -c $2 "
+            shift 2
+            ;;
+        "-p" | "--pid")
+            pid=$2
+            if [ -z "$pid" ]; then
+                echo "Missing PID argument."
+                exit 1
+            fi
+            shift 2
+            ;;
+        "-v" | "--version")
+            echo "heaptrack 1.4.8"
+            exit 0
+            ;;
+        "-a" | "--analyze")
+            shift 1
+            openHeaptrackDataFiles "$@"
+            exit
+            ;;
+        *)
+            if [ "$1" = "--" ]; then
+                shift 1
+            fi
+            break
+            ;;
+    esac
+done
+
+# Validate mode parameters
+if [ ! -z "$pid" ]; then
+    if [ -z $use_adb_host ]; then
+        if [ -z "$(command -v gdb 2> /dev/null)" ]; then
+            echo "GDB is not installed, cannot attach to running process."
+            exit 1
+        fi
+        if [ -f "/proc/sys/kernel/yama/ptrace_scope"  ] && [ "$(cat "/proc/sys/kernel/yama/ptrace_scope")" -gt "0" ]; then
+            echo "Cannot runtime-attach, you need to set /proc/sys/kernel/yama/ptrace_scope to 0"
+            exit 1
+        fi
+        case $(uname) in
+            Linux*)
+                client=$(cat "/proc/$pid/comm")
+            ;;
+            FreeBSD*)
+                client=$(awk '{print $1}' < "/proc/$pid/cmdline")
+            ;;
+        esac
+        if [ -z "$client" ]; then
+            echo "Cannot attach to unknown process with PID $pid."
+            exit 1
+        fi
+        echo $@
+        if [ ! -z "$*" ]; then
+            echo "You cannot specify a debuggee and a pid at the same time."
+            exit 1
+        fi
+    fi
+else
+    client="$1"
+    if [ ! -x "$(command -v "$client" 2> /dev/null)" ] && [ -z $use_adb_host ]; then
+        if [ -z "$client" ] && [ -x "$EXE_PATH/heaptrack_gui" ]; then
+            "$EXE_PATH/heaptrack_gui"
+            exit
+        fi
+        if [ -f "$client" ] && builtin echo "$client" | grep -q "heaptrack."; then
+            openHeaptrackDataFiles "$ORIG_CMDLINE"
+            exit
+        fi
+
+        if is_client_lcm_app; then
+            # Target is a vlcm managed app
+            # Extracting package id and additional app configs separately
+            vlcm_package=$(awk -F'\\.main\\/|\\.main\\?|\\.main\\$|\\?' '{print $client}' <<<"$client")
+            vlcm_package_id=$(vpm list apps | grep "${vlcm_package}$" | xargs)
+            if [ -n "${vlcm_package_id}" ] && [ "$(echo ${vlcm_package_id} | wc -w)" -eq 1 ]; then
+                app_config=$(sed -n 's/^[^?]*\(\?.*\)$/\1/p' <<<"${client}")
+            fi
+        else
+            if [ ! -e "${client}" ]; then
+                echo "Error: Debuggee \"${client}\" was not found."
+                similar_packages=$(vpm list apps | grep "${client}")
+                if [ -n "${similar_packages}" ]; then
+                    echo "Did you mean one of these LCM packages:"
+                    echo "${similar_packages}"
+                fi
+            else
+                echo "Error: Debuggee \"${client}\" is not an executable."
+            fi
+
+            echo
+            echo "Usage: ${0} [--debug|-d] [--help|-h] DEBUGGEE [ARGS...]"
+            exit 1
+        fi
+    fi
+    # Updating 'client' value with the vlcm package id
+    if [ ! -z "${vlcm_package_id}" ]; then
+        client="${vlcm_package_id}"
+    fi
+    shift 1
+fi
+
+# put output into current pwd
+if [ -z "$output" ]; then
+    output_prefix=$(pwd)
+    # Avoid double slash in case of root directory
+    if [ "${output_prefix}" = "/" ]; then
+        output_prefix=""
+    fi
+    if [ -z "$use_adb_host" ]; then
+        output=${output_prefix}/heaptrack.$(basename "$client").$$
+    else
+        output=${output_prefix}/heaptrack.adb.$$
+    fi
+fi
+
+output_dir=$(dirname "$output")
+if [ ! -w "$output_dir" ]; then
+    echo "Error: Output directory $output_dir is not writable."
+    echo "Use '-o <path>' flag or run heaptrack in the directory with write permissions"
+    exit 1
+fi
+
+# find preload library and interpreter executable using relative paths
+LIB_REL_PATH="../lib/heaptrack"
+LIBEXEC_REL_PATH="../lib/heaptrack/libexec"
+
+INTERPRETER="$EXE_PATH/$LIBEXEC_REL_PATH/heaptrack_interpret"
+if [ -z "$write_raw_data" ] && [ ! -f "$INTERPRETER" ]; then
+    echo "Could not find heaptrack interpreter executable: $INTERPRETER"
+    exit 1
+fi
+INTERPRETER=$(readlink -f "$INTERPRETER")
+
+if [ -z $use_adb_host ]; then
+    ENVCHECKER="$EXE_PATH/$LIBEXEC_REL_PATH/heaptrack_env"
+    if [ ! -f "$ENVCHECKER" ]; then
+        echo "Could not find heaptrack_env: $ENVCHECKER"
+        exit 1
+    fi
+    ENVCHECKER=$(readlink -f "$ENVCHECKER")
+
+    MODULE_TRANSLATOR="$EXE_PATH/$LIBEXEC_REL_PATH/heaptrack_module_translate"
+    if [ -n "$write_raw_data" ] && [ ! -f "$MODULE_TRANSLATOR" ]; then
+        echo "Could not find heaptrack module translator executable: $MODULE_TRANSLATOR"
+        exit 1
+    fi
+    MODULE_TRANSLATOR=$(readlink -f "$MODULE_TRANSLATOR")
+
+    if [ -z "$use_inject_lib" ]; then
+        LIBHEAPTRACK_PRELOAD="$EXE_PATH/$LIB_REL_PATH/libheaptrack_preload.so"
+    else
+        LIBHEAPTRACK_PRELOAD="$EXE_PATH/$LIB_REL_PATH/libheaptrack_inject.so"
+    fi
+    if [ ! -f "$LIBHEAPTRACK_PRELOAD" ]; then
+        echo "Could not find heaptrack preload library $LIBHEAPTRACK_PRELOAD"
+        exit 1
+    fi
+    LIBHEAPTRACK_PRELOAD=$(readlink -f "$LIBHEAPTRACK_PRELOAD")
+
+    LIBHEAPTRACK_INJECT="$EXE_PATH/$LIB_REL_PATH/libheaptrack_inject.so"
+    if [ ! -f "$LIBHEAPTRACK_INJECT" ]; then
+        echo "Could not find heaptrack inject library $LIBHEAPTRACK_INJECT"
+        exit 1
+    fi
+    LIBHEAPTRACK_INJECT=$(readlink -f "$LIBHEAPTRACK_INJECT")
+
+    # setup named pipe to read data from. There are four cases based on which the paths
+    # for fifo and config are chosen:
+    # 1. Native Apps LD_PRELOAD - Default (/tmp/)
+    # 2. Native Apps Attach - /proc/<pid>/root/
+    # 3. LCM Apps LD_PRELOAD - /home/app_user/packages/<Package>/data/heaptrack
+    # 4. LCM Apps Attach - /proc/<pid>/root/
+    # 5. Developer Mode - run/dev_tooling/heaptrack/
+    # Developer mode check
+
+    pipe=/tmp/heaptrack_fifo$$
+    full_path_pipe=$pipe
+    # Sandbox security config path for LCM Apps
+    securitymgrd_path=/var/lib/securitymgrd/app-sandbox
+    if [ ! -z "$pid" ]; then
+        JAIL_PATH=/proc/$pid/root
+        full_path_pipe=$JAIL_PATH/$pipe
+        if [ ! -z "$config_file" ]; then
+            cp $config_file $JAIL_PATH/
+            chsmack -a "*" $JAIL_PATH/$config_file
+        fi
+    # Path setup
+    elif is_client_lcm_app; then
+        if is_dev_mode; then
+            ht_data_path=/run/dev_tooling/heaptrack/
+        else
+            pkg_path=$(vpm info $client | grep 'data path:' | cut -d ':' -f 2 | sed 's/ //g')
+            ht_data_path=/home/app_user/packages/$client/data/heaptrack
+            # Replace base folder with data_path if present
+            if [ ! -z "$pkg_path" ]; then
+                ht_data_path="$pkg_path/heaptrack"
+            fi
+        fi
+
+        ht_config_path=$ht_data_path/ht_config
+        full_path_pipe=$ht_data_path/ht_fifo
+        # Create directory if it doesn't exist
+        mkdir -p "$ht_data_path" || exit 1
+
+        # Config file handling
+        touch "$ht_config_path" || exit 1
+        if [ ! -z "$config_file" ]; then
+            cp $config_file $ht_config_path
+            chsmack -a "*" $ht_config_path
+        fi
+    fi
+
+    if [ ! -p "$full_path_pipe" ]; then
+        mkfifo "$full_path_pipe"
+        chsmack -a '*' "$full_path_pipe"
+    fi
+
+    # Non-blocking FIFO flush
+    dd if=$full_path_pipe iflag=nonblock of=/dev/null
+
+    if [ ! -p "$full_path_pipe" ]; then
+        echo "Error: Required fifo not found at $full_path_pipe"
+        exit 1
+    fi
+
+    # Copy config file contents
+    if [ ! -z "$ht_config_path" ]; then
+        truncate -s 0 "$ht_config_path"
+    fi
+    if [ ! -z "$config_file" ] && [ -f "$config_file" ]; then
+        cat "$config_file" > "$ht_config_path"
+    fi
+
+    # if root is profiling a process for non root
+    # give profiled process write access to the pipe
+    if [ ! -z "$pid" ]; then
+        case $(uname) in
+            Linux*)
+                pid_user=$(stat -c %U "/proc/$pid")
+            ;;
+            FreeBSD*)
+                pid_user=$(stat -f %Su "/proc/$pid")
+            ;;
+        esac
+        if [ -z "$pid_user" ]; then
+            exit 1
+        fi
+        if [ "$(whoami)" = "root" ]; then
+            chown "$pid_user" "$full_path_pipe" || exit 1
+        fi
+    fi
+fi
+
+output_suffix="gz"
+COMPRESSOR="gzip -c"
+UNCOMPRESSOR="gzip -dc"
+
+if [ "TRUE" = "TRUE" ] && [ ! -z "$(command -v zstd 2> /dev/null)" ]; then
+    output_suffix="zst"
+    COMPRESSOR="zstd -c"
+    UNCOMPRESSOR="zstd -dc"
+fi
+
+output_non_raw="$output.$output_suffix"
+
+if [ ! -z "$write_raw_data" ]; then
+    output_suffix="raw.$output_suffix"
+fi
+
+# interpret the data and compress the output on the fly
+output="$output.$output_suffix"
+if [ ! -z "$use_adb_host" ]; then
+    #Eg. adb shell heaptrack --stdout -r -p $pid | tr -d '\r' | $INTERPRETER
+    if [ ! -z "$pid" ]; then
+        pid_opt="-p $pid"
+    else
+        client_opt="$client $@"
+    fi
+    if [ ! -z "$config_file" ]; then
+        config_opt="-c $config_file"
+    fi
+    ADB_CMD="adb shell heaptrack --stdout -r $config_opt $pid_opt $client_opt"
+    echo $ADB_CMD
+    if [ ! -z "$write_raw_data" ]; then
+        $ADB_CMD | tr -d '\r' | $COMPRESSOR > "$output" &
+    else
+        $ADB_CMD | tr -d '\r' | $INTERPRETER $interpret_max_lines_cache \
+            $interpret_root_flag $interpret_module_search_flag | $COMPRESSOR > "$output" &
+    fi
+elif [ -z "$write_raw_data" ]; then
+    if [ ! -z "$write_stream_stdout" ]; then
+        $INTERPRETER $interpret_max_lines_cache < $full_path_pipe &
+    else
+        $INTERPRETER $interpret_max_lines_cache < $full_path_pipe | $COMPRESSOR > "$output" &
+    fi
+else
+    if [ ! -z "$write_stream_stdout" ]; then
+        cat < $full_path_pipe &
+    else
+        "$MODULE_TRANSLATOR" < $full_path_pipe | $COMPRESSOR > "$output" &
+    fi
+fi
+debuggee=$!
+
+terminate_lcm_app() {
+    local pkg_id=$(echo "${1}" | sed 's/\.[^.]*$//')
+    echo "Terminating LCM application: ${1}"
+
+    if [ ! -z "${use_adb_host}" ]; then
+        adb shell vlcm terminate-app --force --pkg-id "${pkg_id}"
+    else
+        vlcm terminate-app --force --pkg-id "${pkg_id}"
+    fi
+}
+
+cleanup() {
+    if [ ! -z "$use_adb_host" ]; then
+        if [ ! -z "$pid" ] && adb shell ps -e | grep -q "$pid"; then
+            echo "removing heaptrack injection via GDB, this might take some time..."
+            adb shell "gdb --batch-silent -n -iex=\"set auto-solib-add off\" -p $pid \
+                --eval-command=\"sharedlibrary libheaptrack_inject\" --eval-command=\"call \
+                (void) heaptrack_stop()\" --eval-command=\"detach\""
+        fi
+        if [ -z "$debug" ] && [ -z "$pid" ]; then
+            if is_client_lcm_app; then
+                terminate_lcm_app "${client}"
+                adb shell vlcm config-sandbox orpheus://$client
+            fi
+        fi
+        # Grant some time for heaptrack cleanup on target
+        # failure for heaptrack to close will prevent flush of
+        # capture to stdout
+        sleep 2
+    else
+        if [ ! -z "$pid" ] && [ -d "/proc/$pid" ]; then
+            echo "removing heaptrack injection via GDB, this might take some time..."
+            gdb --batch-silent -n -iex="set auto-solib-add off" -p $pid \
+                --eval-command="sharedlibrary libheaptrack_inject" \
+                --eval-command="call (void) heaptrack_stop()" \
+                --eval-command="detach"
+            # NOTE: we do not call dlclose here, as that has the tendency to trigger
+            #       crashes in the debuggee. So instead, we keep heaptrack loaded.
+        fi
+        if [ -z "$debug" ] && [ -z "$pid" ]; then
+            if is_client_lcm_app; then
+                terminate_lcm_app "${client}"
+                # Grant some time for heaptrack cleanup on target
+                # failure for heaptrack to close will prevent flush of
+                # capture to stdout
+                sleep 2
+                vlcm debug $client --clear
+            fi
+        fi
+    fi
+
+    if ! is_dev_mode; then
+        rm -f "$full_path_pipe"
+    fi
+    case $(uname) in
+        FreeBSD*)
+            rm -f "$full_path_pipe.lock"
+        ;;
+    esac
+
+    # This sleep lets the interpreter exit gracefully without which stats are sometimes
+    # not printed.
+    sleep 1
+    kill "$debuggee" 2> /dev/null
+
+    echo "Heaptrack finished! Now run the following to investigate the data:"
+    echo
+
+    if [ ! -z "$write_raw_data" ]; then
+        echo "  $UNCOMPRESSOR < \"$output\" | $INTERPRETER | $COMPRESSOR > \"$output_non_raw\""
+    else
+        echo "  heaptrack --analyze \"$output\""
+    fi
+
+    if [ -z "$write_raw_data" ] && [ -x "$EXE_PATH/heaptrack_gui" ]; then
+        echo ""
+        echo "heaptrack_gui detected, automatically opening the file..."
+        "$EXE_PATH/heaptrack_gui" "$output"
+    fi
+}
+trap cleanup EXIT
+
+echo "heaptrack output will be written to \"$output\""
+echo "$LIBHEAPTRACK_PRELOAD"
+
+if [ -z "$use_adb_host" ]; then
+    if [ -z "$debug" ] && [ -z "$pid" ]; then
+        echo "starting application, this might take some time..."
+        if is_client_lcm_app; then
+            sandboxconfig=$securitymgrd_path/$client.conf
+            if [ -e "$sandboxconfig" ]; then
+                echo "Clean sandbox configuration for application"
+                rm -f $sandboxconfig
+            fi
+            vlcm debug $client --heaptrack
+            vmsgr send pkg://$client$app_config
+        else
+            LD_PRELOAD="$LIBHEAPTRACK_PRELOAD${LD_PRELOAD:+:$LD_PRELOAD}" TRACKING_CONFIG="$config_file" DUMP_HEAPTRACK_OUTPUT="$pipe" "$client" "$@"
+        fi
+        EXIT_CODE=$?
+    else
+        echo "using $LIBHEAPTRACK_INJECT"
+        if [ -z "$pid" ]; then
+            echo "starting application in GDB, this might take some time..."
+            gdb --quiet --eval-command="set environment LD_PRELOAD=$LIBHEAPTRACK_PRELOAD" \
+                --eval-command="set environment DUMP_HEAPTRACK_OUTPUT=$pipe" \
+                --eval-command="set environment TRACKING_CONFIG=$config_file" \
+                --eval-command="set startup-with-shell off" \
+                --eval-command="run" --args "$client" "$@"
+            EXIT_CODE=$?
+        else
+            echo "injecting heaptrack into application via GDB, this might take some time..."
+            dlopen=$($ENVCHECKER dlopen "$LIBHEAPTRACK_INJECT")
+            if [ -z "$debug" ]; then
+                unset DEBUGINFOD_URLS
+                gdb --batch-silent -n -iex="set auto-solib-add off" -p $pid \
+                    --eval-command="sharedlibrary libc.so" \
+                    --eval-command="call (void) $dlopen" \
+                    --eval-command="sharedlibrary libheaptrack_inject" \
+                    --eval-command="call (void) heaptrack_inject(\"$pipe\",\"$config_file\")" \
+                    --eval-command="detach"
+            else
+                echo $dlopen
+                gdb --quiet -p $pid \
+                    --eval-command="sharedlibrary libc.so" \
+                    --eval-command="print (void*) $dlopen" \
+                    --eval-command="sharedlibrary libheaptrack_inject" \
+                    --eval-command="call (void) heaptrack_inject(\"$pipe\",\"$config_file\")"
+            fi
+            EXIT_CODE=$?
+            echo "injection finished"
+        fi
+    fi
+fi
+
+wait $debuggee
+exit $EXIT_CODE
+
+# kate: hl Bash

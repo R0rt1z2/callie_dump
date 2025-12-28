@@ -1,0 +1,12 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 38,
+    "gender": "Female",
+    "language_codes": [
+        "cs-CZ"
+    ],
+    "language_model_name": "czech",
+    "name": "cs_cz_jitka",
+    "visible_name": "Jitka"
+}

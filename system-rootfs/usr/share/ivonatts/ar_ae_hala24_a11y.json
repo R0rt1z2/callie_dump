@@ -1,0 +1,13 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 30,
+    "gender": "Female",
+    "language_codes": [
+        "arb"
+    ],
+    "language_model_name": "arabic",
+    "name": "ar_ae_hala",
+    "visible_name": "Hala",
+    "ntts_pitch_dsp_min_f0": 150
+}

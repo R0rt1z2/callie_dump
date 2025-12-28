@@ -1,0 +1,58 @@
+{
+    "Alexa": "Alexa",
+    "Amazon": "Amazon",
+    "Computer": "Computer",
+    "Echo": "Echo",
+    "Ziggy": "Ziggy",
+    "HINT_OPTIONS_TIMER_TRIGGERED": {
+        "TIMER_TRIGGERED_1": "Try \"{wakeword}, add 5 minutes to my timer\"",
+        "TIMER_TRIGGERED_2": "Try \"{wakeword}, stop\""
+    },
+    "HINT_OPTIONS_ALARM_TRIGGERED": {
+        "ALARM_TRIGGERED_1": "Try \"{wakeword}, stop\""
+    },
+    "HINT_OPTIONS_REMINDER_TRIGGERED": {
+        "REMINDER_TRIGGERED_1": "Try \"{wakeword}, remind me again in 30 minutes\"",
+        "REMINDER_TRIGGERED_2": "Try \"{wakeword}, stop\"",
+        "REMINDER_TRIGGERED_3": "Try \"{wakeword}, snooze for half an hour\""
+    },
+    "HINT_OPTIONS_REMINDER_FOLLOW_UP": {
+        "REMINDER_FOLLOW_UP_1": "Try \"{wakeword}, I'm done with this reminder\""
+    },
+    "HINT_DEFAULT": "Try \"{wakeword}, stop\"",
+    "afternoon": "Good afternoon!",
+    "alarm_ringing_text": "It's {time}",
+    "am": "a.m.",
+    "dismiss": "Dismiss",
+    "stop": "Stop",
+    "snooze": "Snooze",
+    "evening": "Good evening!",
+    "morning": "Good morning!",
+    "named_timer_ringing_text": "Your {timerName} timer is done",
+    "pm": "p.m.",
+    "regular_timer_ringing_text": "Your timer is up",
+    "reminder_ringing_time": "At {time}",
+    "reminder_ringing_title": "Reminder",
+    "snooze_alarm_text": "Alarm snoozed<br>until ",
+    "alarm_list_title": "Alarms",
+    "alarm_list_no_alarm": "There are no alarms set",
+    "alarm_next_day_of_week": "Next alarm, {dayOfWeek}",
+    "alarm_details_list_string": "Show Alarms",
+    "tap_to_cancel_string": "Tap to cancel this alarm",
+    "tap_to_view_all_alarms_string":"Tap to view a list of all alarms",
+    "cancel_alarm_string": "Cancel Alarm",
+    "cancel_string": "Cancel",
+    "alarm_canceled_text": "Alarm cancelled",
+    "timer_list_title": "Timers",
+    "timer_list_no_timer": "There are no timers set.",
+    "timer_hour_label": "hr",
+    "timer_minute_label": "min",
+    "timer_second_label": "sec",
+    "Monday": "Monday",
+    "Tuesday": "Tuesday",
+    "Wednesday": "Wednesday",
+    "Thursday": "Thursday",
+    "Friday": "Friday",
+    "Saturday": "Saturday",
+    "Sunday": "Sunday"
+}

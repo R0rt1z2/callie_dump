@@ -1,0 +1,57 @@
+[Unit]
+Description=DIAL server
+After=multi-user.target
+Wants=service-registrar.service
+PartOf=service-registrar.service
+
+[Service]
+Type=simple
+DynamicUser=yes
+Restart=always
+# Automatically restart after 10 seconds similar to sticky fos service
+RestartSec=10
+ExecStart=/usr/bin/dial-service
+
+#AIPC Binder
+DeviceAllow=/dev/binder rw
+BindPaths=-/dev/binder
+ReadWritePaths=-/dev/binder
+
+# Required for AIPC/KVstore, this is needed to get the friendly name
+SupplementaryGroups=aipc kvstore
+ReadWritePaths=/var/lib/data/ace/aipc/ /var/lib/data/ace/kvstorage/
+
+# Restrict the permitted syscalls to a reasonable set used by common system services.
+# If an unexpected syscall occurs, return EPERM instead of terminating.
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+# Further restrict the API subtrees, as most services don't need these.
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+# Fortifying the service
+PrivateNetwork=false
+SmackProcessLabel=System
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_PACKET
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelLogs=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+ProcSubset=pid
+ProtectProc=invisible
+ProtectHostname=true
+RestrictNamespaces=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+RemoveIPC=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,58 @@
+{
+    "Alexa": "أليكسا",
+    "Amazon": "أمازون",
+    "Computer": "الكمبيوتر",
+    "Echo": "Echo",
+    "Ziggy": "Ziggy",
+    "HINT_OPTIONS_TIMER_TRIGGERED": {
+        "TIMER_TRIGGERED_1": "جرب \"{wakeword}، إضافة 5 دقائق إلى مؤقتي\"",
+        "TIMER_TRIGGERED_2": "جرب \"{wakeword}، إيقاف\""
+    },
+    "HINT_OPTIONS_ALARM_TRIGGERED": {
+        "ALARM_TRIGGERED_1": "جرب \"{wakeword}، إيقاف\""
+    },
+    "HINT_OPTIONS_REMINDER_TRIGGERED": {
+        "REMINDER_TRIGGERED_1": "جرب \"{wakeword}، تذكيري مرة أخرى في غضون 30 دقيقة\"",
+        "REMINDER_TRIGGERED_2": "جرب \"{wakeword}، إيقاف\"",
+        "REMINDER_TRIGGERED_3": "جرب\"{wakeword}، إيقاف مؤقت لمدة نصف ساعة\""
+    },
+    "HINT_OPTIONS_REMINDER_FOLLOW_UP": {
+        "REMINDER_FOLLOW_UP_1": "جرب \"{wakeword}، لقد انتهيت من هذا التذكير\""
+    },
+    "HINT_DEFAULT": "جرب \"{wakeword}، إيقاف\"",
+    "afternoon": "مساء الخير!",
+    "alarm_ringing_text": "الساعة {time}",
+    "am": "صباحًا",
+    "dismiss": "تجاهل",
+    "stop": "إيقاف",
+    "snooze": "إيقاف مُؤَقَّت",
+    "evening": "مساء الخير!",
+    "morning": "صباح الخير!",
+    "named_timer_ringing_text": "انتهى مُؤَقِّتْ {timerName}",
+    "pm": "مساءً",
+    "regular_timer_ringing_text": "انتهى مُؤَقِّتَك",
+    "reminder_ringing_time": "الساعة {time}",
+    "reminder_ringing_title": "تذكير",
+    "snooze_alarm_text": "تم الإيقاف المُؤَقَّت للمُنَبِّه<br>حتى ",
+    "alarm_list_title": "المُنَبِّهَاتْ",
+    "alarm_list_no_alarm": "لا توجد مُنَبِّهَاتْ مضبوطة",
+    "alarm_next_day_of_week": "المُنَبِّه التالي، {dayOfWeek}",
+    "alarm_details_list_string": "عرض المُنَبِّهَاتْ",
+    "tap_to_cancel_string": "اضغط لإلغاء هذا المُنَبِّه",
+    "tap_to_view_all_alarms_string":"اضغط لعرض قائمة بجميع المُنَبِّهَاتْ",
+    "cancel_alarm_string": "إلغاء المُنَبِّه",
+    "cancel_string": "إلغاء",
+    "alarm_canceled_text": "تم إلغاء المُنَبِّه",
+    "timer_list_title": "المُؤَقِّتَات",
+    "timer_list_no_timer": "لا توجد مُؤَقِّتات مضبوطة.",
+    "timer_hour_label": "ساعة",
+    "timer_minute_label": "دقيقة",
+    "timer_second_label": "ثانية",
+    "Monday": "الإثنين",
+    "Tuesday": "الثلاثاء",
+    "Wednesday": "الأربعاء",
+    "Thursday": "الخميس",
+    "Friday": "الجمعة",
+    "Saturday": "السبت",
+    "Sunday": "الأحد"
+}

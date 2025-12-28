@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "Hub HDMI non pris en charge"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "Votre appareil Fire TV est connecté à un hub HDMI non pris en charge. Cela peut avoir un impact sur les performances."
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 38,
+    "gender": "Female",
+    "language_codes": [
+        "nl-NL"
+    ],
+    "language_model_name": "dutch",
+    "name": "nl_nl_laura",
+    "visible_name": "Laura",
+    "ntts_pitch_dsp_min_f0": 150
+}

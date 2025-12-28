@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Bateria fraca"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "As pilhas do seu controle remoto estão fracas. Troque-as o mais rápido possível. Para resultados de ótima qualidade, use pilhas alcalinas."
+        },
+        "remote_connected_title": {
+            "value": "Controle remoto conectado"
+        },
+        "remote_connected_message": {
+            "value": "Um {remote_name} está conectado ao {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Controle remoto desconectado"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} está desconectado"
+        },
+        "firetv_remote": {
+            "value": "Controle remoto Amazon Fire TV"
+        },
+        "firetv_controller": {
+            "value": "Controle de jogos Amazon Fire"
+        },
+        "headset_connected_title": {
+            "value": "Fones de ouvido conectados"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} está enviando áudio para o seu {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Fones de ouvido desconectados"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} está desconectado"
+        },
+        "device_connected_title": {
+            "value": "Aparelho conectado"
+        },
+        "device_connected_message": {
+            "value": "{device_name} está conectado"
+        },
+        "device_disconnected_title": {
+            "value": "Dispositivo desconectado"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} está desconectado"
+        },
+        "device_connection_failed_title": {
+            "value": "Conexão perdida"
+        },
+        "device_connection_failed": {
+            "value": "A conexão com {device_name} foi perdida. Verifique se a conexão está dentro do alcance e ligada. Em seguida, tente novamente."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Parear Bluetooth remoto"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Par usar o botão de voz do seu controle remoto, conclua a configuração nas Configurações"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Controle conectado"
+        },
+        "controller_disconnected_title": {
+            "value": "Controle desconectado"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} agora está conectado via Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} agora está desconectado do Bluetooth"
+        }
+    }
+}

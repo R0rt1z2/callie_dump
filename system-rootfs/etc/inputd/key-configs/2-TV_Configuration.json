@@ -1,0 +1,69 @@
+{
+    "version": 1,
+    "combo_directives": [
+        {
+            "directiveId": "CycleOutputResolution",
+            "event": {
+                "stopOnFail": true,
+                "stopOnSuccess": true,
+                "intent_uri": "orpheus://com.amazon.hdmi.certificate.main"
+            }
+        },
+        {
+            "directiveId": "LaunchHUDOnSettingsButton",
+            "event": {
+                "stopOnFail": true,
+                "stopOnSuccess": true,
+                "intent_uri": "orpheus://com.amazon.vegatvsettings.main/?HUD"
+            }
+        },
+        {
+            "directiveId": "LaunchGuide",
+            "event": {
+                "stopOnFail": true,
+                "stopOnSuccess": true,
+                "intent_uri": "orpheus://com.amazon.vegaepg.tasks.guide_task"
+            }
+        },
+        {
+            "directiveId": "LaunchCustomizedApp1",
+            "event": {
+                "stopOnFail": true,
+                "stopOnSuccess": true,
+                "intent_uri": "pkg://com.amazon.syrax.shortcutexecution?remote_sku=0425&button_code=256"
+            }
+        },
+        {
+            "directiveId": "LaunchCustomizedApp2",
+            "event": {
+                "stopOnFail": true,
+                "stopOnSuccess": true,
+                "intent_uri": "pkg://com.amazon.syrax.shortcutexecution?remote_sku=0425&button_code=257"
+            }
+        },
+        {
+            "directiveId": "CustomizeApp1",
+            "event": {
+                "stopOnFail": true,
+                "stopOnSuccess": true,
+                "intent_uri": "pkg://com.amazon.syrax.assignment?remote_sku=0425&button_code=256"
+            }
+        },
+        {
+            "directiveId": "CustomizeApp2",
+            "event": {
+                "stopOnFail": true,
+                "stopOnSuccess": true,
+                "intent_uri": "pkg://com.amazon.syrax.assignment?remote_sku=0425&button_code=257"
+            }
+        },
+        {
+            "directiveId": "AudioPairing",
+            "event": {
+                "stopOnFail": true,
+                "stopOnSuccess": true,
+                "intent_uri": "pkg://com.amazon.syrax.audiopairing"
+            }
+        }
+    ]
+}

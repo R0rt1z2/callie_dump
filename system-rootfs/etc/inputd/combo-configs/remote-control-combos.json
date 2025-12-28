@@ -1,0 +1,454 @@
+{
+    "combos": [
+        {
+            "name": "LaunchHUDOnSettingsButton",
+            "triggerType": "onRelease",
+            "resetTime": 5000,
+            "generic": true,
+            "chords": [
+                {
+                    "triggerMs": 0,
+                    "keys": [
+                        {
+                            "keyName": "KEY_APP_SETTINGS"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "VoiceView",
+            "triggerType": "timeElapsed",
+            "resetTime": 5000,
+            "generic": true,
+            "suppressKeys": true,
+            "chords": [
+                {
+                    "triggerMs": 2000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_MENU"
+                        },
+                        {
+                            "keyName": "KEY_BACK"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ScreenMagnifier",
+            "triggerType": "timeElapsed",
+            "resetTime": 5000,
+            "generic": true,
+            "suppressKeys": true,
+            "chords": [
+                {
+                    "triggerMs": 2000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_FASTFORWARD"
+                        },
+                        {
+                            "keyName": "KEY_BACK"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Screenshot",
+            "triggerType": "timeElapsed",
+            "resetTime": 5000,
+            "generic": true,
+            "suppressKeys": false,
+            "chords": [
+                {
+                    "triggerMs": 5000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_MENU"
+                        },
+                        {
+                            "keyName": "KEY_REWIND"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "DeepFactoryReset",
+            "triggerType": "timeElapsed",
+            "resetTime": 5000,
+            "generic": true,
+            "suppressKeys": true,
+            "chords": [
+                {
+                    "triggerMs": 10000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_RIGHT"
+                        },
+                        {
+                            "keyName": "KEY_BACK"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "SystemStatusMonitor",
+            "triggerType": "onRelease",
+            "resetTime": 5000,
+            "generic": true,
+            "suppressKeys": true,
+            "chords": [
+                {
+                    "triggerMs": 3000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_DOWN"
+                        },
+                        {
+                            "keyName": "KEY_KPENTER"
+                        }
+                    ]
+                },
+                {
+                    "triggerMs": 1,
+                    "keys": [
+                        {
+                            "keyName": "KEY_MENU"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "711Page",
+            "triggerType": "onRelease",
+            "resetTime": 5000,
+            "generic": true,
+            "suppressKeys": true,
+            "chords": [
+                {
+                    "triggerMs": 3000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_LEFT"
+                        },
+                        {
+                            "keyName": "KEY_REWIND"
+                        }
+                    ]
+                },
+                {
+                    "triggerMs": 1,
+                    "keys": [
+                        {
+                            "keyName": "KEY_MENU"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "AmazonDeviceMiddlewareDebuggingTool",
+            "triggerType": "onRelease",
+            "resetTime": 5000,
+            "generic": true,
+            "suppressKeys": false,
+            "chords": [
+                {
+                    "triggerMs": 3000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_UP"
+                        },
+                        {
+                            "keyName": "KEY_PLAYPAUSE"
+                        }
+                    ]
+                },
+                {
+                    "triggerMs": 1,
+                    "keys": [
+                        {
+                            "keyName": "KEY_FASTFORWARD"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "UploadSpectatorLogs",
+            "triggerType": "onRelease",
+            "resetTime": 5000,
+            "generic": true,
+            "suppressKeys": false,
+            "chords": [
+                {
+                    "triggerMs": 3000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_UP"
+                        },
+                        {
+                            "keyName": "KEY_PLAYPAUSE"
+                        }
+                    ]
+                },
+                {
+                    "triggerMs": 1,
+                    "keys": [
+                        {
+                            "keyName": "KEY_MENU"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Reboot",
+            "triggerType": "timeElapsed",
+            "resetTime": 5000,
+            "generic": true,
+            "suppressKeys": true,
+            "chords": [
+                {
+                    "triggerMs": 5000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_KPENTER"
+                        },
+                        {
+                            "keyName": "KEY_PLAYPAUSE"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Pairing",
+            "triggerType": "timeElapsed",
+            "resetTime": 5000,
+            "generic": true,
+            "chords": [
+                {
+                    "triggerMs": 5000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_HOMEPAGE"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "CycleOutputResolution",
+            "triggerType": "timeElapsed",
+            "resetTime": 5000,
+            "generic": true,
+            "suppressKeys": true,
+            "chords": [
+                {
+                    "triggerMs": 5000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_UP"
+                        },
+                        {
+                            "keyName": "KEY_REWIND"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ErasePairingInformation",
+            "triggerType": "timeElapsed",
+            "resetTime": 5000,
+            "generic": true,
+            "suppressKeys": false,
+            "chords": [
+                {
+                    "triggerMs": 7000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_LEFT"
+                        },
+                        {
+                            "keyName": "KEY_MENU"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "LaunchHUD",
+            "triggerType": "timeElapsed",
+            "resetTime": 5000,
+            "generic": true,
+            "chords": [
+                {
+                    "triggerMs": 1000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_HOMEPAGE"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "LaunchGuide",
+            "triggerType": "onRelease",
+            "resetTime": 5000,
+            "generic": true,
+            "chords": [
+                {
+                    "triggerMs": 0,
+                    "keys": [
+                        {
+                            "keyName": "KEY_APP_LIVETV"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "screenOff",
+            "triggerType": "onRelease",
+            "resetTime": 5000,
+            "generic": true,
+            "chords": [
+                {
+                    "triggerMs": 0,
+                    "keys": [
+                        {
+                            "keyName": "KEY_POWEROFF"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "screenOn",
+            "triggerType": "onRelease",
+            "resetTime": 5000,
+            "generic": true,
+            "chords": [
+                {
+                    "triggerMs": 0,
+                    "keys": [
+                        {
+                            "keyName": "KEY_POWERON"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "LaunchCustomizedApp1",
+            "triggerType": "onRelease",
+            "resetTime": 5000,
+            "generic": true,
+            "chords": [
+                {
+                    "triggerMs": 0,
+                    "triggerMaxMs": 2999,
+                    "keys": [
+                        {
+                            "keyName": "BTN_0"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "LaunchCustomizedApp2",
+            "triggerType": "onRelease",
+            "resetTime": 5000,
+            "generic": true,
+            "chords": [
+                {
+                    "triggerMs": 0,
+                    "triggerMaxMs": 2999,
+                    "keys": [
+                        {
+                            "keyName": "BTN_1"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "CustomizeApp1",
+            "triggerType": "timeElapsed",
+            "resetTime": 5000,
+            "generic": true,
+            "chords": [
+                {
+                    "triggerMs": 3000,
+                    "keys": [
+                        {
+                            "keyName": "BTN_0"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "CustomizeApp2",
+            "triggerType": "timeElapsed",
+            "resetTime": 5000,
+            "generic": true,
+            "chords": [
+                {
+                    "triggerMs": 3000,
+                    "keys": [
+                        {
+                            "keyName": "BTN_1"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "AudioPairing",
+            "triggerType": "timeElapsed",
+            "resetTime": 5000,
+            "generic": true,
+            "chords": [
+                {
+                    "triggerMs": 0,
+                    "keys": [
+                        {
+                            "keyName": "BTN_2"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "TextBanner",
+            "triggerType": "timeElapsed",
+            "resetTime": 5000,
+            "generic": true,
+            "suppressKeys": true,
+            "chords": [
+                {
+                    "triggerMs": 2000,
+                    "keys": [
+                        {
+                            "keyName": "KEY_FASTFORWARD"
+                        },
+                        {
+                            "keyName": "KEY_REWIND"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Bateria baixa"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Les piles del comandament estan a punt d'esgotar-se. Canvia-les tan aviat com es pugui. Per obtenir els millors resultats, fes servir piles alcalines."
+        },
+        "remote_connected_title": {
+            "value": "Comandament connectat"
+        },
+        "remote_connected_message": {
+            "value": "S'ha connectat un {remote_name} a {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "El comandament s'ha desconnectat"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} està desconnectat"
+        },
+        "firetv_remote": {
+            "value": "Comandament de l'Amazon Fire TV"
+        },
+        "firetv_controller": {
+            "value": "Controlador de jocs de l'Amazon Fire"
+        },
+        "headset_connected_title": {
+            "value": "Auriculars connectats"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} està enviant l'àudio al teu {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Auriculars desconnectats"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} està desconnectat"
+        },
+        "device_connected_title": {
+            "value": "Dispositiu connectat"
+        },
+        "device_connected_message": {
+            "value": "{device_name} està connectat"
+        },
+        "device_disconnected_title": {
+            "value": "Dispositiu desconnectat"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} està desconnectat"
+        },
+        "device_connection_failed_title": {
+            "value": "S'ha perdut la connexió"
+        },
+        "device_connection_failed": {
+            "value": "S'ha perdut la connexió a {device_name}. Comprova que estigui dins del rang i encès, i torna-ho a provar."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Aparella el comandament per Bluetooth"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Per utilitzar el botó de veu al comandament, completa la configuració a Configuració"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Controlador connectat"
+        },
+        "controller_disconnected_title": {
+            "value": "Controlador desconnectat"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} s'ha connectat amb Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} s'ha desconnectat del Bluetooth"
+        }
+    }
+}

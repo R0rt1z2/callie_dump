@@ -1,0 +1,110 @@
+{
+    "note": "NATO phonetic alphabet resources for Casper. Not to be translated.",
+    "dir": "ltr",
+    "resources": {
+        "phonetic_a" : {
+            "value" : "Alpha",
+            "translate" : false
+        },
+        "phonetic_b" : {
+            "value" : "Bravo",
+            "translate" : false
+        },
+        "phonetic_c" : {
+            "value" : "Charlie",
+            "translate" : false
+        },
+        "phonetic_d" : {
+            "value" : "Delta",
+            "translate" : false
+        },
+        "phonetic_e" : {
+            "value" : "Echo",
+            "translate" : false
+        },
+        "phonetic_f" : {
+            "value" : "Foxtrot",
+            "translate" : false
+        },
+        "phonetic_g" : {
+            "value" : "Golf",
+            "translate" : false
+        },
+        "phonetic_h" : {
+            "value" : "Hotel",
+            "translate" : false
+        },
+        "phonetic_i" : {
+            "value" : "India",
+            "translate" : false
+        },
+        "phonetic_j" : {
+            "value" : "Juliet",
+            "translate" : false
+        },
+        "phonetic_k" : {
+            "value" : "Kilo",
+            "translate" : false
+        },
+        "phonetic_l" : {
+            "value" : "Lima",
+            "translate" : false
+        },
+        "phonetic_m" : {
+            "value" : "Mike",
+            "translate" : false
+        },
+        "phonetic_n" : {
+            "value" : "November",
+            "translate" : false
+        },
+        "phonetic_o" : {
+            "value" : "Oscar",
+            "translate" : false
+        },
+        "phonetic_p" : {
+            "value" : "Papa",
+            "translate" : false
+        },
+        "phonetic_q" : {
+            "value" : "Quebec",
+            "translate" : false
+        },
+        "phonetic_r" : {
+            "value" : "Romeo",
+            "translate" : false
+        },
+        "phonetic_s" : {
+            "value" : "Sierra",
+            "translate" : false
+        },
+        "phonetic_t" : {
+            "value" : "Tango",
+            "translate" : false
+        },
+        "phonetic_u" : {
+            "value" : "Uniform",
+            "translate" : false
+        },
+        "phonetic_v" : {
+            "value" : "Victor",
+            "translate" : false
+        },
+        "phonetic_w" : {
+            "value" : "Whiskey",
+            "translate" : false
+        },
+        "phonetic_x" : {
+            "value" : "X ray",
+            "translate" : false
+        },
+        "phonetic_y" : {
+            "value" : "Yankee",
+            "translate" : false
+        },
+        "phonetic_z" : {
+            "value" : "Zulu",
+            "translate" : false
+        }
+    }
+}

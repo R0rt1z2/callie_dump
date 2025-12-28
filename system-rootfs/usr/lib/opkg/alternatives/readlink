@@ -1,0 +1,4 @@
+/usr/bin/readlink
+/bin/busybox 50
+/usr/bin/readlink.coreutils 100
+/bin/toybox 60

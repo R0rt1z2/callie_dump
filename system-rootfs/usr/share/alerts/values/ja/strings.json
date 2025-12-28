@@ -1,0 +1,58 @@
+{
+    "Alexa": "アレクサ",
+    "Amazon": "アマゾン",
+    "Computer": "コンピューター",
+    "Echo": "エコー",
+    "Ziggy": "ジギー",
+    "HINT_OPTIONS_TIMER_TRIGGERED": {
+        "TIMER_TRIGGERED_1": "「{wakeword}、タイマーに5分追加して」と言ってみて",
+        "TIMER_TRIGGERED_2": "「{wakeword}、止めて」と言ってみて"
+    },
+    "HINT_OPTIONS_ALARM_TRIGGERED": {
+        "ALARM_TRIGGERED_1": "「{wakeword}、止めて」と言ってみて"
+    },
+    "HINT_OPTIONS_REMINDER_TRIGGERED": {
+        "REMINDER_TRIGGERED_1": "「{wakeword}、30分後にリマインドして」と言ってみて",
+        "REMINDER_TRIGGERED_2": "「{wakeword}、止めて」と言ってみて",
+        "REMINDER_TRIGGERED_3": "「{wakeword}、30分間スヌーズして」と言ってみて"
+    },
+    "HINT_OPTIONS_REMINDER_FOLLOW_UP": {
+        "REMINDER_FOLLOW_UP_1": "「{wakeword}、このリマインダーを完了」と言ってみて"
+    },
+    "HINT_DEFAULT": "「{wakeword}、止めて」と言ってみて",
+    "afternoon": "こんにちは",
+    "alarm_ringing_text": "{time}",
+    "am": "午前",
+    "dismiss": "解除",
+    "stop": "停止",
+    "snooze": "スヌーズ",
+    "evening": "こんばんは",
+    "morning": "朝です",
+    "named_timer_ringing_text": "{timerName}のタイマー終了",
+    "pm": "午後",
+    "regular_timer_ringing_text": "タイマー終了",
+    "reminder_ringing_time": "{time}",
+    "reminder_ringing_title": "リマインダー",
+    "snooze_alarm_text": "アラームをスヌーズ中<br>:  ",
+    "alarm_list_title": "アラーム",
+    "alarm_list_no_alarm": "アラームはありません",
+    "alarm_next_day_of_week": "次のアラーム、{dayOfWeek}",
+    "alarm_details_list_string": "アラームを表示",
+    "tap_to_cancel_string": "タップしてこのアラームをキャンセル",
+    "tap_to_view_all_alarms_string":"タップしてアラームのリストを表示",
+    "cancel_alarm_string": "アラームをキャンセル",
+    "cancel_string": "キャンセル",
+    "alarm_canceled_text": "アラームをキャンセルしました",
+    "timer_list_title": "タイマー",
+    "timer_list_no_timer": "タイマー未設定",
+    "timer_hour_label": "時間",
+    "timer_minute_label": "分",
+    "timer_second_label": "秒",
+    "Monday": "月曜日",
+    "Tuesday": "火曜日",
+    "Wednesday": "水曜日",
+    "Thursday": "木曜日",
+    "Friday": "金曜日",
+    "Saturday": "土曜日",
+    "Sunday": "日曜日"
+}

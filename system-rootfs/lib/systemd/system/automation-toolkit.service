@@ -1,0 +1,34 @@
+[Unit]
+Description=Start Automation Toolkit Service
+After=ucc.service weston@graphic.service
+Wants=ucc.service
+PartOf=ucc.service
+
+[Service]
+Type=exec
+DynamicUser=yes
+PrivateTmp=no
+Group=aipc
+SupplementaryGroups=input graphic
+ReadWritePaths=/var/lib/data/ace/aipc/
+ExecStart=/bin/sh -c 'touch /tmp/automation-toolkit.enable';/usr/bin/automationToolkitServer 8383
+ExecStop=/bin/sh -c 'rm -rf /tmp/automation-toolkit.enable';/bin/sh -c 'rm -rf /tmp/*automation-toolkit*/tmp/automation-toolkit.enable'
+Restart=on-failure
+SmackProcessLabel=System
+
+# Fortifying the service
+# PrivateNetwork=true        # Exposed due to VTrace.
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_INET AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+ProtectKernelLogs=true 
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<audio_effects_configuration version="1.0" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <!-- version section contains a tag in the form "major.minor" e.g version="1.0" -->
+
+    <!-- Effect Modules section, <effect_modules>:
+        There is one section, <module>, per AL module present on the platform.
+        Each module section will contain attributes of the HAL:
+        "id" - Mandatory. Helps identify
+        "description" - Description of the HAL module
+        "version" - Version of the HAL module
+        "library" - Library to load.
+
+        Each HAL <module> will contain the following child sections:
+        <audio_effects>: a list of audio effects supported by the module.
+    -->
+    <effect_modules>
+        <module id="effect" description="Speech Intensity Effect HAL"
+                version="1.0" library="libspeechintensity.so">
+
+            <audio_effects>
+                <!-- We need to support listening animation in the UI ONLY during Alexa voice commands
+                     from the BLE Remote mic. To ensure this effect is enabled, when the source port for
+                     audio capture from the BLE Remote mic is active, specify the source port name from
+                     the bleremote_audio_hwio_configuration.xml.
+                     NOTE: The port name should not contain any spaces per current parsing implementation.
+                  -->
+                <effect name="Speech Intensity" type_uuid="1aef312b-39c1-402e-b85a-4da82fd8e0d4" ports="bt-remote-input"/>
+            </audio_effects>
+        </module>
+
+        <module id="AVLEffect" description="Audimaton Volume Leveler Effect HAL"
+                version="1.0" library="libvolumeleveler.so">
+
+            <audio_effects>
+                <!-- playback pre-volume effect section -->
+                <effect name="AudimatonVolumeLeveler" type_uuid="136ffcbf-8e7f-4c81-b218-e0044904ca0c" ports="primary output"/>
+            </audio_effects>
+        </module>
+    </effect_modules>
+
+    <sub_configs>
+        <!-- Include the XML for system effects such as Resampler, Channel converter, Volume Ramp etc. -->
+        <include file="system_audio_effects_configuration.xml" />
+    </sub_configs>
+    <!-- End of HwModules section -->
+
+</audio_effects_configuration>

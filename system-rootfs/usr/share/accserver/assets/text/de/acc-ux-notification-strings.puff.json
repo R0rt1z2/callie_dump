@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Batterie leer"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Die Batterien in deiner Fernbedienung sind sehr schwach. Bitte ersetze sie so bald wie möglich. Verwende für optimale Leistung Alkalibatterien."
+        },
+        "remote_connected_title": {
+            "value": "Fernbedienung verbunden"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} wurde mit {host_name} verbunden."
+        },
+        "remote_disconnected_title": {
+            "value": "Verbindung mit der Fernbedienung wurde getrennt"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} wurde entfernt"
+        },
+        "firetv_remote": {
+            "value": "Amazon Fire TV-Fernbedienung"
+        },
+        "firetv_controller": {
+            "value": "Amazon Fire-Gamecontroller"
+        },
+        "headset_connected_title": {
+            "value": "Headset verbunden"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} sendet jetzt Audio auf dein {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Headset getrennt"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} wurde entfernt"
+        },
+        "device_connected_title": {
+            "value": "Gerät verbunden"
+        },
+        "device_connected_message": {
+            "value": "{device_name} wurde verbunden"
+        },
+        "device_disconnected_title": {
+            "value": "Gerät getrennt"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} wurde entfernt"
+        },
+        "device_connection_failed_title": {
+            "value": "Verbindung unterbrochen"
+        },
+        "device_connection_failed": {
+            "value": "Verbindung mit {device_name} unterbrochen. Prüfe, ob das Gerät in Reichweite und eingeschaltet ist und versuche es erneut."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Bluetooth-Fernbedienung koppeln"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Schließ die Einrichtung in den Einstellungen ab, um die Sprechtaste deiner Fernbedienung nutzen zu können"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Steuergerät verbunden"
+        },
+        "controller_disconnected_title": {
+            "value": "Steuergerät nicht verbunden"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} ist jetzt über Bluetooth verbunden"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} ist jetzt nicht mehr über Bluetooth verbunden"
+        }
+    }
+}

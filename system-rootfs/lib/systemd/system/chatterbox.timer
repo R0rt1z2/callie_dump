@@ -1,0 +1,10 @@
+[Unit]
+Description=Chatterbox
+Requires=chatterbox.service
+
+[Timer]
+OnCalendar=*-*-* *:00:00
+RandomizedDelaySec=3600
+
+[Install]
+WantedBy=timers.target

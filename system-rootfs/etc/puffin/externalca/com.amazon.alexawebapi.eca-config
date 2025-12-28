@@ -1,0 +1,48 @@
+{
+    "applicationId" : "OzRuntime",
+    "eca-version" : "0.1",
+    "externalCapabilityConfigurations" : [
+        {
+            "hostName" : "OzHost",
+            "agentName" : "OzCapabilityAgent",
+            "alexaNamespace" : "Alexa.Presentation.HTML",
+            "launchUri" : "orpheus://com.amazon.alexawebapi.main",
+            "directiveHandlerConfiguration" : [
+                {
+                    "directiveRoutingRule" : {
+                        "endpointId" : null,
+                        "instance" : null,
+                        "namespace" : "Alexa.Presentation.HTML",
+                        "name" : "*"
+                    },
+                    "blockingPolicy" : {
+                        "mediums" : "AUDIO_AND_VISUAL",
+                        "isBlocking" : true
+                    }
+                }
+            ],
+            "capabilityConfigurations" : [
+                {
+                    "interface": "Alexa.Presentation.HTML",
+                    "type": "AlexaInterface",
+                    "version": "1.0",
+                    "configurations": {
+                        "runtime": {
+                            "maxVersion": "1.1"
+                        }
+                    }
+                },
+                {
+                    "interface": "Alexa.Presentation.HTML",
+                    "type": "AlexaInterface",
+                    "version": "1.1",
+                    "configurations": {
+                        "runtime": {
+                            "maxVersion": "1.1"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

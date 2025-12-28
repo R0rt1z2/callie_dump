@@ -1,0 +1,26 @@
+{
+    "note": "Resources for Inputd Dialogs",
+    "dir": "ltr",
+    "resources": {
+        "log-upload-start-title": {
+            "note": "Title for the log upload start toast",
+            "value": "Upload af logfiler er startet"
+        },
+        "log-upload-start-body": {
+            "note": "Body text for the log upload start toast",
+            "value": "Dine logfiler bliver uploadet til serveren med tagget \"{tag}\"."
+        },
+        "log-upload-end-title": {
+            "note": "Title for the log upload end toast",
+            "value": "Upload af logfiler er færdig"
+        },
+        "log-upload-end-body": {
+            "note": "Body text for the log upload success end toast",
+            "value": "Logfilerne er blevet uploadet."
+        },
+        "log-upload-end-fail-body": {
+            "note": "Body text for the log upload failed end toast",
+            "value": "Logfilen kunne ikke uploades."
+        }
+    }
+}

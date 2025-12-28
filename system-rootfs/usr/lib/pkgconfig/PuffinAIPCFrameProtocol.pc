@@ -1,0 +1,10 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: PuffinAIPCFrameProtocol-
+Description: 
+Version: ..
+Libs: -L${libdir} -lPuffinAIPCFrameProtocol
+Cflags: -I${includedir}

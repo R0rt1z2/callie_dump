@@ -1,0 +1,12 @@
+{
+    "note": "String resources for Network Data Usage Reaching Limit UI Notifications",
+    "dir": "ltr",
+    "resources": {
+        "network_data_usage_reaching_limit_title": {
+            "value": "Trafik həddinin {}%-nə çatmısınız"
+        },
+        "network_data_usage_reaching_limit_description": {
+            "value": "{}GB trafik həddinizin {}GB-dan artığını istifadə etmisiniz"
+        }
+    }
+}

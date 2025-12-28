@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Bateri e ulët"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Bateritë tuaja në telekomandë janë shumë të rëna. Ndërrojini sa më shpejt të jetë e mundur. Për rezultate më të mira, përdorni bateri ndërrimi alkaline."
+        },
+        "remote_connected_title": {
+            "value": "Telekomanda u lidh"
+        },
+        "remote_connected_message": {
+            "value": "Një {remote_name} është e lidhur me {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Telekomanda e lidhur"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} tani është shkëputur"
+        },
+        "firetv_remote": {
+            "value": "Amazon Fire TV Remote"
+        },
+        "firetv_controller": {
+            "value": "Amazon Fire Game Controller"
+        },
+        "headset_connected_title": {
+            "value": "Kufjet u lidhën"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} po dërgon audio te {headset_name} tani."
+        },
+        "headset_disconnected_title": {
+            "value": "Kufjet u shkëputën"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} tani është shkëputur"
+        },
+        "device_connected_title": {
+            "value": "Pajisja u lidh"
+        },
+        "device_connected_message": {
+            "value": "{device_name} tani është i lidhur"
+        },
+        "device_disconnected_title": {
+            "value": "Pajisja u shkëput"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} tani është shkëputur"
+        },
+        "device_connection_failed_title": {
+            "value": "Ka rënë lidhja"
+        },
+        "device_connection_failed": {
+            "value": "Lidhja me {device_name} u ndërpre. Kontrolloni nëse është brenda rrezes dhe i ndezur, pastaj provoni sërish."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Çifto me Bluetooth në distancë"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Për të përdorur butonin e zërit në telekomandë, plotësoni konfigurimin te cilësimet"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Pulti u lidh"
+        },
+        "controller_disconnected_title": {
+            "value": "Pulti u shkëput"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} është i lidhur tani përmes Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} është shkëputur tani nga Bluetooth"
+        }
+    }
+}

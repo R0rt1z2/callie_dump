@@ -1,0 +1,58 @@
+{
+  "commands": [
+    {
+      "type": "Parallel",
+      "commands": [
+        {
+          "type": "SetValue",
+          "componentId": "mainViewHint",
+          "property": "hintText",
+          "value": "hint_placeholder"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "mainViewHint",
+          "property": "accessibilityLabel",
+          "value": "hint_placeholder"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "mainViewHint",
+          "property": "display",
+          "value": "normal"
+        },
+        {
+          "type": "SetValue",
+          "componentId": "mainViewHint",
+          "property": "opacity",
+          "value": 0
+        },
+        {
+          "type": "AnimateItem",
+          "easing": "ease-in-out",
+          "duration": 1000,
+          "componentId": "mainViewHint",
+          "value": [
+            {
+              "property": "opacity",
+              "to": 1
+            },
+            {
+              "property": "transform",
+              "from": [
+                {
+                  "translateY": 20
+                }
+              ],
+              "to": [
+                {
+                  "translateY": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

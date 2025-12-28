@@ -1,0 +1,28 @@
+{
+    "application_configs": [
+        {
+            "application": "primevideo",
+            "intent_uri": "amzns://apps?si=B0FGKQNLRF",
+            "package": "com.amazon.frenchpress.main",
+            "metric_key": "PrimeVideo"
+        },
+        {
+            "application": "amazonmusic",
+            "intent_uri": "amzns://apps?si=B0DF4LG8S4",
+            "package": "com.amazon.music.kepler",
+            "metric_key": "Music"
+        },
+        {
+            "application": "silk",
+            "intent_uri": "amzns://apps?si=B01M35MQV4",
+            "package": "com.amazon.cloud9",
+            "metric_key": "Internet"
+        },
+        {
+            "application": "netflix",
+            "intent_uri": "amzns://apps?si=B0DJQ2BS37&launchPoint=<launchpoint>",
+            "package": "com.netflix.kepler",
+            "metric_key": "Netflix"
+        }
+    ]
+}

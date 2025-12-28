@@ -1,0 +1,3 @@
+/bin/printenv
+/usr/bin/printenv.coreutils 100
+/bin/toybox 60

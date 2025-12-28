@@ -1,0 +1,129 @@
+{
+    "type": "APL",
+    "version": "1.4",
+    "theme": "dark",
+    "settings": {
+        "Back": {
+            "backstackId": "topic"
+        }
+    },
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "version": "1.2.0"
+        },
+        {
+            "name": "csapp-styles",
+            "version": "1.0.0",
+            "source": "file:///usr/share/csapp/assets/apl-docs/packages/csapp-styles.json"
+        }
+    ],
+    "extensions": [
+        {
+            "name": "Back",
+            "uri": "aplext:backstack:10"
+        }
+    ],
+    "resources": [],
+    "onMount": [],
+    "graphics": {},
+    "layouts": {},
+    "mainTemplate": {
+        "parameters": [
+            "localizedStrings"
+        ],
+        "item": [
+            {
+                "type": "Container",
+                "height": "100vh",
+                "items": [
+                    {
+                        "type": "AlexaBackground",
+                        "backgroundColor": "black"
+                    },
+                    {
+                        "type": "Container",
+                        "height": "100vh",
+                        "width": "100vw",
+                        "items": [
+                            {
+                                "type": "AlexaHeader",
+                                "headerTitle": "${localizedStrings.alexa_doesnt_understand_you}",
+                                "headerDivider": false,
+                                "headerBackButton": true,
+                                "headerBackButtonCommand": {
+                                    "type": "Back:GoBack"
+                                }
+                            },
+                            {
+                                "type": "ScrollView",
+                                "grow": 1,
+                                "items": [
+                                    {
+                                        "type": "Container",
+                                        "alignItems": "stretch",
+                                        "direction": "column",
+                                        "width": "100vw",
+                                        "height": "auto",
+                                        "paddingLeft": "@marginHorizontal",
+                                        "paddingRight": "@marginHorizontal",
+                                        "paddingBottom": "48dp",
+                                        "items": [
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.place_alexa_in_ideal_loc_header}",
+                                                "style": "sectionHeader"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.for_alexa_to_work_help}"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.alexa_min_distance_help}"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.higher_location_help}"
+                                            },
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.be_clear_header}",
+                                                "style": "sectionHeader"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.speak_clearly_help}"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.no_bg_noise_help}"
+                                            },
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.be_specific_header}",
+                                                "style": "sectionHeader"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.repeat_help}"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.rephrase_question_help}"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.check_alexa_app_help}"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

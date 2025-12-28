@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "Hub HDMI tidak didukung"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "Fire TV Anda tersambung ke hub HDMI yang tidak didukung. Hal ini dapat memengaruhi kinerja."
+        }
+    }
+}

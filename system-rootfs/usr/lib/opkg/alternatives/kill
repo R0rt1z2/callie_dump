@@ -1,0 +1,6 @@
+/bin/kill
+/bin/busybox 50
+/bin/kill.coreutils 100
+/bin/toybox 60
+/bin/kill.util-linux 80
+/bin/kill.procps 200

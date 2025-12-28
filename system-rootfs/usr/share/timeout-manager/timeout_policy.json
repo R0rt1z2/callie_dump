@@ -1,0 +1,30 @@
+{
+    "version": "1.0",
+    "name": "APP_TIMEOUT_POLICY",
+    "enabled": true,
+    "goback_period": 10,
+    "screen_off_on_timeout": false,
+    "reset_on_interaction": true,
+    "suspend_on_speech": true,
+    "suspend_on_accessibility": true,
+    "reset_role_set": [ "PARTIAL_PANEL", "OVERLAY" ],
+    "suspend_role_set": [ "FULL_SCREEN", "PARTIAL_PANEL" ],
+    "lifespans": [
+       {
+         "name": "PERMANENT",
+         "timeout": -1
+       },
+       {
+         "name": "LONG",
+         "timeout": 86400
+       },
+       {
+         "name": "SHORT",
+         "timeout": 30
+       },
+       {
+         "name": "TRANSIENT",
+         "timeout": 10
+       }
+    ]
+}

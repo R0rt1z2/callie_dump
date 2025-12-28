@@ -1,0 +1,14 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 37,
+    "gender": "Female",
+    "language_codes": [
+        "en-GB"
+    ],
+    "language_model_name": "english",
+    "lex_addenda_file_path": "en_gb_amy_addenda.lex",
+    "name": "en_gb_amy",
+    "visible_name": "Amy",
+    "ntts_pitch_dsp_min_f0": 150
+}

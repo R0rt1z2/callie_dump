@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "HDMI 集线器不支持"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "您的 Fire TV 不支持所连接的 HDMI 集线器，这可能会影响其性能。"
+        }
+    }
+}

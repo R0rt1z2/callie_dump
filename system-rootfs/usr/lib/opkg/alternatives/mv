@@ -1,0 +1,4 @@
+/bin/mv
+/bin/busybox 50
+/bin/mv.coreutils 100
+/bin/toybox 200

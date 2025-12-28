@@ -1,0 +1,26 @@
+{
+    "note": "Resources for Inputd Dialogs",
+    "dir": "ltr",
+    "resources": {
+        "log-upload-start-title": {
+            "note": "Title for the log upload start toast",
+            "value": "Качването на дневника започна"
+        },
+        "log-upload-start-body": {
+            "note": "Body text for the log upload start toast",
+            "value": "Вашите дневници се качват на сървъра с етикет \"{tag}“."
+        },
+        "log-upload-end-title": {
+            "note": "Title for the log upload end toast",
+            "value": "Качването на дневника завърши"
+        },
+        "log-upload-end-body": {
+            "note": "Body text for the log upload success end toast",
+            "value": "Качването на дневника завършено."
+        },
+        "log-upload-end-fail-body": {
+            "note": "Body text for the log upload failed end toast",
+            "value": "Качването на дневника е неуспешно."
+        }
+    }
+}

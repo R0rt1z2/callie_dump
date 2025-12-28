@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Lavt batteriniveau"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Batterierne i fjernbetjeningen er næsten opbrugt. Udskift dem så hurtigt som muligt. Brug alkalibatterier for at få den bedste ydeevne."
+        },
+        "remote_connected_title": {
+            "value": "Fjernbetjening tilsluttet"
+        },
+        "remote_connected_message": {
+            "value": "En {remote_name} er sluttet til dit {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Forbindelse til fjernbetjeningen er afbrudt"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} har nu afbrudt forbindelsen"
+        },
+        "firetv_remote": {
+            "value": "Amazon Fire TV-fjernbetjening"
+        },
+        "firetv_controller": {
+            "value": "Amazon Fire-spilcontroller"
+        },
+        "headset_connected_title": {
+            "value": "Headset tilsluttet"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} sender lyd til din {headset_name} nu."
+        },
+        "headset_disconnected_title": {
+            "value": "Headset frakoblet"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} har nu afbrudt forbindelsen"
+        },
+        "device_connected_title": {
+            "value": "Enhed tilsluttet"
+        },
+        "device_connected_message": {
+            "value": "{device_name} har nu oprettet forbindelse"
+        },
+        "device_disconnected_title": {
+            "value": "Enhed frakoblet"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} har nu afbrudt forbindelsen"
+        },
+        "device_connection_failed_title": {
+            "value": "Forbindelsen blev afbrudt"
+        },
+        "device_connection_failed": {
+            "value": "Forbindelsen til {device_name} blev afbrudt. Kontrollér, at enheden er inden for rækkevidde og tændt, og prøv igen."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Par med ekstern Bluetooth-enhed"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Hvis du vil bruge stemmeknappen på fjernbetjeningen, skal du fuldføre konfigurationen i indstillingerne"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Controller forbundet"
+        },
+        "controller_disconnected_title": {
+            "value": "Controller ikke forbundet"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} er nu forbundet via Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} har nu afbrudt Bluetooth-forbindelsen"
+        }
+    }
+}

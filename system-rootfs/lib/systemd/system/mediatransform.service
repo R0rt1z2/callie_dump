@@ -1,0 +1,36 @@
+[Unit]
+Description=Launch MediaTransform service
+Conflicts=shutdown.target
+After=device-config-manager.service service-registrar.service
+Wants=device-config-manager.service service-registrar.service
+PartOf=service-registrar.service
+
+[Service]
+Type=simple
+User=media
+Group=media
+SupplementaryGroups=graphic aipc tee
+SmackProcessLabel=System
+AmbientCapabilities=CAP_IPC_LOCK
+CapabilityBoundingSet=CAP_IPC_LOCK
+Restart=always
+ExecStart=/usr/bin/MediaTransformService
+ReadWritePaths=/var/lib/data/ace/aipc/
+ReadWritePaths=/var/lib/data/gstreamer-1.0/
+CPUSchedulingPolicy=fifo 
+
+RestrictAddressFamilies=AF_UNIX
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectKernelLogs=true
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+SystemCallErrorNumber=EPERM
+RestrictNamespaces=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.mediatransform.service

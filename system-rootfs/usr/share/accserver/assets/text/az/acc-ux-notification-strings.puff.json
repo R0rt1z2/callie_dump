@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Batareyanın aşağı səviyyəsi"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Pult batareyalarınızın səviyyəsi çox aşağıdır. Onları mümkün qədər tez dəyişdirin. Ən yaxşı nəticələr üçün qələvi əvəzedici batareyalardan istifadə edin."
+        },
+        "remote_connected_title": {
+            "value": "Pult qoşulub"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} {host_name} şəbəkənizə qoşulub."
+        },
+        "remote_disconnected_title": {
+            "value": "Pultun bağlantısı kəsilib"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} indi ayrılır"
+        },
+        "firetv_remote": {
+            "value": "Amazon Fire TV pultu"
+        },
+        "firetv_controller": {
+            "value": "Amazon Fire oyun kontrolleri"
+        },
+        "headset_connected_title": {
+            "value": "Qarnitur qoşulub"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} {headset_name} cihazınıza indi audio göndərir."
+        },
+        "headset_disconnected_title": {
+            "value": "Qarnitur ayrıldı"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} indi ayrılır"
+        },
+        "device_connected_title": {
+            "value": "Cihaz qoşuldu"
+        },
+        "device_connected_message": {
+            "value": "{device_name} indi qoşulur"
+        },
+        "device_disconnected_title": {
+            "value": "Cihaz ayrıldı"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} indi ayrılır"
+        },
+        "device_connection_failed_title": {
+            "value": "Bağlantı itdi"
+        },
+        "device_connection_failed": {
+            "value": "{device_name} ilə bağlantı itdi. Onun diapazonda olub-olmamasını və yandırılıb-yandırılmamasını yoxlayın, sonra yenidən cəhd edin."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Pult Bluetooth-nu əlaqələndir"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Pultunuzda səs düyməsindən istifadə etmək üçün parametrlərdə quraşdırmanı tamamlayın"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Kontroller qoşulub"
+        },
+        "controller_disconnected_title": {
+            "value": "Kontroller ayrılıb"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} indi Bluetooth vasitəsilə qoşulur"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} indi Bluetooth-dan ayrılır"
+        }
+    }
+}

@@ -1,0 +1,243 @@
+{
+  "type": "APL",
+  "version": "1.7",
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts-2.0.0.json",
+      "version": "2.0.0-development"
+    },
+    {
+      "name": "alexa-icon",
+      "version": "1.0.0",
+      "source": "file:///usr/share/alerts/apldocument/packages/alexa-icon-1.0.0.json"
+    }
+  ],
+  "extensions": [
+    {
+      "name": "Alert",
+      "uri": "aplext:alert:10"
+    },
+    {
+      "name": "SkillConnections",
+      "uri": "alexaext:skillconnections:10"
+    }
+  ],
+  "settings": {
+    "Alert": {
+      "isImplicitDismissSupported": true
+    },
+    "supportsResizing": true
+  },
+  "resources": [
+    {
+      "description": "Common dimensions between round and rectangle displays",
+      "dimension": {
+        "iconSize": "60dp",
+        "width": "85%",
+        "labelMaxLines": 2,
+        "mainTextMaxLines": 1
+      }
+    }
+  ],
+  "styles": {
+    "mainText": {
+      "values": [
+        {
+          "fontSize": "@fontSizeLarge",
+          "fontWeight": "@fontWeightRegular"
+        }
+      ]
+    },
+    "reminderTimeTextBold": {
+      "values": [
+        {
+          "fontSize": "@fontSizeLarge",
+          "fontWeight": "@fontWeightMedium"
+        }
+      ]
+    }
+  },
+  "graphics": {
+    "ic_task": {
+      "type": "AVG",
+      "version": "1.2",
+      "width": 24,
+      "height": 24,
+      "parameters":[
+        "fillColor"
+      ],
+      "items": [
+        {
+          "type": "path",
+          "fill": "${fillColor}",
+          "pathData": "M15 2H14C14 1.45 13.55 1 13 1H11C10.45 1 10 1.45 10 2H9C8.45 2 8 2.45 8 3V4C8 4.55 8.45 5 9 5H15C15.55 5 16 4.55 16 4V3C16 2.45 15.55 2 15 2Z",
+          "fillOpacity": 0.5
+        },
+        {
+          "type": "path",
+          "fill": "${fillColor}",
+          "pathData": "M17.707 11.707L11.707 17.707C11.512 17.902 11.256 18 11 18C10.744 18 10.488 17.902 10.293 17.707L7.293 14.707C6.902 14.316 6.902 13.684 7.293 13.293C7.684 12.902 8.316 12.902 8.707 13.293L11 15.586L16.293 10.293C16.684 9.902 17.316 9.902 17.707 10.293C18.098 10.684 18.098 11.316 17.707 11.707ZM19 3H17V4C17 5.103 16.103 6 15 6H9C7.897 6 7 5.103 7 4V3H5C4.45 3 4 3.45 4 4V22C4 22.55 4.45 23 5 23H19C19.55 23 20 22.55 20 22V4C20 3.45 19.55 3 19 3Z"
+        }
+      ]
+    }
+  },
+  "layouts": {
+    "mainText": {
+      "description": "Layout for Reminder label",
+      "parameters": [
+        "preTimeText",
+        "postTimeText",
+        "reminderPeriodBefore",
+        "reminderTime",
+        "reminderPeriodAfter",
+        "reminderLabel"
+      ],
+      "items": [
+        {
+          "type": "Container",
+          "alignItems": "center",
+          "accessibilityLabel": "${preTimeText} ${reminderPeriodBefore} ${reminderTime} ${reminderPeriodAfter} ${postTimeText}, ${reminderLabel}",
+          "items": [
+            {
+              "type": "Container",
+              "direction": "row",
+              "items": [
+                {
+                  "type": "Text",
+                  "text": "${preTimeText} ${reminderPeriodBefore} ${reminderTime} ${reminderPeriodAfter} ${postTimeText}",
+                  "style": "mainText",
+                  "maxLines": "@mainTextMaxLines"
+                }
+              ]
+            },
+            {
+              "type": "Text",
+              "text": "${reminderLabel}",
+              "style": "mainText",
+              "textAlign": "center",
+              "width": "@width",
+              "maxLines": "@labelMaxLines"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "onMount": [
+    {
+      "type": "Sequential",
+      "sequencer": "MountSequencer",
+      "commands": [
+        {
+          "type": "Alert:SetScreenID",
+          "notificationId": "${payload.reminderRingingData.notificationId}"
+        }
+      ]
+    },
+    {
+      "type": "SetFocus",
+      "componentId": "dismissButton"
+    }
+  ],
+  "mainTemplate": {
+    "parameters": [
+      "payload"
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "height": "100vh",
+        "width": "100vw",
+        "item": [
+          {
+            "type": "AlexaBackground"
+          },
+          {
+            "type": "Container",
+            "id": "mainView",
+            "justifyContent": "center",
+            "alignItems": "center",
+            "paddingTop": "@spacingMedium",
+            "items": [
+              {
+                "type": "AlexaIcon",
+                "iconName": "ic_task",
+                "iconColor": "@colorWhite",
+                "iconSize": "@iconSize"
+              },
+              {
+                "type": "Container",
+                "width": "100%",
+                "justifyContent": "center",
+                "paddingTop": "@spacingSmall",
+                "bind": [
+                  {
+                    "name": "reminderPeriod",
+                    "value": "${(String.slice(payload.reminderRingingData.reminderTime24Hour, 0, 1) == '1' && String.slice(payload.reminderRingingData.reminderTime24Hour, 1, 2) >= '2') || String.slice(payload.reminderRingingData.reminderTime24Hour, 0, 1) == '2' ? payload.reminderRingingData.pm : payload.reminderRingingData.am}",
+                    "type": "string"
+                  }
+                ],
+                "items": [
+                  {
+                    "type": "mainText",
+                    "description": "label and triggertime for reminder",
+                    "id": "mainView",
+                    "preTimeText": "${payload.reminderRingingData.preTimeText}",
+                    "postTimeText": "${payload.reminderRingingData.postTimeText}",
+                    "reminderPeriodBefore": "${payload.reminderRingingData.period == 'before' ? reminderPeriod : ''}",
+                    "reminderTime": "${payload.reminderRingingData.mode == '12hour' ? payload.reminderRingingData.reminderTime12Hour : payload.reminderRingingData.reminderTime24Hour}",
+                    "reminderPeriodAfter": "${payload.reminderRingingData.period == 'after' ? reminderPeriod : ''}",
+                    "reminderLabel": "${payload.reminderRingingData.reminderLabel}",
+                    "textAlign": "center"
+                  }
+                ]
+              },
+              {
+                "type": "Container",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "alignSelf": "center",
+                "direction": "row",
+                "paddingTop": "@spacingSmall",
+                "items": [
+                  {
+                    "type": "AlexaButton",
+                    "id": "dismissButton",
+                    "buttonText": "${payload.reminderRingingData.dismiss}",
+                    "primaryAction": {
+                      "type": "dismissReminder"
+                    },
+                    "buttonSize": "medium",
+                    "accessibilityLabel": "${payload.accessibilityLabels.dismissReminder}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "AlexaFooter",
+            "position": "absolute",
+            "bottom": "0",
+            "id": "mainViewHint",
+            "display": "invisible",
+            "hintText": ""
+          }
+        ]
+      }
+    ]
+  },
+  "commands": {
+    "dismissReminder": {
+      "command": {
+        "type": "Parallel",
+        "commands": [
+          {
+            "type": "Alert:Dismiss",
+            "notificationId": "${payload.reminderRingingData.notificationId}"
+          }
+        ]
+      }
+    }
+  }
+}

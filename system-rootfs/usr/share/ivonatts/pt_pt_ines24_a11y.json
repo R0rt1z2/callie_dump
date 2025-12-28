@@ -1,0 +1,13 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 38,
+    "gender": "Female",
+    "language_codes": [
+        "pt-PT"
+    ],
+    "language_model_name": "portuguese",
+    "name": "pt_pt_ines",
+    "visible_name": "Ines",
+    "ntts_pitch_dsp_min_f0": 150
+}

@@ -1,0 +1,19 @@
+[Unit]
+Description=VDA Daemon
+ConditionPathExists=!/var/toggle-vda/enable-adb
+DefaultDependencies=no
+
+[Service]
+Type=simple
+Restart=always
+OOMPolicy=continue
+OOMScoreAdjust=-1000
+ExecStartPre=/bin/mkdir -p /var/run/amzn-vdad
+ExecStartPre=-/usr/bin/android-gadget-setup adb
+ExecStart=/usr/bin/vdad
+ExecStartPost=/usr/bin/android-gadget-setup post
+
+SmackProcessLabel=System::Privileged
+
+[Install]
+WantedBy=sysinit.target

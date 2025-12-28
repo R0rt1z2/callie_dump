@@ -1,0 +1,368 @@
+{
+    "type": "APL",
+    "version": "1.7",
+    "extensions": [
+        {
+            "name": "Alert",
+            "uri": "aplext:alert:10"
+        }
+    ],
+    "settings": {
+        "supportsResizing": true
+    },
+    "onConfigChange": {
+        "type": "Reinflate"
+    },
+    "theme": "dark",
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts.json",
+            "version": "1.8.0-eifjcbfcricnvrkrhlgjgenukunicfjckifgllhclecv"
+        }
+    ],
+    "resources": [
+        {
+            "dimension": {
+                "displayUnit": "${1vw > 1vh ? 1vh : 1vw}",
+                "xLargeFontSize": "${@displayUnit * 20}",
+                "largeFontSize": "${@displayUnit * 16}",
+                "standardFontSize": "${@displayUnit * 12}",
+                "smallFontSize": "${@displayUnit * 9}",
+                "xSmallFontSize": "${@displayUnit * 6}"
+            }
+        }
+    ],
+    "styles": {},
+    "graphics": {
+        "backgroundVector": {
+            "type": "AVG",
+            "version": "1.2",
+            "height": 100,
+            "width": 100,
+            "scaleTypeWidth": "stretch",
+            "scaleTypeHeight": "stretch",
+            "resources": {
+                "gradients": {
+                    "purpleGradient": {
+                        "inputRange": [
+                            0,
+                            1
+                        ],
+                        "colorRange": [
+                            "#4C546D",
+                            "#836374"
+                        ],
+                        "type": "linear",
+                        "units": "boundingBox"
+                    }
+                }
+            },
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+                    "fill": "@purpleGradient",
+                    "fillTransform": "translate(${-1*(elapsedTime/100)} 0) scale(0.5)",
+                    "fillOpacity": "${elapsedTime/600}"
+                }
+            ]
+        },
+        "ft_backgroundVector": {
+            "type": "AVG",
+            "version": "1.2",
+            "height": 100,
+            "width": 100,
+            "scaleTypeWidth": "stretch",
+            "scaleTypeHeight": "stretch",
+            "resources": {
+                "gradients": {
+                    "grayGradient": {
+                        "inputRange": [
+                            0,
+                            1
+                        ],
+                        "colorRange": [
+                            "#34b9e0",
+                            "#0467b8"
+                        ],
+                        "type": "radial",
+                        "units": "boundingBox",
+                        "centerX": 1,
+                        "centerY": 0,
+                        "radius": 2
+                    }
+                }
+            },
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+                    "fill": "@grayGradient",
+                    "fillTransform": "scale(0.5)",
+                    "fillOpacity": "${elapsedTime/600}"
+                }
+            ]
+        }
+    },
+    "commands": {},
+    "layouts": {},
+    "onMount": [
+        {
+            "type": "Sequential",
+            "sequencer": "MountSequencer",
+            "commands": [
+                {
+                    "type": "Alert:SetScreenID",
+                    "notificationId": "${payload.alertDetailsData.notificationId}"
+                }
+            ]
+        }
+    ],
+    "mainTemplate": {
+        "parameters": [
+            "payload"
+        ],
+        "items": [
+            {
+                "type": "Container",
+                "justifyContent": "center",
+                "bind": [
+                    {
+                        "name": "accessibilityTimePeriodBefore",
+                        "value": "${payload.alertDetailsData.period == 'before' ? payload.alertDetailsData.alarmMarkerText : ''}"
+                    },
+                    {
+                        "name": "accessibilityTimePeriodAfter",
+                        "value": "${payload.alertDetailsData.period == 'after' ? payload.alertDetailsData.alarmMarkerText : ''}"
+                    },
+                    {
+                        "name": "accessibilityTime",
+                        "value": "${accessibilityTimePeriodBefore} ${payload.alertDetailsData.alarmTimeText} ${accessibilityTimePeriodAfter}"
+                    }
+                ],
+                "items": [
+                    {
+                        "type": "VectorGraphic",
+                        "source": "backgroundVector",
+                        "display": "${payload.alertDetailsData.isFreetime ? 'invisible' : 'normal'}",
+                        "width": "100%",
+                        "height": "100%",
+                        "scale": "best-fill",
+                        "position": "absolute"
+                    },
+                    {
+                        "type": "VectorGraphic",
+                        "source": "ft_backgroundVector",
+                        "display": "${payload.alertDetailsData.isFreetime ? 'normal' : 'invisible'}",
+                        "width": "100%",
+                        "height": "100%",
+                        "scale": "best-fill",
+                        "position": "absolute"
+                    },
+                    {
+                        "type": "Container",
+                        "id": "alarmTextContainer",
+                        "accessibilityLabel": "${payload.alertDetailsData.alarmDayOfWeek}, ${accessibilityTime}",
+                        "alignItems": "center",
+                        "items": [
+                            {
+                                "type": "Text",
+                                "fontSize": "@xSmallFontSize",
+                                "paddingLeft": "${@viewportProfile != @hubRoundSmall ? @spacing3XLarge : 0}",
+                                "paddingRight": "${@viewportProfile != @hubRoundSmall ? @spacing3XLarge : 0}",
+                                "text": "${payload.alertDetailsData.alarmDayOfWeek}",
+                                "textAlign": "left"
+                            },
+                            {
+                                "type": "Container",
+                                "id": "timeTextContainer",
+                                "paddingLeft": "${@viewportProfile != @hubRoundSmall ? @spacing3XLarge : 0}",
+                                "paddingRight": "${@viewportProfile != @hubRoundSmall ? @spacing3XLarge : 0}",
+                                "direction": "row",
+                                "items": [
+                                    {
+                                        "type": "Text",
+                                        "fontSize": "@smallFontSize",
+                                        "fontWeight": "100",
+                                        "textAlignVertical": "bottom",
+                                        "bottom": 7,
+                                        "paddingBottom": "${@displayUnit * 2}",
+                                        "paddingLeft": "${@displayUnit * 2}",
+                                        "text": "${payload.alertDetailsData.alarmMarkerText}",
+                                        "when": "${payload.alertDetailsData.period == 'before'}"
+                                    },
+                                    {
+                                        "type": "Text",
+                                        "textAlignVertical": "bottom",
+                                        "fontSize": "@xLargeFontSize",
+                                        "text": "<b>${payload.alertDetailsData.alarmTimeText}</b>"
+                                    },
+                                    {
+                                        "type": "Text",
+                                        "fontSize": "@smallFontSize",
+                                        "fontWeight": "100",
+                                        "textAlignVertical": "bottom",
+                                        "bottom": 7,
+                                        "paddingBottom": "${@displayUnit * 2}",
+                                        "paddingLeft": "${@displayUnit * 2}",
+                                        "text": "${payload.alertDetailsData.alarmMarkerText}",
+                                        "when": "${payload.alertDetailsData.period == 'after'}"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "Text",
+                        "id": "alarmCanceledText",
+                        "text": "${payload.alertDetailsData.alarmCanceledText}",
+                        "accessibilityLabel": "${payload.alertDetailsData.alarmCanceledText}",
+                        "fontSize": "@standardFontSize",
+                        "textAlign": "center",
+                        "display": "none",
+                        "paddingLeft": 0
+                    },
+                    {
+                        "type": "Container",
+                        "id": "buttonsContainer",
+                        "direction": "${@viewportProfile != @hubRoundSmall ? 'row' : 'columnReverse'}",
+                        "position": "absolute",
+                        "justifyContent": "${@viewportProfile != @hubRoundSmall ? 'end' : 'center'}",
+                        "bottom": "@spacingSmall",
+                        "right": "${@viewportProfile != @hubRoundSmall ? @spacingSmall : 115}",
+                        "items": [
+                            {
+                                "type": "AlexaButton",
+                                "id": "showAlarms",
+                                "accessibilityLabel": "${payload.accessibilityLabels.listAlarms}",
+                                "opacity": 0,
+                                "buttonText": "​${payload.alertDetailsData.alarmDetailsListString}",
+                                "theme": "light",
+                                "buttonStyle": "ingress",
+                                "onMount": {
+                                    "type": "AnimateItem",
+                                    "duration": 2000,
+                                    "value": {
+                                        "property": "opacity",
+                                        "from": 0,
+                                        "to": 1
+                                    }
+                                },
+                                "primaryAction": {
+                                    "type": "Parallel",
+                                    "commands": [
+                                        {
+                                            "type": "SetValue",
+                                            "componentId": "showAlarms",
+                                            "property": "disabled",
+                                            "value": true
+                                        },
+                                        {
+                                            "type": "Alert:ShowAlarms"
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "type": "AlexaButton",
+                                "id": "cancelAlarm",
+                                "when" : "${payload.alertDetailsData.isNetworkConnected}",
+                                "accessibilityLabel": "${payload.accessibilityLabels.tapToCancel}",
+                                "opacity": 0,
+                                "buttonText": "​${payload.alertDetailsData.cancelAlarmString}",
+                                "onMount": {
+                                    "type": "AnimateItem",
+                                    "duration": 2000,
+                                    "value": {
+                                        "property": "opacity",
+                                        "from": 0,
+                                        "to": 1
+                                    }
+                                },
+                                "primaryAction": [
+                                    {
+                                        "type": "Parallel",
+                                        "commands": [
+                                            {
+                                                "type": "Alert:Cancel",
+                                                "notificationId": "${payload.alertDetailsData.notificationId}"
+                                            },
+                                            {
+                                                "type": "Parallel",
+                                                "commands": [
+                                                    {
+                                                        "type": "AnimateItem",
+                                                        "componentId": "alarmTextContainer",
+                                                        "duration": 500,
+                                                        "value": {
+                                                            "property": "opacity",
+                                                            "from": 1,
+                                                            "to": 0
+                                                        }
+                                                    },
+                                                    {
+                                                        "type": "AnimateItem",
+                                                        "componentId": "buttonsContainer",
+                                                        "duration": 500,
+                                                        "value": {
+                                                            "property": "opacity",
+                                                            "from": 1,
+                                                            "to": 0
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "Parallel",
+                                                "commands": [
+                                                    {
+                                                        "type": "SetValue",
+                                                        "componentId": "alarmTextContainer",
+                                                        "property": "display",
+                                                        "value": "none"
+                                                    },
+                                                    {
+                                                        "type": "SetValue",
+                                                        "componentId": "buttonsContainer",
+                                                        "property": "display",
+                                                        "value": "none"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "Parallel",
+                                                "commands": [
+                                                    {
+                                                        "type": "SetValue",
+                                                        "componentId": "alarmCanceledText",
+                                                        "property": "display",
+                                                        "value": "normal"
+                                                    },
+                                                    {
+                                                        "type": "AnimateItem",
+                                                        "componentId": "alarmCanceledText",
+                                                        "duration": 500,
+                                                        "value": {
+                                                            "property": "opacity",
+                                                            "from": 0,
+                                                            "to": 1
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "Finish",
+                                                "delay": 1000
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

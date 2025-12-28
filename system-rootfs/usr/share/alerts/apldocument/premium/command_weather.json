@@ -1,0 +1,140 @@
+{
+  "commands": [{
+      "type": "Parallel",
+      "commands": [
+          {
+              "type": "SetValue",
+              "componentId": "weatherView",
+              "property": "display",
+              "value": "normal"
+          },
+          {
+              "type": "SetValue",
+              "componentId": "weatherView",
+              "property": "opacity",
+              "value": 0
+          },
+          {
+              "type": "SetValue",
+              "componentId": "weatherIconBox",
+              "property": "display",
+              "value": "normal"
+          },
+          {
+              "type": "SetValue",
+              "when": "${icon_placeholder == 7 || icon_placeholder == 8 || icon_placeholder == 11}",
+              "componentId": "weatherIcon",
+              "property": "iconName",
+              "value": "ic_weather_cloudy"
+          },
+          {
+              "type": "SetValue",
+              "when": "${icon_placeholder == 33}",
+              "componentId": "weatherIcon",
+              "property": "iconName",
+              "value": "ic_weather_clear_night"
+          },
+          {
+              "type": "SetValue",
+              "when": "${icon_placeholder == 15 || icon_placeholder == 16 || icon_placeholder == 17 || icon_placeholder == 41 || icon_placeholder == 42}",
+              "componentId": "weatherIcon",
+              "property": "iconName",
+              "value": "ic_weather_lightning"
+          },
+          {
+              "type": "SetValue",
+              "when": "${icon_placeholder == 3 || icon_placeholder == 4 || icon_placeholder == 6}",
+              "componentId": "weatherIcon",
+              "property": "iconName",
+              "value": "ic_weather_partly_cloudy"
+          },
+          {
+              "type": "SetValue",
+              "when": "${icon_placeholder >= 34 && icon_placeholder <= 38}",
+              "componentId": "weatherIcon",
+              "property": "iconName",
+              "value": "ic_weather_partly_cloudy_night"
+          },
+          {
+              "type": "SetValue",
+              "when": "${icon_placeholder == 13 || icon_placeholder == 14}",
+              "componentId": "weatherIcon",
+              "property": "iconName",
+              "value": "ic_weather_partly_cloudy_rain"
+          },
+          {
+              "type": "SetValue",
+              "when": "${icon_placeholder == 39 || icon_placeholder == 40}",
+              "componentId": "weatherIcon",
+              "property": "iconName",
+              "value": "ic_weather_partly_cloudy_rain_night"
+          },
+          {
+              "type": "SetValue",
+              "when": "${icon_placeholder == 12 || icon_placeholder == 18}",
+              "componentId": "weatherIcon",
+              "property": "iconName",
+              "value": "ic_weather_rainy"
+          },
+          {
+              "type": "SetValue",
+              "when": "${icon_placeholder >= 19 && icon_placeholder <= 26 || icon_placeholder == 29 || icon_placeholder == 31 || icon_placeholder == 43 || icon_placeholder == 44}",
+              "componentId": "weatherIcon",
+              "property": "iconName",
+              "value": "ic_weather_snow"
+          },
+          {
+              "type": "SetValue",
+              "when": "${icon_placeholder == 1 || icon_placeholder == 2 || icon_placeholder == 5 || icon_placeholder == 30}",
+              "componentId": "weatherIcon",
+              "property": "iconName",
+              "value": "ic_weather_sunny"
+          },
+          {
+              "type": "SetValue",
+              "when": "${icon_placeholder == 32}",
+              "componentId": "weatherIcon",
+              "property": "iconName",
+              "value": "ic_weather_wind"
+          },
+          {
+              "type": "SetValue",
+              "componentId": "weatherIcon",
+              "property": "display",
+              "value": "normal"
+          },
+          {
+              "type": "SetValue",
+              "componentId": "temperatureText",
+              "property": "text",
+              "value": "temperature_placeholder"
+          },
+          {
+              "type": "SetValue",
+              "componentId": "temperatureText",
+              "property": "accessibilityLabel",
+              "value": "temperature_placeholder"
+          },
+          {
+              "type": "AnimateItem",
+              "easing": "ease-in-out",
+              "duration": 1000,
+              "componentId": "weatherView",
+              "value": [{
+                      "property": "opacity",
+                      "to": 1
+                  },
+                  {
+                      "property": "transform",
+                      "from": [{
+                          "translateY": 20
+                      }],
+                      "to": [{
+                          "translateY": 0
+                      }]
+                  }
+              ]
+          }
+      ]
+  }]
+}

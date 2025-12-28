@@ -1,0 +1,14 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 45,
+    "gender": "Female",
+    "language_codes": [
+        "pt-BR"
+    ],
+    "language_model_name": "portuguese",
+    "lex_addenda_file_path": "pt_br_vitoria_addenda.lex",
+    "name": "pt_br_vitoria",
+    "visible_name": "Vitória",
+    "ntts_pitch_dsp_min_f0": 150
+}

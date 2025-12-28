@@ -1,0 +1,7 @@
+ACTION=="add", SUBSYSTEM=="misc", KERNEL=="pvr_sync", OWNER="graphic", GROUP="graphic", MODE="0660", TAG+="systemd", ENV{SYSTEMD_WANTS}+="weston@graphic.service", SECLABEL{smack}="*"
+ACTION=="add", SUBSYSTEM=="dma_heap", KERNEL=="mtk_*|system*", OWNER="graphic", GROUP="graphic", MODE="0660", SECLABEL{smack}="*"
+ACTION=="add", SUBSYSTEM=="devfreq", KERNEL=="13000000.gpu", ATTR{governor}="performance"
+ACTION=="add", KERNEL=="mali0", OWNER="graphic", GROUP="graphic", MODE="0660", SECLABEL{smack}="*"
+ACTION=="add", KERNEL=="mtk_mma", GROUP="graphic", MODE="0660", SECLABEL{smack}="*"
+ACTION=="add", KERNEL=="mtk_disp_mgr", OWNER="graphic", GROUP="graphic", SECLABEL{smack}="*"
+

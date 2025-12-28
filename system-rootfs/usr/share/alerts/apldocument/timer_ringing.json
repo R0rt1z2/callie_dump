@@ -1,0 +1,1135 @@
+{
+    "type": "APL",
+    "version": "2023.3",
+    "theme": "dark",
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "version": "1.8.0-eifjcbfcricnvrkrhlgjgenukunicfjckifgllhclecv",
+            "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts.json"
+        }
+    ],
+    "settings": {
+        "Alert": {
+            "isImplicitDismissSupported": true
+        },
+        "supportsResizing": true
+    },
+    "resources": [
+        {
+        "description": "Common dimensions between round and rectangle displays",
+        "dimension": {
+            "displayUnit": "${1vw > 1vh ? 1vh : 1vw}",
+            "top&BottomBar": "20%",
+            "middleBar": "60%",
+            "weatherSeparator": "${@displayUnit * 1}",
+            "midMargin": "${@displayUnit * 1}",
+            "hintFontSize": "${@displayUnit * 5}",
+            "width": "85vw",
+            "timeSpace": "${@displayUnit * 3}",
+            "buttonWidth": "45vw",
+            "buttonHeight": "20vh",
+            "buttonTextSize": "${@displayUnit * 7}",
+            "mainTextWidth": "75vw",
+            "sideMargin": "${@displayUnit * 7}",
+            "weatherLeftPadding": "@sideMargin",
+            "greetingPaddingTop": "0",
+            "greetingTop": "0"
+        },
+        "string": {
+            "dismissIconVector": "M9,19c-0.256,0-0.512-0.098-0.707-0.293l-6-6c-0.391-0.391-0.391-1.023,0-1.414s1.023-0.391,1.414,0L9,16.586L20.293,5.293c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-12,12C9.512,18.902,9.256,19,9,19z"
+        }
+        },
+        {
+        "when": "${@viewportProfile != @hubRoundSmall}",
+        "dimension": {
+            "weather": "${@displayUnit * 18}",
+            "greeting": "${@displayUnit * 32}",
+            "standardFontSize": "${@displayUnit * 12}"
+        }
+        },
+        {
+        "when": "${@viewportProfile == @hubRoundSmall}",
+        "dimension": {
+            "weather": "${@displayUnit * 20}",
+            "greeting": "${@displayUnit * 50}",
+            "greetingPaddingTop": "10vh",
+            "standardFontSize": "${@displayUnit * 10}"
+        }
+        },
+        {
+        "when": "${@viewportProfile == @hubLandscapeSmall}",
+        "dimension": {
+            "buttonWidth": "410px",
+            "buttonHeight": "89px",
+            "buttonTextSize": "36px",
+            "hintFontSize": "35px"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeMedium}",
+        "dimension": {
+            "buttonWidth": "450px",
+            "buttonHeight": "100px",
+            "buttonTextSize": "${@displayUnit * 6}"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeLarge}",
+        "dimension": {
+            "buttonWidth": "560px",
+            "buttonHeight": "120px",
+            "buttonTextSize": "${@displayUnit * 6}"
+        }
+    },
+    {
+        "when": "${1vw < 1vh}",
+        "dimension": {
+            "weatherLeftPadding": "0",
+            "greeting":"30%",
+            "greetingPadding":"100px",
+            "buttonWidth": "80vw",
+            "buttonHeight": "10vh"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeXLarge || @viewportProfile == @hubPortraitMedium}",
+        "dimension": {
+            "buttonWidth": "750px",
+            "buttonHeight": "170px",
+            "buttonTextSize": "64px",
+            "standardFontSize":"128px"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeXSmall}",
+        "dimension": {
+            "mainTextWidth": "320dp",
+            "greeting": "128dp",
+            "greetingTop": "24dp",
+            "buttonContainerWidth": "100%",
+            "buttonContainerHeight": "88dp",
+            "buttonSize": "72dp",
+            "standardFontSize":"40dp",
+            "bottomGradientHeight": "32"
+        }
+    }
+    ],
+    "styles": {
+        "mainText": {
+        "values": [
+            {
+                "fontSize": "@standardFontSize",
+                "color": "white",
+                "fontWeight": "200",
+                "fontFamily": "amazon-ember"
+            }
+        ]
+    },
+        "Light": {
+        "values": [
+            {
+            "fontSize": "@standardFontSize",
+            "color": "white",
+            "fontWeight": "100"
+            }
+        ]
+        },
+        "Bold": {
+        "values": [
+            {
+            "fontSize": "@standardFontSize",
+            "color": "white",
+            "fontWeight": "600"
+            }
+        ]
+        },
+        "XSmallText": {
+        "values": [
+            {
+            "fontSize": "@standardFontSize",
+            "color": "#FFFFFF",
+            "fontWeight": "400",
+            "fontFamily": "amazon-ember"
+            }
+        ]
+        },
+        "Hint": {
+        "values": [
+            {
+            "fontSize": "@hintFontSize",
+            "color": "white",
+            "fontStyle": "italic",
+            "fontFamily": "serif"
+            }
+        ]
+        }
+    },
+    "extensions": [
+        {
+        "name": "Alert",
+        "uri": "aplext:alert:10"
+        }
+    ],
+    "graphics": {
+        "backgroundVector": {
+        "type": "AVG",
+        "version": "1.2",
+        "height": 100,
+        "width": 100,
+        "scaleTypeWidth": "stretch",
+        "scaleTypeHeight": "stretch",
+        "resources": {
+            "gradients": {
+                "greenGradient": {
+                    "inputRange": [
+                        0,
+                        1
+                    ],
+                    "colorRange": [
+                        "#458682",
+                        "#214159"
+                    ],
+                    "type": "radial",
+                    "units": "boundingBox",
+                    "centerX": 1.2,
+                    "centerY": 1.7,
+                    "radius": 2
+                }
+            }
+        },
+        "items": [
+            {
+                "type": "path",
+                "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+                "fill": "@greenGradient",
+                "fillTransform": "scale(0.5)",
+                "fillOpacity": "${elapsedTime/600}"
+            }
+        ]
+    },
+        "black_backgroundVector": {
+        "type": "AVG",
+        "version": "1.2",
+        "height": 100,
+        "width": 100,
+        "scaleTypeWidth": "stretch",
+        "scaleTypeHeight": "stretch",
+        "resources": {
+          "gradients": {
+            "blackGradient": {
+              "colorRange": [
+                "#000000",
+                "#000000"
+              ],
+              "type": "linear",
+              "units": "boundingBox"
+            }
+          }
+        },
+        "items": [
+          {
+            "type": "path",
+            "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+            "fill": "@blackGradient"
+          }
+        ]
+      },
+        "snoozeButtonBackgroundVector": {
+        "type": "AVG",
+        "version": "1.2",
+        "height": 100,
+        "width": 100,
+        "scaleTypeWidth": "stretch",
+        "scaleTypeHeight": "stretch",
+        "resources": {
+            "gradients": {
+            "whiteGradient": {
+                "inputRange": [
+                    0.4,
+                    1
+                ],
+                "x1": 0.5,
+                "y1": 0,
+                "x2": 0.5,
+                "y2": 1,
+                "colorRange": [
+                    "#FFFFFF00",
+                    "#FFFFFF76"
+                ],
+                "type": "linear",
+                "units": "boundingBox"
+            }
+            }
+        },
+        "items": [
+            {
+            "type": "path",
+            "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+            "fill": "@whiteGradient"
+            }
+        ]
+        },
+        "ft_backgroundVector": {
+        "type": "AVG",
+        "version": "1.2",
+        "height": 100,
+        "width": 100,
+        "scaleTypeWidth": "stretch",
+        "scaleTypeHeight": "stretch",
+        "resources": {
+            "gradients": {
+            "grayGradient": {
+                "inputRange": [
+                0,
+                1
+                ],
+                "colorRange": [
+                "#5dd9cc",
+                "#009687"
+                ],
+                "type": "radial",
+                "units": "boundingBox",
+                "centerX": 1,
+                "centerY": 0,
+                "radius": 2
+            }
+            }
+        },
+        "items": [
+            {
+            "type": "path",
+            "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+            "fill": "@grayGradient",
+            "fillTransform": "translate(${-1*(elapsedTime/100)} 0) scale(0.5)",
+            "fillOpacity": "${elapsedTime/600}"
+            }
+        ]
+        },
+        "f_ic_weather_clear_night": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M3.091,16.1c-0.846-0.064-1.408,0.893-0.894,1.571C4.226,20.348,7.528,22,11.241,22C17,22,22,17,22,11.286 c0-4.02-2.478-7.478-5.963-9.186c-0.744-0.364-1.573,0.324-1.381,1.132c0.167,0.703,0.263,1.433,0.276,2.187 c0.101,5.809-4.71,10.606-10.757,10.712C3.81,16.138,3.448,16.127,3.091,16.1z"
+            }
+        ]
+        },
+        "f_ic_weather_cloudy": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M6,14.5c0-2.135,1.521-3.952,3.564-4.386c0.418-0.867,1.054-1.585,1.818-2.119 C10.673,7.383,9.76,7,8.75,7C6.981,7,5.493,8.141,4.941,9.721C3.301,9.83,2,11.182,2,12.85C2,14.59,3.41,16,5.15,16h1.126 C6.108,15.529,6,15.029,6,14.5z"
+            },
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M19,10c-0.247,0-0.486,0.03-0.72,0.073C17.479,8.829,16.089,8,14.5,8c-1.965,0-3.618,1.268-4.232,3.023 C8.445,11.145,7,12.646,7,14.5c0,1.933,1.567,3.5,3.5,3.5H19c2.209,0,4-1.791,4-4C23,11.791,21.209,10,19,10z"
+            }
+        ]
+        },
+        "f_ic_weather_lightning": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M6,11.5c0-2.135,1.521-3.952,3.564-4.386c0.418-0.867,1.054-1.585,1.818-2.119 C10.673,4.383,9.76,4,8.75,4C6.981,4,5.493,5.141,4.941,6.721C3.301,6.83,2,8.182,2,9.85C2,11.59,3.41,13,5.15,13h1.126 C6.108,12.529,6,12.029,6,11.5z"
+            },
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M19.964,16.379l-2.5,4.5C17.334,21.096,17,21.003,17,20.75V17h-1.75c-0.194,0-0.314-0.212-0.214-0.379l2.5-4.5 C17.666,11.904,18,11.997,18,12.25V16h1.75C19.944,16,20.064,16.212,19.964,16.379z M15.75,18H14v-3.75 c0-0.254-0.334-0.346-0.464-0.129l-2.5,4.5C10.936,18.788,11.056,19,11.25,19H13v3.75c0,0.254,0.334,0.346,0.464,0.129l2.5-4.5 C16.064,18.212,15.944,18,15.75,18z M19,7c-0.247,0-0.486,0.03-0.72,0.073C17.479,5.829,16.089,5,14.5,5 c-1.965,0-3.618,1.268-4.232,3.023C8.445,8.145,7,9.646,7,11.5c0,1.933,1.567,3.5,3.5,3.5h1.404l0.758-1.364 c0.31-0.516,0.873-0.742,1.422-0.59C14.632,13.198,15,13.682,15,14.25v0.378l1.662-2.992c0.309-0.516,0.875-0.741,1.422-0.59 C18.632,11.198,19,11.682,19,12.25V15c2.209,0,4-1.791,4-4C23,8.791,21.209,7,19,7z"
+            }
+        ]
+        },
+        "f_ic_weather_partly_cloudy": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M9.5,6C9.223,6,9,5.776,9,5.5v-2C9,3.224,9.223,3,9.5,3S10,3.224,10,3.5v2C10,5.776,9.776,6,9.5,6z M6.941,6.048l-1-1.735 C5.803,4.074,5.497,3.992,5.258,4.13C5.018,4.269,4.936,4.575,5.075,4.814l1,1.735c0.138,0.24,0.444,0.322,0.683,0.183 C6.998,6.594,7.08,6.288,6.941,6.048z M4.561,8.053L2.828,7.051C2.589,6.913,2.283,6.995,2.145,7.235 C2.007,7.474,2.089,7.78,2.328,7.919L4.061,8.92C4.3,9.058,4.606,8.976,4.744,8.737S4.801,8.191,4.561,8.053z M3.5,11h-2 C1.224,11,1,11.224,1,11.5C1,11.776,1.224,12,1.5,12h2C3.776,12,4,11.776,4,11.5C4,11.224,3.776,11,3.5,11z M4.045,14.046 l-1.733,1.001c-0.239,0.138-0.321,0.444-0.183,0.684c0.138,0.24,0.444,0.322,0.683,0.183l1.733-1.001 c0.239-0.138,0.321-0.444,0.183-0.684S4.285,13.907,4.045,14.046z M12.928,6.565l1-1.735c0.138-0.24,0.056-0.546-0.183-0.684 c-0.239-0.138-0.545-0.056-0.683,0.183l-1,1.735c-0.138,0.24-0.056,0.546,0.183,0.684C12.485,6.886,12.79,6.804,12.928,6.565z M1.5,8.5 M3.871,16.919 M9.557,10.103c0.5-1.027,1.315-1.865,2.312-2.414C11.179,7.259,10.372,7,9.5,7C7.015,7,5,9.015,5,11.5 c0,1.072,0.39,2.043,1.016,2.816C6.102,12.242,7.587,10.525,9.557,10.103z"
+            },
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M19,10c-0.247,0-0.486,0.03-0.72,0.073C17.479,8.829,16.089,8,14.5,8c-1.965,0-3.618,1.268-4.232,3.023 C8.445,11.145,7,12.646,7,14.5c0,1.933,1.567,3.5,3.5,3.5H19c2.209,0,4-1.791,4-4C23,11.791,21.209,10,19,10z"
+            }
+        ]
+        },
+        "f_ic_weather_partly_cloudy_night": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M9.564,10.114c0.346-0.719,0.84-1.34,1.433-1.836c-0.012-1.842-1.177-3.507-2.979-4.247 C7.866,3.968,7.691,4.003,7.574,4.12C7.458,4.237,7.422,4.412,7.485,4.565C7.688,5.06,7.844,5.478,7.844,5.968 c0,2.138-1.739,3.877-3.877,3.877c-0.49,0-0.908-0.156-1.403-0.359C2.412,9.422,2.236,9.458,2.12,9.574 c-0.117,0.117-0.152,0.292-0.089,0.445c0.738,1.797,2.397,2.96,4.233,2.978C6.783,11.555,8.024,10.441,9.564,10.114z"
+            },
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M19,10c-0.247,0-0.486,0.03-0.72,0.073C17.479,8.829,16.089,8,14.5,8c-1.965,0-3.618,1.268-4.232,3.023 C8.445,11.145,7,12.646,7,14.5c0,1.933,1.567,3.5,3.5,3.5H19c2.209,0,4-1.791,4-4C23,11.791,21.209,10,19,10z"
+            }
+        ]
+        },
+        "f_ic_weather_partly_cloudy_rain": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M6.854,19.854l2-2c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-2,2 c-0.195,0.195-0.195,0.512,0,0.707C6.244,19.951,6.372,20,6.5,20S6.756,19.951,6.854,19.854z M7.854,22.854l5-5 c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-5,5c-0.195,0.195-0.195,0.512,0,0.707C7.244,22.951,7.372,23,7.5,23 S7.756,22.951,7.854,22.854z M12.854,21.854l4-4c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-4,4 c-0.195,0.195-0.195,0.512,0,0.707C12.244,21.951,12.372,22,12.5,22S12.756,21.951,12.854,21.854z M17.854,20.854l3-3 c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-3,3c-0.195,0.195-0.195,0.512,0,0.707C17.244,20.951,17.372,21,17.5,21 S17.756,20.951,17.854,20.854z M9.5,4C9.224,4,9,3.776,9,3.5v-2C9,1.224,9.224,1,9.5,1S10,1.224,10,1.5v2C10,3.776,9.776,4,9.5,4z M6.941,4.048l-1-1.735C5.803,2.074,5.497,1.992,5.258,2.13C5.018,2.269,4.936,2.575,5.075,2.814l1,1.735 c0.138,0.24,0.444,0.322,0.683,0.183C6.998,4.594,7.08,4.288,6.941,4.048z M4.561,6.053L2.828,5.051 C2.589,4.913,2.283,4.995,2.145,5.235C2.007,5.474,2.089,5.78,2.328,5.919L4.061,6.92C4.3,7.058,4.606,6.976,4.744,6.737 C4.883,6.497,4.801,6.191,4.561,6.053z M3.5,9h-2C1.224,9,1,9.224,1,9.5C1,9.776,1.224,10,1.5,10h2C3.776,10,4,9.776,4,9.5 C4,9.224,3.776,9,3.5,9z M4.045,12.046l-1.733,1.001c-0.239,0.138-0.321,0.444-0.183,0.684c0.138,0.24,0.444,0.322,0.683,0.183 l1.733-1.001c0.239-0.138,0.321-0.444,0.183-0.684S4.285,11.907,4.045,12.046z M12.928,4.565l1-1.735 c0.138-0.24,0.056-0.546-0.183-0.684s-0.545-0.056-0.683,0.183l-1,1.735c-0.138,0.24-0.056,0.546,0.183,0.684 C12.485,4.886,12.79,4.804,12.928,4.565z M9.564,8.114c0.504-1.046,1.324-1.879,2.309-2.423C11.183,5.26,10.374,5,9.5,5 C7.015,5,5,7.015,5,9.5c0,1.072,0.39,2.043,1.016,2.816C6.102,10.263,7.581,8.536,9.564,8.114z"
+            },
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M19,8c-0.247,0-0.486,0.03-0.72,0.073C17.479,6.829,16.089,6,14.5,6c-1.965,0-3.618,1.268-4.232,3.023 C8.445,9.145,7,10.646,7,12.5c0,1.933,1.567,3.5,3.5,3.5H19c2.209,0,4-1.791,4-4C23,9.791,21.209,8,19,8z"
+            }
+        ]
+        },
+        "f_ic_weather_partly_cloudy_rain_night": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M19,8c-0.247,0-0.486,0.03-0.72,0.073C17.479,6.829,16.089,6,14.5,6c-1.965,0-3.618,1.268-4.232,3.023 C8.445,9.145,7,10.646,7,12.5c0,1.933,1.567,3.5,3.5,3.5H19c2.209,0,4-1.791,4-4C23,9.791,21.209,8,19,8z"
+            },
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M6.264,10.997c-1.836-0.018-3.495-1.181-4.233-2.978C1.968,7.866,2.003,7.691,2.12,7.574 c0.117-0.117,0.292-0.152,0.445-0.089C3.06,7.689,3.478,7.844,3.968,7.844c2.138,0,3.877-1.739,3.877-3.877 c0-0.49-0.156-0.908-0.359-1.403C7.422,2.412,7.458,2.237,7.574,2.12c0.117-0.117,0.292-0.152,0.445-0.089 c1.802,0.74,2.967,2.405,2.979,4.247c-0.594,0.496-1.087,1.117-1.433,1.836C8.024,8.441,6.783,9.555,6.264,10.997z M6.854,19.854 l2-2c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-2,2c-0.195,0.195-0.195,0.512,0,0.707C6.244,19.951,6.372,20,6.5,20 S6.756,19.951,6.854,19.854z M7.854,22.854l5-5c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-5,5 c-0.195,0.195-0.195,0.512,0,0.707C7.244,22.951,7.372,23,7.5,23S7.756,22.951,7.854,22.854z M12.854,21.854l4-4 c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-4,4c-0.195,0.195-0.195,0.512,0,0.707C12.244,21.951,12.372,22,12.5,22 S12.756,21.951,12.854,21.854z M17.854,20.854l3-3c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-3,3 c-0.195,0.195-0.195,0.512,0,0.707C17.244,20.951,17.372,21,17.5,21S17.756,20.951,17.854,20.854z"
+            }
+        ]
+        },
+        "f_ic_weather_rainy": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M3.854,17.854l2-2c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-2,2 c-0.195,0.195-0.195,0.512,0,0.707C3.244,17.951,3.372,18,3.5,18S3.756,17.951,3.854,17.854z M4.854,20.854l5-5 c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-5,5c-0.195,0.195-0.195,0.512,0,0.707C4.244,20.951,4.372,21,4.5,21 S4.756,20.951,4.854,20.854z M9.854,19.854l4-4c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-4,4 c-0.195,0.195-0.195,0.512,0,0.707C9.244,19.951,9.372,20,9.5,20S9.756,19.951,9.854,19.854z M14.854,18.854l3-3 c0.195-0.195,0.195-0.512,0-0.707s-0.512-0.195-0.707,0l-3,3c-0.195,0.195-0.195,0.512,0,0.707C14.244,18.951,14.372,19,14.5,19 S14.756,18.951,14.854,18.854z"
+            },
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M16,6c-0.247,0-0.486,0.03-0.72,0.073C14.479,4.829,13.089,4,11.5,4C9.535,4,7.882,5.268,7.268,7.023 C5.445,7.145,4,8.646,4,10.5C4,12.433,5.567,14,7.5,14H16c2.209,0,4-1.791,4-4C20,7.791,18.209,6,16,6z"
+            }
+        ]
+        },
+        "f_ic_weather_snow": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M21.16,16.134l-1.373-0.793l0.4-0.107c0.267-0.071,0.479-0.244,0.607-0.466c0.128-0.222,0.171-0.492,0.1-0.759 c-0.143-0.534-0.691-0.85-1.225-0.707l-2.332,0.625L14,12l3.338-1.927l2.332,0.625c0.534,0.143,1.082-0.173,1.225-0.707 c0.071-0.267,0.028-0.537-0.1-0.759c-0.128-0.222-0.34-0.394-0.607-0.466l-0.4-0.107l1.373-0.793 c0.478-0.276,0.642-0.888,0.366-1.366s-0.888-0.642-1.366-0.366l-1.373,0.793l0.107-0.4c0.143-0.534-0.173-1.082-0.707-1.225 c-0.534-0.143-1.082,0.173-1.225,0.707l-0.625,2.332L13,10.268V6.414l1.707-1.707c0.391-0.391,0.391-1.023,0-1.414 s-1.023-0.391-1.414,0L13,3.586V2c0-0.552-0.448-1-1-1s-1,0.448-1,1v1.586l-0.293-0.293c-0.391-0.391-1.023-0.391-1.414,0 s-0.391,1.023,0,1.414L11,6.414v3.854L7.662,8.341L7.038,6.009c-0.143-0.534-0.691-0.85-1.225-0.707 c-0.534,0.143-0.85,0.691-0.707,1.225l0.107,0.4L3.84,6.134C3.362,5.858,2.75,6.022,2.474,6.5S2.362,7.59,2.84,7.866l1.373,0.793 l-0.4,0.107c-0.534,0.143-0.85,0.691-0.707,1.225c0.143,0.534,0.691,0.85,1.225,0.707l2.332-0.625L10,12l-3.338,1.927l-2.332-0.625 c-0.534-0.143-1.082,0.173-1.225,0.707c-0.143,0.534,0.173,1.082,0.707,1.225l0.4,0.107L2.84,16.134 C2.362,16.41,2.198,17.022,2.474,17.5s0.888,0.642,1.366,0.366l1.373-0.793l-0.107,0.4c-0.143,0.534,0.173,1.082,0.707,1.225 c0.534,0.143,1.082-0.173,1.225-0.707l0.625-2.332L11,13.732v3.854l-1.707,1.707c-0.391,0.391-0.391,1.023,0,1.414 s1.023,0.391,1.414,0L11,20.414V22c0,0.552,0.448,1,1,1s1-0.448,1-1v-1.586l0.293,0.293C13.488,20.902,13.744,21,14,21 s0.512-0.098,0.707-0.293c0.391-0.391,0.391-1.023,0-1.414L13,17.586v-3.854l3.338,1.927l0.625,2.332 c0.143,0.534,0.691,0.85,1.225,0.707c0.534-0.143,0.85-0.691,0.707-1.225l-0.107-0.4l1.373,0.793 c0.478,0.276,1.09,0.112,1.366-0.366S21.638,16.41,21.16,16.134z"
+            }
+        ]
+        },
+        "f_ic_weather_sunny": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M 12 6 C 15.313708499 6 18 8.68629150102 18 12 C 18 15.313708499 15.313708499 18 12 18 C 8.68629150102 18 6 15.313708499 6 12 C 6 8.68629150102 8.68629150102 6 12 6 Z"
+            },
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "fillOpacity": 0.5,
+            "strokeOpacity": 0.5,
+            "strokeWidth": 1,
+            "pathData": "M14.815,23c-0.218,0-0.418-0.146-0.478-0.366l-0.768-2.865c-0.07-0.265,0.086-0.535,0.35-0.606 c0.267-0.065,0.535,0.087,0.606,0.35l0.768,2.865c0.07,0.265-0.086,0.535-0.35,0.606C14.9,22.994,14.857,23,14.815,23z M10.081,4.837c0.264-0.07,0.42-0.342,0.35-0.605L9.662,1.367c-0.071-0.264-0.34-0.42-0.605-0.35 c-0.264,0.07-0.42,0.342-0.35,0.605l0.768,2.865c0.059,0.221,0.259,0.366,0.477,0.366C9.995,4.854,10.038,4.849,10.081,4.837z M20.04,20.04c0.193-0.193,0.193-0.506,0-0.699l-2.097-2.097c-0.193-0.193-0.506-0.193-0.699,0c-0.193,0.193-0.193,0.506,0,0.699 l2.097,2.097c0.097,0.097,0.223,0.145,0.35,0.145S19.944,20.137,20.04,20.04z M6.757,6.757c0.193-0.193,0.193-0.506,0-0.699 L4.659,3.96c-0.193-0.193-0.506-0.193-0.699,0c-0.193,0.193-0.193,0.506,0,0.699l2.098,2.098c0.097,0.097,0.223,0.145,0.35,0.145 C6.534,6.901,6.66,6.853,6.757,6.757z M22.983,14.943c0.07-0.265-0.086-0.535-0.35-0.606l-2.865-0.768 c-0.265-0.064-0.534,0.087-0.606,0.35c-0.07,0.265,0.086,0.535,0.35,0.606l2.865,0.768c0.043,0.011,0.086,0.016,0.128,0.016 C22.723,15.309,22.923,15.163,22.983,14.943z M4.837,10.081c0.071-0.264-0.086-0.535-0.35-0.605L1.623,8.707 C1.36,8.638,1.088,8.793,1.017,9.057c-0.071,0.264,0.086,0.535,0.35,0.605l2.865,0.768c0.043,0.012,0.086,0.017,0.128,0.017 C4.578,10.447,4.778,10.302,4.837,10.081z M19.769,10.431l2.865-0.768c0.264-0.07,0.42-0.342,0.35-0.605 c-0.071-0.264-0.339-0.42-0.606-0.35l-2.865,0.768c-0.264,0.07-0.42,0.342-0.35,0.605c0.06,0.221,0.26,0.366,0.478,0.366 C19.683,10.447,19.725,10.442,19.769,10.431z M1.623,15.293l2.865-0.768c0.264-0.071,0.42-0.342,0.35-0.606 c-0.07-0.263-0.341-0.413-0.605-0.35l-2.865,0.768c-0.264,0.071-0.42,0.342-0.35,0.606c0.059,0.22,0.259,0.366,0.477,0.366 C1.537,15.309,1.58,15.303,1.623,15.293z M17.943,6.757l2.097-2.098c0.193-0.193,0.193-0.506,0-0.699 c-0.193-0.193-0.506-0.193-0.699,0l-2.097,2.098c-0.193,0.193-0.193,0.506,0,0.699c0.097,0.097,0.223,0.145,0.35,0.145 C17.72,6.901,17.846,6.853,17.943,6.757z M4.659,20.04l2.098-2.097c0.193-0.193,0.193-0.506,0-0.699 c-0.193-0.193-0.506-0.193-0.699,0L3.96,19.341c-0.193,0.193-0.193,0.506,0,0.699c0.097,0.097,0.223,0.145,0.35,0.145 C4.436,20.185,4.562,20.137,4.659,20.04z M14.525,4.488l0.768-2.865c0.07-0.264-0.086-0.535-0.35-0.605 c-0.265-0.07-0.535,0.086-0.606,0.35l-0.768,2.865c-0.07,0.264,0.086,0.535,0.35,0.605c0.043,0.012,0.086,0.017,0.128,0.017 C14.265,4.854,14.465,4.709,14.525,4.488z M9.662,22.634l0.768-2.865c0.071-0.265-0.086-0.535-0.35-0.606 c-0.264-0.064-0.534,0.087-0.605,0.35l-0.768,2.865c-0.071,0.265,0.086,0.535,0.35,0.606C9.1,22.994,9.143,23,9.185,23 C9.404,23,9.603,22.854,9.662,22.634z"
+            }
+        ]
+        },
+        "f_ic_weather_wind": {
+        "type": "AVG",
+        "version": "1.0",
+        "width": 24,
+        "height": 24,
+        "items": [
+            {
+            "type": "path",
+            "fill": "#FFFFFF",
+            "pathData": "M18.616,14H5c-0.552,0-1-0.448-1-1s0.448-1,1-1h13.616c0.73,0,1.412-0.329,1.869-0.902 c0.424-0.531,0.578-1.176,0.433-1.815c-0.266-1.092-1.139-1.955-2.186-2.197c-0.942-0.218-1.863-0.019-2.597,0.564 C15.414,8.223,15,9.08,15,10c0,0.552-0.448,1-1,1s-1-0.448-1-1c0-1.534,0.689-2.961,1.892-3.917 c1.203-0.956,2.767-1.301,4.293-0.946c1.792,0.416,3.229,1.837,3.665,3.62c0.298,1.308-0.001,2.586-0.8,3.588 C21.209,13.397,19.958,14,18.616,14z M16.884,21.931c1.535-0.29,2.793-1.569,3.069-3.174c0.142-0.91-0.129-1.843-0.742-2.559 C18.559,15.437,17.611,15,16.609,15H8c-0.552,0-1,0.448-1,1s0.448,1,1,1h8.609c0.41,0,0.815,0.187,1.082,0.499 c0.137,0.16,0.355,0.496,0.28,0.982c-0.127,0.736-0.726,1.347-1.458,1.484c-1.083,0.206-1.897-0.482-2.143-1.265 c-0.166-0.527-0.729-0.818-1.254-0.654c-0.527,0.166-0.82,0.727-0.654,1.254c0.512,1.629,2.029,2.699,3.695,2.699 C16.397,21.999,16.641,21.976,16.884,21.931z M11.352,9.896c0.534-0.656,0.744-1.496,0.564-2.357 c-0.271-1.208-1.225-2.17-2.43-2.449C8.141,4.777,6.77,5.305,5.999,6.436c-0.311,0.456-0.193,1.079,0.263,1.39 c0.456,0.312,1.079,0.193,1.39-0.263C7.892,7.21,8.383,6.886,9.036,7.038C9.482,7.141,9.865,7.527,9.97,7.999 c0.058,0.281-0.06,0.5-0.169,0.634C9.614,8.863,9.326,9,9.031,9H2c-0.552,0-1,0.448-1,1s0.448,1,1,1h7.031 C9.921,11,10.789,10.587,11.352,9.896z"
+            }
+        ]
+        },
+        "bottom_gradient": {
+        "type": "AVG",
+        "version": "1.2",
+        "width": "${viewport.width}",
+        "height": "@bottomGradientHeight",
+        "items": [
+          {
+            "type": "path",
+            "pathData": "M0 0h${width}v${height}H0z",
+            "fill": {
+              "type": "linear",
+              "colorRange": [
+                "rgba(0,0,0,0)",
+                "rgba(0,0,0,1)"
+              ],
+              "x1": 160,
+              "x2": 160,
+              "y1": 0,
+              "y2": 31,
+              "inputRange": [
+                0,
+                1
+              ],
+              "units": "userSpace"
+            }
+          }
+        ]
+      }
+    },
+    "layouts": {
+        "mainText": {
+        "description": "Layout for timer label",
+        "parameters": [
+            "timerLabel"
+        ],
+        "items": [
+            {
+                "type": "Container",
+                "height": "@greeting",
+                "alignItems": "center",
+                "paddingTop": "@greetingPaddingTop",
+                "top": "@greetingTop",
+                "paddingBottom": "",
+                "justifyContent": "center",
+                "items": [
+                    {
+                        "type": "Container",
+                        "alignItems": "center",
+                        "width":"${@viewportProfile == @hubRoundSmall ? '70vw' : '100vw'}",
+                        "items": [
+                            {
+                                "type": "Container",
+                                "items": [
+                                    {
+                                        "type": "Text",
+                                        "text": "${timerLabel}",
+                                        "accessibilityLabel": "${timerLabel}",
+                                        "style": "${@viewportProfile == @hubLandscapeXSmall ? 'XSmallText' : 'mainText'}",
+                                        "wrap": "wrap",
+                                        "maxLines": 2,
+                                        "width": "@mainTextWidth",
+                                        "textAlign": "center"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+    },
+    "onMount": [{
+        "type": "Sequential",
+        "sequencer": "MountSequencer",
+        "commands": [
+        {
+            "type": "Alert:SetScreenID",
+            "notificationId": "${payload.timerRingingData.notificationId}"
+        }
+        ]
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeXSmall}",
+        "type": "Parallel",
+        "sequencer": "EntryAnimationSequencer",
+        "commands": [
+            {
+                "type": "AnimateItem",
+                "description": "Entry animation for buttons to creep from the bottom of the screen",
+                "sequencer": "EntryCTATransformSequencer",
+                "easing": "cubic-bezier(0.42, 0.00, 0.06, 0.99)",
+                "componentId": "callToActionButtonBar",
+                "duration": 666,
+                "value": [
+                    {
+                        "property": "transform",
+                        "from": [
+                            {
+                                "translateY": 170
+                            }
+                        ],
+                        "to": [
+                            {
+                                "translateY": 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "AnimateItem",
+                "description": "Fade in entry animation for the timer label text",
+                "sequencer": "EntryTimerLabelTextSequencer",
+                "easing": "cubic-bezier(0.24, 0.77, 0.92, 0.5)",
+                "componentId": "timerLabelText",
+                "duration": 150,
+                "value": [
+                    {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                    },
+                    {
+                        "property": "transform",
+                        "from": [
+                            {
+                                "scale": "104%"
+                            }
+                        ],
+                        "to": [
+                            {
+                                "scale": "100%"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "AnimateItem",
+                "description": "Entry animation for the scrim/gradient",
+                "sequencer": "EntryBottomGradientSequencer",
+                "componentId": "bottomGradient",
+                "duration": 133,
+                "value": [
+                    {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                    }
+                ]
+            },
+            {
+                "type": "AnimateItem",
+                "description": "Entry animation for buttons to fade-in from the bottom of the screen. The buttons fade in after the transform animation",
+                "sequencer": "EntryCTAOpacitySequencer",
+                "componentId": "callToActionButtonBar",
+                "delay": 166,
+                "duration": 150,
+                "value": [
+                    {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                    }
+                ]
+            },
+            {
+                "type": "AnimateItem",
+                "description": "Exit animation for the scrim/gradient",
+                "sequencer": "ExitBottomGradientSequencer",
+                "componentId": "bottomGradient",
+                "delay": 666,
+                "duration": 333,
+                "value": [
+                    {
+                        "property": "opacity",
+                        "from": 1,
+                        "to": 0
+                    }
+                ]
+            }
+        ]
+    }
+    ],
+    "mainTemplate": {
+        "parameters": [
+        "payload"
+        ],
+        "items": [
+        {
+            "type": "Container",
+            "position": "absolute",
+            "height": "100vh",
+            "width": "100vw",
+            "item": [
+            {
+                "type": "Container",
+                "height": "100vh",
+                "items": [
+                {
+                    "type": "VectorGraphic",
+                    "source": "backgroundVector",
+                    "display": "${payload.timerRingingData.isFreetime ? 'invisible' : 'normal'}",
+                    "width": "100%",
+                    "height": "100%",
+                    "scale": "best-fill",
+                    "position": "absolute",
+                    "id": "regular_background"
+                },
+                {
+                    "type": "VectorGraphic",
+                    "source": "ft_backgroundVector",
+                    "display": "${payload.timerRingingData.isFreetime ? 'normal' : 'invisible'}",
+                    "width": "100%",
+                    "height": "100%",
+                    "scale": "best-fill",
+                    "position": "absolute"
+                },
+                {
+                    "type": "VectorGraphic",
+                    "source": "sunrise_backgroundVector",
+                    "display": "${payload.timerRingingData.useSunrise ? 'normal' : 'invisible'}",
+                    "width": "100%",
+                    "height": "100%",
+                    "scale": "best-fill",
+                    "position": "absolute"
+                },
+                {
+                    "type": "VectorGraphic",
+                    "source": "black_backgroundVector",
+                    "display": "${@viewportProfile == @hubLandscapeXSmall ? 'normal' : 'invisible'}",
+                    "width": "100%",
+                    "height": "100%",
+                    "scale": "best-fill",
+                    "position": "absolute"
+                },
+                {
+                    "type": "Container",
+                    "id": "mainView",
+                    "height": "${(@viewportProfile == @hubRoundSmall || @viewportProfile == @hubLandscapeXSmall) ? '100vh' : '85vh'}",
+                    "justifyContent": "${@viewportProfile == @hubLandscapeXSmall ? 'start': 'center'}",
+                    "opacity": 1,
+                    "items": [
+                    {
+                        "type": "Container",
+                        "id": "weatherView",
+                        "direction": "row",
+                        "display": "invisible",
+                        "when": "${@viewportProfile != @hubRoundSmall  && @viewportProfile != @hubLandscapeXSmall}",
+                        "justifyContent": "${@viewportOrientation == @viewportOrientationLandscape ? 'start' : 'center'}",
+                        "alignItems": "center",
+                        "paddingBottom": "@midMargin",
+                        "paddingLeft": "@weatherLeftPadding",
+                        "paddingTop": "@weatherTopPadding",
+                        "items": [
+                        {
+                            "type": "Container",
+                            "id": "weatherIconBox",
+                            "height": "@weather",
+                            "width": "@weather",
+                            "display": "invisible",
+                            "items": [
+                            {
+                                "type": "VectorGraphic",
+                                "id": "icon_cloudy",
+                                "scale": "best-fit",
+                                "display": "none",
+                                "height": "@weather",
+                                "width": "@weather",
+                                "paddingRight": "@weatherSeparator",
+                                "source": "f_ic_weather_cloudy"
+                            },
+                            {
+                                "type": "VectorGraphic",
+                                "id": "icon_clearNight",
+                                "scale": "best-fit",
+                                "display": "none",
+                                "height": "@weather",
+                                "width": "@weather",
+                                "paddingRight": "@weatherSeparator",
+                                "source": "f_ic_weather_clear_night"
+                            },
+                            {
+                                "type": "VectorGraphic",
+                                "id": "icon_lightning",
+                                "scale": "best-fit",
+                                "display": "none",
+                                "height": "@weather",
+                                "width": "@weather",
+                                "paddingRight": "@weatherSeparator",
+                                "source": "f_ic_weather_lightning"
+                            },
+                            {
+                                "type": "VectorGraphic",
+                                "id": "icon_partlyCloudy",
+                                "scale": "best-fit",
+                                "display": "none",
+                                "height": "@weather",
+                                "width": "@weather",
+                                "paddingRight": "@weatherSeparator",
+                                "source": "f_ic_weather_partly_cloudy"
+                            },
+                            {
+                                "type": "VectorGraphic",
+                                "id": "icon_partlyCloudyNight",
+                                "scale": "best-fit",
+                                "display": "none",
+                                "height": "@weather",
+                                "width": "@weather",
+                                "paddingRight": "@weatherSeparator",
+                                "source": "f_ic_weather_partly_cloudy_night"
+                            },
+                            {
+                                "type": "VectorGraphic",
+                                "id": "icon_partlyCloudyRain",
+                                "scale": "best-fit",
+                                "display": "none",
+                                "height": "@weather",
+                                "width": "@weather",
+                                "paddingRight": "@weatherSeparator",
+                                "source": "f_ic_weather_partly_cloudy_rain"
+                            },
+                            {
+                                "type": "VectorGraphic",
+                                "id": "icon_partlyCloudyRainNight",
+                                "scale": "best-fit",
+                                "display": "none",
+                                "height": "@weather",
+                                "width": "@weather",
+                                "paddingRight": "@weatherSeparator",
+                                "source": "f_ic_weather_partly_cloudy_rain_night"
+                            },
+                            {
+                                "type": "VectorGraphic",
+                                "id": "icon_rainy",
+                                "scale": "best-fit",
+                                "display": "none",
+                                "height": "@weather",
+                                "width": "@weather",
+                                "paddingRight": "@weatherSeparator",
+                                "source": "f_ic_weather_rainy"
+                            },
+                            {
+                                "type": "VectorGraphic",
+                                "id": "icon_snow",
+                                "scale": "best-fit",
+                                "display": "none",
+                                "height": "@weather",
+                                "width": "@weather",
+                                "paddingRight": "@weatherSeparator",
+                                "source": "f_ic_weather_snow"
+                            },
+                            {
+                                "type": "VectorGraphic",
+                                "id": "icon_sunny",
+                                "scale": "best-fit",
+                                "display": "none",
+                                "height": "@weather",
+                                "width": "@weather",
+                                "paddingRight": "@weatherSeparator",
+                                "source": "f_ic_weather_sunny"
+                            },
+                            {
+                                "type": "VectorGraphic",
+                                "id": "icon_wind",
+                                "scale": "best-fit",
+                                "display": "none",
+                                "height": "@weather",
+                                "width": "@weather",
+                                "paddingRight": "@weatherSeparator",
+                                "source": "f_ic_weather_wind"
+                            }
+                            ]
+                        },
+                        {
+                            "type": "Text",
+                            "id": "temperatureText",
+                            "text": "",
+                            "accessibilityLabel": "",
+                            "style": "Bold"
+                        }
+                        ]
+                    },
+                    {
+                        "type": "mainText",
+                        "id": "timerLabelText",
+                        "timerLabel": "${payload.timerRingingData.timerLabel}"
+                    },
+                    {
+                        "type": "Container",
+                        "top": "3vh",
+                        "when":"${@viewportProfile != @hubRoundSmall && @viewportProfile != @hubLandscapeXSmall}",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "direction": "${@viewportOrientation == @viewportOrientationLandscape ? 'row' : 'column'}",
+                        "items": [
+                        {
+                            "when":"${payload.timerPreRingingData.isSnoozeSupported}",
+                            "onPress": {
+                                "type": "snoozeTimer"
+                            },
+                            "item": {
+                                "borderRadius": 100,
+                                "backgroundColor": "",
+                                "borderWidth": "1px",
+                                "borderColor": "#FAFAFA",
+                                "item": {
+                                    "textAlign": "center",
+                                    "textAlignVertical": "center",
+                                    "text": "${payload.timerRingingData.snooze}",
+                                    "fontStyle": "italic",
+                                    "fontFamily": "@fontFamilyRomanSerif",
+                                    "fontSize": "@buttonTextSize",
+                                    "type": "Text",
+                                    "width": "100%",
+                                    "height": "100%"
+                                },
+                                "type": "Frame",
+                                "width": "@buttonWidth",
+                                "height": "@buttonHeight"
+                            },
+                            "type": "TouchWrapper",
+                            "accessibilityLabel": "${payload.accessibilityLabels.tapToAddFiveMinutes}"
+                        },
+                        {
+                            "onPress": {
+                                "type": "dismissTimer"
+                            },
+                            "item": {
+                                "borderRadius": 100,
+                                "marginLeft": "100px",
+                                "backgroundColor": "#ffffff51",
+                                "borderWidth": "1px",
+                                "borderColor": "#ffffff51",
+                                "item": {
+                                    "textAlign": "center",
+                                    "textAlignVertical": "center",
+                                    "text": "${payload.timerRingingData.dismiss}",
+                                    "fontStyle": "italic",
+                                    "fontFamily": "@fontFamilyRomanSerif",
+                                    "fontSize": "@buttonTextSize",
+                                    "type": "Text",
+                                    "width": "100%",
+                                    "height": "100%"
+                                },
+                                "type": "Frame",
+                                "width": "@buttonWidth",
+                                "height": "@buttonHeight"
+                            },
+                            "type": "TouchWrapper",
+                            "accessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}",
+                            "spacing": "3vw"
+                        }
+                    ]
+                    },
+                    {
+                        "type": "Container",
+                        "when":"${@viewportProfile == @hubRoundSmall}",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "direction": "column",
+                        "height": "50vh",
+                        "items": [
+                        {
+                            "type": "VectorGraphic",
+                            "source": "snoozeButtonBackgroundVector",
+                            "width": "100%",
+                            "height": "50%",
+                            "scale": "best-fill",
+                            "position": "absolute",
+                            "top":0
+                        },
+                        {
+                            "onPress": {
+                                "type": "snoozeTimer"
+                            },
+                            "height": "50%",
+                            "item": {
+                                "item": {
+                                    "textAlign": "center",
+                                    "textAlignVertical": "center",
+                                    "text": "${payload.timerRingingData.snooze}",
+                                    "fontStyle": "italic",
+                                    "fontFamily": "@fontFamilyRomanSerif",
+                                    "type": "Text",
+                                    "width": "100%",
+                                    "height": "100%",
+                                    "display":"${payload.timerPreRingingData.isSnoozeSupported ? 'normal' : 'invisible'}"
+                                },
+                                "type": "Frame",
+                                "width": "100vw",
+                                "height": "100%"
+                            },
+                            "type": "TouchWrapper",
+                            "accessibilityLabel": "${payload.accessibilityLabels.tapToAddFiveMinutes}"
+                        },
+                        {
+                            "onPress": {
+                                "type": "dismissTimer"
+                            },
+                            "height": "50%",
+                            "item": {
+                                "backgroundColor": "",
+                                "item": {
+                                    "textAlign": "center",
+                                    "textAlignVertical": "start",
+                                    "paddingTop": "25",
+                                    "text": "${payload.timerRingingData.dismiss}",
+                                    "fontStyle": "italic",
+                                    "fontFamily": "@fontFamilyRomanSerif",
+                                    "type": "Text",
+                                    "width": "100%",
+                                    "height": "100%"
+                                },
+                                "type": "Frame",
+                                "width": "100vw",
+                                "height": "100%"
+                            },
+                            "type": "TouchWrapper",
+                            "accessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}"
+                        }
+                    ]
+                    },
+                    {
+                      "type": "Container",
+                      "when": "${@viewportProfile == @hubLandscapeXSmall}",
+                      "id": "callToActionButtonBar",
+                      "alignItems": "center",
+                      "width": "@buttonContainerWidth",
+                      "height": "@buttonContainerHeight",
+                      "position": "absolute",
+                      "bottom": 0,
+                      "items": [
+                        {
+                            "type": "AlexaIconButton",
+                            "id": "icon_cancel",
+                            "vectorSource": "@dismissIconVector",
+                            "buttonSize": "@buttonSize",
+                            "buttonStyle": "contained",
+                            "primaryAction": {
+                            "type": "dismissTimer"
+                            },
+                            "accessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}"
+                        }
+                      ]
+                    }
+                    ]
+                },
+                {
+                    "when": "${@viewportProfile != @hubRoundSmall && @viewportProfile != @hubLandscapeXSmall}",
+                    "type": "Container",
+                    "height": "13%",
+                    "paddingLeft": "@sideMargin",
+                    "paddingRight": "@sideMargin",
+                    "direction": "row",
+                    "top": "3vh",
+                    "justifyContent": "spaceBetween",
+                    "items": [
+                    {
+                        "type": "Container",
+                        "height": "100%",
+                        "width": "75%",
+                        "justifyContent": "end",
+                        "display": "normal",
+                        "items": [
+                        {
+                            "type": "Text",
+                            "id": "mainViewHint",
+                            "text": "",
+                            "style": "Hint",
+                            "display": "invisible",
+                            "paddingBottom": "${@displayUnit * 5}"
+                        }
+                        ]
+                    }
+                    ]
+                },
+                {
+                    "when": "${@viewportProfile == @hubLandscapeXSmall}",
+                    "type": "VectorGraphic",
+                    "id": "bottomGradient",
+                    "source": "bottom_gradient",
+                    "position": "absolute",
+                    "bottom": 0,
+                    "scale": "fill"
+                }
+                ]
+            }
+            ]
+        }
+        ]
+    },
+    "commands": {
+        "dismissTimer": {
+        "command": {
+            "type": "Parallel",
+            "commands": [
+            {
+                "type": "Alert:Dismiss",
+                "notificationId": "${payload.timerRingingData.notificationId}"
+            }
+            ]
+        }
+        },
+        "snoozeTimer": {
+        "when":"${payload.timerPreRingingData.isSnoozeSupported}",
+        "command": {
+            "type": "Sequential",
+            "commands": [
+            {
+                "type": "Alert:Snooze",
+                "notificationId": "${payload.timerRingingData.notificationId}"
+            }
+            ]
+        }
+        }
+
+    }
+}

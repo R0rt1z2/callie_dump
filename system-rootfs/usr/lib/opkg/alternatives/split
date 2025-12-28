@@ -1,0 +1,3 @@
+/usr/bin/split
+/usr/bin/split.coreutils 100
+/bin/toybox 60

@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Batterie faible"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Les piles de votre télécommande sont très faibles. Veuillez les remplacer dès que possible. Pour de meilleurs résultats, utilisez des piles de rechange alcalines."
+        },
+        "remote_connected_title": {
+            "value": "Télécommande connectée"
+        },
+        "remote_connected_message": {
+            "value": "Une {remote_name} est désormais connectée à votre {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Télécommande déconnectée"
+        },
+        "remote_disconnected_message": {
+            "value": "La télécommande {remote_name} est désormais déconnectée"
+        },
+        "firetv_remote": {
+            "value": "Télécommande Amazon Fire TV"
+        },
+        "firetv_controller": {
+            "value": "Manette de jeu Amazon Fire"
+        },
+        "headset_connected_title": {
+            "value": "Casque connecté"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} envoie désormais du son vers votre {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Casque déconnecté"
+        },
+        "headset_disconnected_message": {
+            "value": "Le casque {headset_name} est désormais déconnecté"
+        },
+        "device_connected_title": {
+            "value": "Appareil connecté"
+        },
+        "device_connected_message": {
+            "value": "L'appareil {device_name} est désormais connecté"
+        },
+        "device_disconnected_title": {
+            "value": "Appareil déconnecté"
+        },
+        "device_disconnected_message": {
+            "value": "L'appareil {device_name} est désormais déconnecté"
+        },
+        "device_connection_failed_title": {
+            "value": "Connexion perdue"
+        },
+        "device_connection_failed": {
+            "value": "La connexion à l'appareil {device_name} a été perdue. Veuillez vérifier que l'appareil se trouve à portée et est allumé, puis réessayez."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Jumeler le Bluetooth distant"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Pour utiliser le bouton Voix de votre télécommande, terminez la configuration dans les paramètres"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Manette connectée"
+        },
+        "controller_disconnected_title": {
+            "value": "Manette déconnectée"
+        },
+        "controller_connected_message": {
+            "value": "La manette {controller_name} est désormais connectée via Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "La manette {controller_name} est désormais déconnectée du Bluetooth"
+        }
+    }
+}

@@ -1,0 +1,4 @@
+/usr/bin/id
+/bin/busybox 50
+/usr/bin/id.coreutils 100
+/bin/toybox 60

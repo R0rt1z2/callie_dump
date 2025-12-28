@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Lítil hleðsla á rafhlöðu"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Rafhlöður fjarstýringarinnar eru mjög lágar. Vinsamlegast skiptu þeim út eins fljótt og auðið er. Til að ná sem bestum árangri skaltu nota alkaline rafhlöður til endurnýjunar."
+        },
+        "remote_connected_title": {
+            "value": "Fjarstýring tengd"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} er tengd við {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Fjarstýring aftengd"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} er nú aftengd"
+        },
+        "firetv_remote": {
+            "value": "Amazon Fire TV fjarstýring"
+        },
+        "firetv_controller": {
+            "value": "Amazon Fire stýripinni"
+        },
+        "headset_connected_title": {
+            "value": "Heyrnartól tengd"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} er að senda hljóð til {headset_name} þíns núna."
+        },
+        "headset_disconnected_title": {
+            "value": "Heyrnartól aftengt"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} er nú aftengt"
+        },
+        "device_connected_title": {
+            "value": "Tæki tengt"
+        },
+        "device_connected_message": {
+            "value": "{device_name} er nú tengt"
+        },
+        "device_disconnected_title": {
+            "value": "Tæki aftengt"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} er nú aftengt"
+        },
+        "device_connection_failed_title": {
+            "value": "Tenging rofnaði"
+        },
+        "device_connection_failed": {
+            "value": "Tenging við {device_name} rofnaði. Vinsamlegast athugaðu hvort það sé innan sviðs og kveikt á því, reyndu síðan aftur."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Para Bluetooth fjarstýringu"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Til að nota raddhnappinn á fjarstýringunni skaltu ljúka uppsetningu í stillingar"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Stýripinni tengdur"
+        },
+        "controller_disconnected_title": {
+            "value": "Stýripinni aftengdur"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} er nú tengdur yfir Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} er nú aftengdur Bluetooth"
+        }
+    }
+}

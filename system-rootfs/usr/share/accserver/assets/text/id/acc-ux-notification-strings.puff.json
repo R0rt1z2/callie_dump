@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Baterai Lemah"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Baterai remote lemah. Segera ganti baterainya. Untuk hasil terbaik, gunakan baterai pengganti jenis alkaline."
+        },
+        "remote_connected_title": {
+            "value": "Remote Tersambung"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} tersambung dengan {host_name} Anda."
+        },
+        "remote_disconnected_title": {
+            "value": "Sambungan Remote Terputus"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} sekarang terputus"
+        },
+        "firetv_remote": {
+            "value": "Remote Amazon Fire TV"
+        },
+        "firetv_controller": {
+            "value": "Pengontrol Game Amazon Fire"
+        },
+        "headset_connected_title": {
+            "value": "Headset Tersambung"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} mengirim audio ke {headset_name} Anda saat ini."
+        },
+        "headset_disconnected_title": {
+            "value": "Sambungan Headset Terputus"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} sekarang terputus"
+        },
+        "device_connected_title": {
+            "value": "Peranti Tersambung"
+        },
+        "device_connected_message": {
+            "value": "{device_name} sekarang tersambung"
+        },
+        "device_disconnected_title": {
+            "value": "Peranti Terputus"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} sekarang terputus"
+        },
+        "device_connection_failed_title": {
+            "value": "Sambungan Terputus"
+        },
+        "device_connection_failed": {
+            "value": "Sambungan ke {device_name} terputus. Harap periksa apakah dalam jangkauan dan dinyalakan, lalu coba lagi."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Pasangkan Bluetooth Remote"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Untuk menggunakan tombol suara di remote, selesaikan penyiapan di pengaturan"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Pengontrol Terhubung"
+        },
+        "controller_disconnected_title": {
+            "value": "Pengontrol Terputus"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} sekarang Terhubung melalui Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} sekarang Terputus dari Bluetooth"
+        }
+    }
+}

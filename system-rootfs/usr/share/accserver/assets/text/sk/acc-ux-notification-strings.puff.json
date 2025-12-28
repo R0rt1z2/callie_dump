@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Slabá batéria"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Batérie v diaľkovom ovládači sú takmer vybité a je potrebné ich čo najskôr vymeniť. Lepší výkon dosiahnete, ak použijete náhradné alkalické baterky."
+        },
+        "remote_connected_title": {
+            "value": "Diaľkový ovládač pripojený"
+        },
+        "remote_connected_message": {
+            "value": "Ovládač {remote_name} je pripojený na {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Diaľkový ovládač odpojený"
+        },
+        "remote_disconnected_message": {
+            "value": "Ovládač {remote_name} je odpojený"
+        },
+        "firetv_remote": {
+            "value": "Diaľkový ovládač Amazon Fire TV"
+        },
+        "firetv_controller": {
+            "value": "Herný ovládač Amazon Fire"
+        },
+        "headset_connected_title": {
+            "value": "Slúchadlá pripojené"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} posiela zvuk do {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Slúchadlá odpojené"
+        },
+        "headset_disconnected_message": {
+            "value": "Slúchadlá {headset_name} sú odpojené"
+        },
+        "device_connected_title": {
+            "value": "Zariadenie je pripojené"
+        },
+        "device_connected_message": {
+            "value": "Zariadenie {device_name} je pripojené"
+        },
+        "device_disconnected_title": {
+            "value": "Zariadenie je odpojené"
+        },
+        "device_disconnected_message": {
+            "value": "Zariadenie {device_name} je odpojené"
+        },
+        "device_connection_failed_title": {
+            "value": "Spojenie sa stratilo"
+        },
+        "device_connection_failed": {
+            "value": "Pripojenie na {device_name} sa prerušilo. Skontrolujte, či je zariadenie v dosahu a zapnuté, potom to skúste znova."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Párovať diaľkový ovládač cez Bluetooth"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Ak chcete použiť hlasové tlačidlo na diaľkovom ovládači, dokončite konfiguráciu v nastaveniach"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Ovládač je pripojený"
+        },
+        "controller_disconnected_title": {
+            "value": "Ovládač je odpojený"
+        },
+        "controller_connected_message": {
+            "value": "Ovládač {controller_name} je pripojený cez Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "Ovládač {controller_name} je odpojený od Bluetooth"
+        }
+    }
+}

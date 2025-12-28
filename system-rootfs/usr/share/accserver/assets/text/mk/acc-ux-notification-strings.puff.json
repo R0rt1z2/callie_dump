@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Ниско ниво на батерија"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Батериите на далечинскиот управувач се многу слаби. Ве молиме заменете ги што е можно поскоро. За најдобри резултати, користете алкални заменски батерии."
+        },
+        "remote_connected_title": {
+            "value": "Далечинскиот управувач е поврзан"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} е поврзан со вашиот {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Далечинскиот управувач е дисконектиран"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} сега е дисконектиран"
+        },
+        "firetv_remote": {
+            "value": "Далечински управувач за Amazon Fire TV"
+        },
+        "firetv_controller": {
+            "value": "Amazon Fire Контролер за игри"
+        },
+        "headset_connected_title": {
+            "value": "Слушалките се поврзани"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} сега испраќа аудио до вашите {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Слушалките се исклучени"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} се сега исклучени"
+        },
+        "device_connected_title": {
+            "value": "Уредот е поврзан"
+        },
+        "device_connected_message": {
+            "value": "{device_name} е сега поврзано"
+        },
+        "device_disconnected_title": {
+            "value": "Уредот е исклучен"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} сега е дисконектиран"
+        },
+        "device_connection_failed_title": {
+            "value": "Изгубена конекција"
+        },
+        "device_connection_failed": {
+            "value": "Врската со {device_name} беше изгубена. Проверете дали е во опсег и исклучен, а потоа обидете се повторно."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Спарете Bluetooth далечински управувач"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "За да го користите гласовното копче на вашиот далечински управувач, завршете го поставувањето во поставките"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Контролерот е поврзан"
+        },
+        "controller_disconnected_title": {
+            "value": "Контролерот е исклучен"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} сега е поврзан преку Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} сега е исклучен од Bluetooth"
+        }
+    }
+}

@@ -1,0 +1,346 @@
+{
+    "type": "APL",
+    "version": "1.7",
+    "theme": "dark",
+    "import": [
+      {
+        "name": "alexa-layouts",
+        "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts.json",
+        "version": "1.8.0-eifjcbfcricnvrkrhlgjgenukunicfjckifgllhclecv"
+      }
+    ],
+    "settings": {
+      "Alert": {
+        "isImplicitDismissSupported": false
+      },
+      "supportsResizing": true
+    },
+    "resources": [
+      {
+        "description": "Common dimensions between round and rectangle displays",
+        "dimension": {
+          "displayUnit": "${1vw > 1vh ? 1vh : 1vw}",
+          "top&BottomBar": "20%",
+          "middleBar": "60%",
+          "midMargin": "${@displayUnit * 1}",
+          "width": "85%",
+          "timeSpace": "${@displayUnit * 3}",
+          "sideMargin": "${@displayUnit * 7}"
+        }
+      },
+      {
+        "when": "${@viewportProfile != @hubRoundSmall}",
+        "dimension": {
+          "standardFontSize": "${@displayUnit * 12}"
+        }
+      },
+      {
+        "when": "${@viewportProfile == @hubRoundSmall}",
+        "dimension": {
+          "standardFontSize": "${@displayUnit * 10}"
+        }
+      },
+      {
+        "when": "${100vh == 1920 && 100vw == 1080 || 100vw== 1920 && 100vh == 1080}",
+        "description": "Hoya landscape work around",
+        "dimension": {
+          "standardFontSize":"128px"
+        }
+      }
+    ],
+    "styles": {
+      "Light": {
+        "values": [
+          {
+            "fontSize": "@standardFontSize",
+            "color": "white",
+            "fontWeight": "100"
+          }
+        ]
+      }
+    },
+    "graphics": {
+      "backgroundVector": {
+        "type": "AVG",
+        "version": "1.2",
+        "height": 100,
+        "width": 100,
+        "scaleTypeWidth": "stretch",
+        "scaleTypeHeight": "stretch",
+        "resources": {
+          "gradients": {
+            "purpleGradient": {
+              "inputRange": [
+                0,
+                1
+              ],
+              "colorRange": [
+                "#4C546D",
+                "#836374"
+              ],
+              "type": "linear",
+              "units": "boundingBox"
+            }
+          }
+        },
+        "items": [
+          {
+            "type": "path",
+            "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+            "fill": "@purpleGradient",
+            "fillTransform": "translate(${-1*(elapsedTime/100)} 0) scale(0.5)",
+            "fillOpacity": "${elapsedTime/600}"
+          }
+        ]
+      },
+      "ft_backgroundVector": {
+        "type": "AVG",
+        "version": "1.2",
+        "height": 100,
+        "width": 100,
+        "scaleTypeWidth": "stretch",
+        "scaleTypeHeight": "stretch",
+        "resources": {
+          "gradients": {
+            "grayGradient": {
+              "inputRange": [
+                0,
+                1
+              ],
+              "colorRange": [
+                "#5dd9cc",
+                "#009687"
+              ],
+              "type": "radial",
+              "units": "boundingBox",
+              "centerX": 1,
+              "centerY": 0,
+              "radius": 2
+            }
+          }
+        },
+        "items": [
+          {
+            "type": "path",
+            "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+            "fill": "@grayGradient",
+            "fillTransform": "translate(${-1*(elapsedTime/100)} 0) scale(0.5)",
+            "fillOpacity": "${elapsedTime/600}"
+          }
+        ]
+      },
+      "sunrise_backgroundVector": {
+        "type": "AVG",
+        "version": "1.2",
+        "height": 100,
+        "width": 100,
+        "scaleTypeWidth": "fill",
+        "scaleTypeHeight": "fill",
+        "resources": {
+          "gradients": {
+            "yellowGradient": {
+              "inputRange": [0.1, 0.366, 0.633, 0.9],
+              "colorRange": [
+                "#4B374B",
+                "#7A5653",
+                "#9B7255",
+                "#CC9548"
+              ],
+              "type": "linear",
+              "x1": 0,
+              "x2": 1,
+              "y1": 0,
+              "y2": 1
+            }
+          }
+        },
+        "items": [
+          {
+            "type": "path",
+            "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+            "fill": "@yellowGradient",
+            "fillTransform": "fill",
+            "fillOpacity": "1"
+          }
+        ]
+      },
+      "black_backgroundVector": {
+       "type": "AVG",
+       "version": "1.2",
+       "height": 100,
+       "width": 100,
+       "scaleTypeWidth": "stretch",
+       "scaleTypeHeight": "stretch",
+       "resources": {
+       "gradients": {
+          "blackGradient": {
+          "colorRange": [
+              "#000000",
+              "#000000"
+            ],
+            "type": "linear",
+            "units": "boundingBox"
+          }
+        }
+      },
+      "items": [
+        {
+            "type": "path",
+            "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+            "fill": "@blackGradient"
+        }
+      ]
+    }
+    },
+    "layouts": {
+      "snoozedText": {
+        "description": "Layout for snooze",
+        "parameters": [
+          {
+            "name": "alarmSnoozedText",
+            "type": "string"
+          },
+          {
+            "name": "snoozeUntil12",
+            "type": "string"
+          },
+          {
+            "name": "snoozeUntil24",
+            "type": "string"
+          },
+          {
+            "name": "snoozeHour",
+            "type": "int"
+          }
+        ],
+        "items": [
+          {
+            "when": "${payload.alarmSnoozedData.mode == '24hour'}",
+            "type": "Text",
+            "maxLines": 3,
+            "paddingRight": "@timeSpace",
+            "paddingLeft": "@timeSpace",
+            "text": "${alarmSnoozedText} ${snoozeUntil24}",
+            "accessibilityLabel": "${alarmSnoozedText} ${snoozeUntil24}",
+            "style": "Light",
+            "textAlign": "center"
+          },
+          {
+            "when": "${payload.alarmSnoozedData.mode == '12hour'}",
+            "type": "Text",
+            "bind": [
+              {
+                "name": "periodInAMorPM",
+                "value": "${snoozeHour < 12 ? '${payload.alarmSnoozedData.am}' : '${payload.alarmSnoozedData.pm}'}"
+              },
+              {
+                "name": "beforePeriod",
+                "value": "${payload.alarmSnoozedData.period == 'before' ? '${periodInAMorPM} ' : ''}"
+              },
+              {
+                "name": "afterPeriod",
+                "value": "${payload.alarmSnoozedData.period == 'after' ? ' ${periodInAMorPM}' : ''}"
+              }
+            ],
+            "maxLines": 3,
+            "paddingRight": "@timeSpace",
+            "paddingLeft": "@timeSpace",
+            "text": "${alarmSnoozedText} ${beforePeriod}${snoozeUntil12}${afterPeriod}",
+            "accessibilityLabel": "${alarmSnoozedText} ${beforePeriod}${snoozeUntil12}${afterPeriod}",
+            "style": "Light",
+            "textAlign": "center"
+          }
+        ],
+        "style": "Light",
+        "textAlign": "center"
+      }
+    },
+    "mainTemplate": {
+      "parameters": [
+        "payload"
+      ],
+      "items": [
+        {
+          "type": "TouchWrapper",
+          "position": "absolute",
+          "height": "100%",
+          "width": "100%",
+          "item": [
+            {
+              "type": "Container",
+              "items": [
+                {
+                  "type": "VectorGraphic",
+                  "source": "backgroundVector",
+                  "display": "${payload.alarmSnoozedData.isFreetime ? 'invisible' : 'normal'}",
+                  "width": "100%",
+                  "height": "100%",
+                  "scale": "best-fill",
+                  "position": "absolute",
+                  "id": "regular_background"
+                },
+                {
+                  "type": "VectorGraphic",
+                  "source": "ft_backgroundVector",
+                  "display": "${payload.alarmSnoozedData.isFreetime ? 'normal' : 'invisible'}",
+                  "width": "100%",
+                  "height": "100%",
+                  "scale": "best-fill",
+                  "position": "absolute"
+                },
+                {
+                  "when": "${@viewportProfile != @hubLandscapeXSmall}",
+                  "type": "VectorGraphic",
+                  "source": "sunrise_backgroundVector",
+                  "display": "${payload.alarmSnoozedData.useSunrise ? 'normal' : 'invisible'}",
+                  "width": "100%",
+                  "height": "100%",
+                  "scale": "best-fill",
+                  "position": "absolute"
+                },
+                {
+                  "type": "VectorGraphic",
+                  "source": "black_backgroundVector",
+                  "display": "${@viewportProfile == @hubLandscapeXSmall ? 'normal' : 'invisible'}",
+                  "width": "100%",
+                  "height": "100%",
+                  "scale": "best-fill",
+                  "position": "absolute",
+                  "id": "black_background"
+                },
+                {
+                  "type": "Container",
+                  "height": "@top&BottomBar"
+                },
+                {
+                  "type": "Container",
+                  "id": "snoozedView",
+                  "height": "@middleBar",
+                  "display": "normal",
+                  "justifyContent": "center",
+                  "items": [
+                    {
+                      "type": "snoozedText",
+                      "snoozeUntil12": "${payload.alarmSnoozedData.snoozeUntil12}",
+                      "snoozeUntil24": "${payload.alarmSnoozedData.snoozeUntil24}",
+                      "alarmSnoozedText": "${payload.alarmSnoozedData.alarmSnoozedText}",
+                      "snoozeHour": "${payload.alarmSnoozedData.snoozeHour}"
+                    }
+                  ]
+                },
+                {
+                  "type": "Container",
+                  "height": "@top&BottomBar"
+                }
+              ]
+            }
+          ],
+          "onPress": [
+            {
+              "type": "Finish"
+            }
+          ]
+        }
+      ]
+    }
+  }

@@ -1,0 +1,13 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 28,
+    "gender": "Female",
+    "language_codes": [
+        "en-AU"
+    ],
+    "language_model_name": "english",
+    "name": "en_au_olivia",
+    "visible_name": "Olivia",
+    "ntts_pitch_dsp_min_f0": 150
+}

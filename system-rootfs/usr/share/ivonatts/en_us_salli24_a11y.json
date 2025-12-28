@@ -1,0 +1,14 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 38,
+    "gender": "Female",
+    "language_codes": [
+        "en-US"
+    ],
+    "language_model_name": "english",
+    "lex_addenda_file_path": "en_us_salli_addenda.lex",
+    "name": "en_us_salli",
+    "visible_name": "Salli",
+    "ntts_pitch_dsp_min_f0": 150
+}

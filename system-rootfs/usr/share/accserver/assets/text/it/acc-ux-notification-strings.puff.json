@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Batteria in esaurimento"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Le batterie del telecomando sono molto scariche. Sostituiscile il prima possibile. Per ottenere risultati ottimali, usa batterie di ricambio alcaline."
+        },
+        "remote_connected_title": {
+            "value": "Telecomando connesso"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} connesso a {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Telecomando disconnesso"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} è ora disconnesso"
+        },
+        "firetv_remote": {
+            "value": "Telecomando Amazon Fire TV"
+        },
+        "firetv_controller": {
+            "value": "Controller di gioco Amazon Fire"
+        },
+        "headset_connected_title": {
+            "value": "Cuffie collegate"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} sta inviando audio a {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Cuffie scollegate"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} è ora disconnesso"
+        },
+        "device_connected_title": {
+            "value": "Dispositivo connesso"
+        },
+        "device_connected_message": {
+            "value": "{device_name} è ora connesso"
+        },
+        "device_disconnected_title": {
+            "value": "Dispositivo disconnesso"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} è ora disconnesso"
+        },
+        "device_connection_failed_title": {
+            "value": "Connessione interrotta"
+        },
+        "device_connection_failed": {
+            "value": "Connessione a {device_name} persa. Verifica che si trovi a portata e acceso e riprova."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Associazione remota Bluetooth"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Per usare il pulsante Microfono dal telecomando, completa la configurazione dalle Impostazioni"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Controller connesso"
+        },
+        "controller_disconnected_title": {
+            "value": "Controller disconnesso"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} è ora connesso via Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} è ora disconnesso dal Bluetooth"
+        }
+    }
+}

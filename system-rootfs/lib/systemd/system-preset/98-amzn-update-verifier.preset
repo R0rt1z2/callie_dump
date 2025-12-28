@@ -1,0 +1,2 @@
+enable amzn-update-verifier.service
+enable amzn-update-verifier.path

@@ -1,0 +1,58 @@
+{
+    "Alexa": "Alexa",
+    "Amazon": "Amazon",
+    "Computer": "Ordinateur",
+    "Echo": "Echo",
+    "Ziggy": "Ziggy",
+    "HINT_OPTIONS_TIMER_TRIGGERED": {
+        "TIMER_TRIGGERED_1": "Essayez de dire : « {wakeword}, ajoute 5 minutes à ma minuterie »",
+        "TIMER_TRIGGERED_2": "Essayez de dire : « {wakeword}, arrête »"
+    },
+    "HINT_OPTIONS_ALARM_TRIGGERED": {
+        "ALARM_TRIGGERED_1": "Essayez de dire : « {wakeword}, arrête »"
+    },
+    "HINT_OPTIONS_REMINDER_TRIGGERED": {
+        "REMINDER_TRIGGERED_1": "Essayez de dire : « {wakeword}, rappelle-le-moi à nouveau dans 30 minutes »",
+        "REMINDER_TRIGGERED_2": "Essayez de dire : « {wakeword}, arrête »",
+        "REMINDER_TRIGGERED_3": "Essayez de dire : « {wakeword}, reporte pendant une demi-heure »"
+    },
+    "HINT_OPTIONS_REMINDER_FOLLOW_UP": {
+        "REMINDER_FOLLOW_UP_1": "Essayez de dire : « {wakeword}, j'ai terminé avec ce rappel »"
+    },
+    "HINT_DEFAULT": "Essayez de dire : « {wakeword}, arrête »",
+    "afternoon": "Bonjour!",
+    "alarm_ringing_text": "{time}",
+    "am": "a.m.",
+    "dismiss": "Ignorer",
+    "stop": "Arrêter",
+    "snooze": "Reporter",
+    "evening": "Bonsoir!",
+    "morning": "Bonjour!",
+    "named_timer_ringing_text": "Temps écoulé ({timerName})",
+    "pm": "p.m.",
+    "regular_timer_ringing_text": "Temps écoulé",
+    "reminder_ringing_time": "À {time}",
+    "reminder_ringing_title": "Rappel",
+    "snooze_alarm_text": "Alarme reportée<br>jusqu'à ",
+    "alarm_list_title": "Alarmes",
+    "alarm_list_no_alarm": "Aucune alarme n'est programmée",
+    "alarm_next_day_of_week": "Alarme suivante, {dayOfWeek}",
+    "alarm_details_list_string": "Afficher les alarmes",
+    "tap_to_cancel_string": "Touchez pour annuler cette alarme",
+    "tap_to_view_all_alarms_string":"Touchez pour afficher une liste de toutes les alarmes",
+    "cancel_alarm_string": "Annuler alarme",
+    "cancel_string": "Annuler",
+    "alarm_canceled_text": "Alarme annulée",
+    "timer_list_title": "Minuteries",
+    "timer_list_no_timer": "Aucune minuterie n'est programmée.",
+    "timer_hour_label": "h",
+    "timer_minute_label": "min",
+    "timer_second_label": "s",
+    "Monday": "Lundi",
+    "Tuesday": "Mardi",
+    "Wednesday": "Mercredi",
+    "Thursday": "Jeudi",
+    "Friday": "Vendredi",
+    "Saturday": "Samedi",
+    "Sunday": "Dimanche"
+}

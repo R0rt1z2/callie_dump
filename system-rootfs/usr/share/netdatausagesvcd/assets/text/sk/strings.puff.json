@@ -1,0 +1,12 @@
+{
+    "note": "String resources for Network Data Usage Reaching Limit UI Notifications",
+    "dir": "ltr",
+    "resources": {
+        "network_data_usage_reaching_limit_title": {
+            "value": "Prekročený dátový limit: {} %"
+        },
+        "network_data_usage_reaching_limit_description": {
+            "value": "Využili ste {} GB z {} GB dátového limitu"
+        }
+    }
+}

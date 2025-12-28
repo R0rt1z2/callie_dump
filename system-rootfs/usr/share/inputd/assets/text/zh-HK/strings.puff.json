@@ -1,0 +1,26 @@
+{
+    "note": "Resources for Inputd Dialogs",
+    "dir": "ltr",
+    "resources": {
+        "log-upload-start-title": {
+            "note": "Title for the log upload start toast",
+            "value": "日誌上載已開始"
+        },
+        "log-upload-start-body": {
+            "note": "Body text for the log upload start toast",
+            "value": "您的日誌正在上載到標籤為「{tag}」的伺服器。"
+        },
+        "log-upload-end-title": {
+            "note": "Title for the log upload end toast",
+            "value": "日誌上載已結束"
+        },
+        "log-upload-end-body": {
+            "note": "Body text for the log upload success end toast",
+            "value": "日誌上載已完成。"
+        },
+        "log-upload-end-fail-body": {
+            "note": "Body text for the log upload failed end toast",
+            "value": "無法上載日誌。"
+        }
+    }
+}

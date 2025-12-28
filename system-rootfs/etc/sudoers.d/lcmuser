@@ -1,0 +1,46 @@
+# resource manager (RM) shall be provided the permission to start and stop
+# systemd services. Product can request to start and stop list of
+# system services on resource pressure to reclaim resources. RM would need
+# permission to perform the action.
+# template to provide start/stop permission to resource manager (user: lcm)
+#
+# -- template
+# %lcm ALL= NOPASSWD: /bin/systemctl stop <service-name>
+# %lcm ALL= NOPASSWD: /bin/systemctl start <service-name>
+#
+# -- example
+# %lcm ALL= NOPASSWD: /bin/systemctl stop test.service
+# %lcm ALL= NOPASSWD: /bin/systemctl start test.service
+
+%lcm ALL= NOPASSWD: /bin/systemctl stop ace_dioded.service
+%lcm ALL= NOPASSWD: /bin/systemctl start ace_dioded.service
+
+%lcm ALL= NOPASSWD: /bin/systemctl stop factory-reset.service
+%lcm ALL= NOPASSWD: /bin/systemctl start factory-reset.service
+
+%lcm ALL= NOPASSWD: /bin/systemctl stop ffs_provisionee.service
+%lcm ALL= NOPASSWD: /bin/systemctl start ffs_provisionee.service
+
+%lcm ALL= NOPASSWD: /bin/systemctl stop splash.service
+%lcm ALL= NOPASSWD: /bin/systemctl start splash.service
+
+%lcm ALL= NOPASSWD: /bin/systemctl stop puffinmrmd.service
+%lcm ALL= NOPASSWD: /bin/systemctl start puffinmrmd.service
+
+%lcm ALL= NOPASSWD: /bin/systemctl stop indoor_localization_service.service
+%lcm ALL= NOPASSWD: /bin/systemctl start indoor_localization_service.service
+
+%lcm ALL= NOPASSWD: /bin/systemctl stop credentialmanager.service
+%lcm ALL= NOPASSWD: /bin/systemctl start credentialmanager.service
+
+%lcm ALL= NOPASSWD: /bin/systemctl stop device-messaging.service
+%lcm ALL= NOPASSWD: /bin/systemctl start device-messaging.service
+
+%lcm ALL= NOPASSWD: /bin/systemctl stop location.service
+%lcm ALL= NOPASSWD: /bin/systemctl start location.service
+
+%lcm ALL= NOPASSWD: /bin/systemctl stop usrmgr.service
+%lcm ALL= NOPASSWD: /bin/systemctl start usrmgr.service
+
+%lcm ALL= NOPASSWD: /bin/systemctl stop systemd-journald.service
+%lcm ALL= NOPASSWD: /bin/systemctl start systemd-journald.service

@@ -1,0 +1,80 @@
+ #
+ # Copyright 2021 Amazon.com, Inc. or its affiliates. All rights reserved.
+ #
+ # AMAZON PROPRIETARY/CONFIDENTIAL
+ #
+ # You may not use this file except in compliance with the terms and conditions
+ # set forth in the accompanying LICENSE.TXT file. This file is a
+ # Modifiable File, as defined in the accompanying LICENSE.TXT file.
+ #
+ # THESE MATERIALS ARE PROVIDED ON AN "AS IS" BASIS. AMAZON SPECIFICALLY
+ # DISCLAIMS, WITH RESPECT TO THESE MATERIALS, ALL WARRANTIES, EXPRESS,
+ # IMPLIED, OR STATUTORY, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY,
+ # FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+ #
+
+[Unit]
+Description=Device-wide idle state and screensaver manager
+Conflicts=shutdown.target
+After=lifecycle-manager.service service-registrar.service
+Wants=service-registrar.service
+PartOf=service-registrar.service
+
+[Service]
+ExecStart=/usr/bin/idle-manager
+SmackProcessLabel=System
+
+DynamicUser=yes
+
+Restart=always
+RestartSec=2s
+
+# Fortifying service
+PrivateTmp=yes
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=true
+PrivateDevices=true
+ProtectClock=true
+ProtectKernelLogs=true
+RestrictRealtime=true
+LockPersonality=true
+
+# Further restrict the API subtrees, as most services don't need these.
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateNetwork=yes
+
+# Restrict the permitted syscalls to a reasonable set used by common system services.
+# If an unexpected syscall occurs, return EPERM instead of terminating.
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+# Required for AIPC
+SupplementaryGroups=aipc kvstore
+ReadWritePaths=/var/lib/data/ace/aipc/ /var/lib/data/ace/kvstorage
+RestrictAddressFamilies=AF_UNIX
+
+# Required for logging
+ReadWritePaths=-/dev/socket -/dev/log
+BindPaths=-/dev/socket -/dev/log
+
+# Lock-down capabilities
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+# Needed for message router
+ReadWritePaths=-/dev/binder
+BindPaths=-/dev/binder
+PrivateDevices=yes
+DeviceAllow=/dev/binder rw
+
+EnvironmentFile=-/etc/app-framework/config.env
+
+[Install]
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.idle.manager

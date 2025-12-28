@@ -1,0 +1,34 @@
+{
+	"descriptor": "tv-profile",
+	"featureFlags": {
+		"enableUICOnDeviceEndpoint": false,
+		"enableUICOnDeviceEndpoint_comment": "Enables UIC On Device Endpoint",
+		"enableChannelAttributesSubscription": false,
+		"enableChannelAttributesSubscription_comment1": "Enables subscription to channel attributes changes",
+		"enableChannelAttributesSubscription_comment2": "This feature is disabled since the live tv portion is not yet implemented: VEGATV-69508"
+	},
+	"comment1": "Under appCustomization, list each appId for which we need capabilities customization",
+	"comment2": "Supported values for disabledCapabilities are: CL, CC, TC, UIC, KPC, TN",
+	"comment3": "CL stands for Content Launcher, CC stands for Channel Controller",
+	"comment4": "TC stands for Transport Controller, UIC stands for UIController",
+	"comment5": "KPC stands for KeypadController, TN stands for Target Navigator",
+	"comment6": "The above capabilities values are the return value of IAppCapabilitiesDiscoveryReport::capabilityToString",
+	"appCustomization": [
+		{
+			"comment1": "This is the Amazon Music Deep Linking appId and its list of disabled capabilities",
+			"comment2": "We are disabling TC because they are using EMP namespace for transport control",
+			"appId": "com.amazon.music.kepler",
+			"disabledCapabilities": [
+				"TC"
+			]
+		},
+		{
+			"comment1": "This is the Amazon Now Playing TV appId and its list of disabled capabilities",
+			"comment2": "We are disabling TC because they are using AudioPlayer namespace for transport control",
+			"appId": "com.amazon.nowplayingtv",
+			"disabledCapabilities": [
+				"TC"
+			]
+		}
+	]
+}

@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "बैटरी कम है"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "आपके रिमोट की बैटरी की पावर बहुत कम है. कृपया जितनी जल्दी हो सके उन्हें बदलें. बेहतरीन नतीजों के लिए, रिप्लेस की जा सकने वाली ऐल्कलाइन बैटरी का इस्तेमाल करें."
+        },
+        "remote_connected_title": {
+            "value": "रिमोट कनेक्ट हो गया"
+        },
+        "remote_connected_message": {
+            "value": "आपके {host_name} से एक {remote_name} कनेक्ट है."
+        },
+        "remote_disconnected_title": {
+            "value": "रिमोट डिस्कनेक्ट हो गया"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} अब डिस्कनेक्ट है"
+        },
+        "firetv_remote": {
+            "value": "Amazon Fire TV का रिमोट"
+        },
+        "firetv_controller": {
+            "value": "Amazon Fire गेम कंट्रोलर"
+        },
+        "headset_connected_title": {
+            "value": "हेडसेट कनेक्ट है"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} अभी आपके {headset_name} पर ऑडियो भेज रहा है."
+        },
+        "headset_disconnected_title": {
+            "value": "हेडसेट डिस्कनेक्ट है"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} अब डिस्कनेक्ट है"
+        },
+        "device_connected_title": {
+            "value": "डिवाइस कनेक्ट है"
+        },
+        "device_connected_message": {
+            "value": "{device_name} अब कनेक्ट है"
+        },
+        "device_disconnected_title": {
+            "value": "डिवाइस डिस्कनेक्ट है"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} अब डिस्कनेक्ट है"
+        },
+        "device_connection_failed_title": {
+            "value": "कनेक्शन टूट गया"
+        },
+        "device_connection_failed": {
+            "value": "{device_name} से कनेक्शन टूट गया. कृपया देख लें कि ये रेंज में हो और चालू हो. इसके बाद, फिर से कोशिश करें."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "रिमोट को Bluetooth के ज़रिये पेयर करें"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "अपने रिमोट पर वॉइस बटन इस्तेमाल करने के लिए, सेटिंग में जाकर सेटअप पूरा करें"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "कंट्रोलर कनेक्ट है"
+        },
+        "controller_disconnected_title": {
+            "value": "कंट्रोलर डिस्कनेक्ट है"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} अब Bluetooth पर कनेक्ट है"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} अब Bluetooth से डिस्कनेक्ट है"
+        }
+    }
+}

@@ -1,0 +1,6 @@
+enable pkgmgr.service
+enable device-config-manager.service
+enable eventmgr.service
+enable lifecycle-manager.service
+enable background-work-manager.service
+enable notification-manager.service

@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "Ustøttet HDMI-hub"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "Fire TV-en er koblet til en HDMI-hub som ikke støttes. Dette kan påvirke ytelsen."
+        }
+    }
+}

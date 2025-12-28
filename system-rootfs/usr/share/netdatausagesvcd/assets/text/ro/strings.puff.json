@@ -1,0 +1,12 @@
+{
+    "note": "String resources for Network Data Usage Reaching Limit UI Notifications",
+    "dir": "ltr",
+    "resources": {
+        "network_data_usage_reaching_limit_title": {
+            "value": "Limita de date de a fost depășită cu {}%"
+        },
+        "network_data_usage_reaching_limit_description": {
+            "value": "Ai folosit {}GB din limita de date de {}GB"
+        }
+    }
+}

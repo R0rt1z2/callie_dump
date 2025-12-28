@@ -1,0 +1,85 @@
+#
+# Copyright 2022-2025 Amazon.com, Inc. or its affiliates. All rights reserved.
+#
+# AMAZON PROPRIETARY/CONFIDENTIAL
+#
+# You may not use this file except in compliance with the terms and conditions
+# set forth in the accompanying LICENSE.TXT file.
+#
+# THESE MATERIALS ARE PROVIDED ON AN "AS IS" BASIS. AMAZON SPECIFICALLY
+# DISCLAIMS, WITH RESPECT TO THESE MATERIALS, ALL WARRANTIES, EXPRESS,
+# IMPLIED, OR STATUTORY, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+#
+[Unit]
+Description=Notification Manager Service
+Wants=service-registrar.service
+PartOf=service-registrar.service
+
+[Service]
+# Execution type: notify
+Type=notify
+WatchdogSec=12
+
+# Generate an ACR on startup timeout
+TimeoutStartFailureMode=abort
+
+# Restart the service always.
+Restart=always
+
+DynamicUser=yes
+
+SupplementaryGroups=aipc kvstore
+
+ReadWritePaths=/var/lib/data/ace/aipc/ /var/lib/data/ace/kvstorage
+
+# Make logging paths visible, since PrivateDevices=yes
+# /dev/socket for SS
+# /dev/log for SS and SIM
+# /run/systemd/journal/socket for sd_journal
+# /dev/binder for ipcf 4
+ReadWritePaths=-/dev/socket -/dev/log -/run/systemd/journal/socket -/dev/binder
+
+# Make logging paths visible, since PrivateDevices=yes
+BindPaths=-/dev/socket -/dev/log -/run/systemd/journal/socket -/dev/binder
+
+#User=notificationmgr
+#Group=notificationmgr
+StateDirectory=notificationmgrd/
+
+PrivateDevices=yes
+DeviceAllow=/dev/binder rw
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+# Add allowed list of syscalls
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+SmackProcessLabel=System
+
+### Fortifying the service ###
+PrivateNetwork=true
+ProtectClock=true
+LockPersonality=true
+PrivateTmp=true
+ProtectKernelTunables=true
+CapabilityBoundingSet=none
+NoNewPrivileges=true
+RestrictSUIDSGID=true
+
+# Executable path
+ExecStart=/usr/bin/notificationmgrd
+
+# AIPC over Binder
+DeviceAllow=/dev/binder rw
+BindPaths=-/dev/binder
+ReadWritePaths=-/dev/binder
+
+EnvironmentFile=-/etc/app-framework/config.env
+
+[Install]
+WantedBy=kepler-deferred.target
+
+[X-Kepler]
+OffersService=com.amazon.notification.service

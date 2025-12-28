@@ -1,0 +1,4 @@
+/bin/mknod
+/bin/busybox 50
+/bin/mknod.coreutils 100
+/bin/toybox 60

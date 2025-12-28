@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "แบตเตอรี่ต่ำ"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "แบตเตอรี่รีโมทของคุณมีระดับต่ำมาก โปรดเปลี่ยนแบตเตอรี่ใหม่โดยเร็วที่สุด ให้ใช้แบตเตอรี่ใหม่ที่เป็นแบบอัลคาไลน์เพื่อให้ได้ผลลัพธ์ที่ดีที่สุด"
+        },
+        "remote_connected_title": {
+            "value": "เชื่อมต่อรีโมทแล้ว"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} เชื่อมต่ออยู่กับ {host_name} ของคุณ"
+        },
+        "remote_disconnected_title": {
+            "value": "ยกเลิกการเชื่อมต่อรีโมทแล้ว"
+        },
+        "remote_disconnected_message": {
+            "value": "ขณะนี้ยกเลิกการเชื่อมต่อ {remote_name} แล้ว"
+        },
+        "firetv_remote": {
+            "value": "รีโมท Amazon Fire TV"
+        },
+        "firetv_controller": {
+            "value": "คอนโทรลเลอร์เกม Amazon Fire"
+        },
+        "headset_connected_title": {
+            "value": "เชื่อมต่อหูฟังแล้ว"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} กำลังส่งเสียงไปยัง {headset_name} ของคุณในตอนนี้"
+        },
+        "headset_disconnected_title": {
+            "value": "ชุดหูฟังถูกตัดการเชื่อมต่อ"
+        },
+        "headset_disconnected_message": {
+            "value": "ขณะนี้ยกเลิกการเชื่อมต่อ {headset_name} แล้ว"
+        },
+        "device_connected_title": {
+            "value": "เชื่อมต่ออุปกรณ์แล้ว"
+        },
+        "device_connected_message": {
+            "value": "ขณะนี้เชื่อมต่อ {device_name} แล้ว"
+        },
+        "device_disconnected_title": {
+            "value": "อุปกรณ์ถูกตัดการเชื่อมต่อ"
+        },
+        "device_disconnected_message": {
+            "value": "ขณะนี้ยกเลิกการเชื่อมต่อ {device_name} แล้ว"
+        },
+        "device_connection_failed_title": {
+            "value": "การเชื่อมต่อสูญหาย"
+        },
+        "device_connection_failed": {
+            "value": "เสียการเชื่อมต่อกับ {device_name} โปรดตรวจสอบว่าอุปกรณ์อยู่ในระยะและเปิดอยู่ จากนั้นให้ลองใหม่อีกครั้ง"
+        },
+        "lost_remote_cancelled_title": {
+            "value": "จับคู่บลูทูธของรีโมท"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "หากต้องการใช้ปุ่มคำสั่งเสียงบนรีโมทของคุณ ให้ทำการตั้งค่าให้เสร็จสิ้นในการตั้งค่า"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "คอนโทรลเลอร์ที่เชื่อมต่อ"
+        },
+        "controller_disconnected_title": {
+            "value": "คอนโทรลเลอร์ถูกตัดการเชื่อมต่อ"
+        },
+        "controller_connected_message": {
+            "value": "ขณะนี้เชื่อมต่อ {controller_name} ผ่านบลูทูธแล้ว"
+        },
+        "controller_disconnected_message": {
+            "value": "ขณะนี้ยกเลิกการเชื่อมต่อ {controller_name} จากบลูทูธแล้ว"
+        }
+    }
+}

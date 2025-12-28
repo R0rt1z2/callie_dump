@@ -1,0 +1,4 @@
+/bin/echo
+/bin/busybox 50
+/bin/echo.coreutils 100
+/bin/toybox 60

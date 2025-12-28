@@ -1,0 +1,3 @@
+/bin/cksum
+/usr/bin/cksum.coreutils 100
+/bin/toybox 60

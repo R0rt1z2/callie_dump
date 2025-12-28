@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "Nieobsługiwany koncentrator HDMI"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "Urządzenie Fire TV jest podłączone do nieobsługiwanego koncentratora HDMI. Może to wpłynąć na jego wydajność."
+        }
+    }
+}

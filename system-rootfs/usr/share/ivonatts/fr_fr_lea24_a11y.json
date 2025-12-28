@@ -1,0 +1,14 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 47,
+    "gender": "Female",
+    "language_codes": [
+        "fr-FR"
+    ],
+    "language_model_name": "french",
+    "lex_addenda_file_path": "fr_lea_addenda.lex",
+    "name": "fr_fr_lea",
+    "visible_name": "Léa",
+    "ntts_pitch_dsp_min_f0": 150
+}

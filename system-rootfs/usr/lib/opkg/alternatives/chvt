@@ -1,0 +1,4 @@
+/usr/bin/chvt
+/bin/busybox 50
+/usr/bin/chvt.kbd 100
+/bin/toybox 60

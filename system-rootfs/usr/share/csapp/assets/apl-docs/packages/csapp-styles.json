@@ -1,0 +1,170 @@
+{
+    "type": "APL",
+    "version": "1.4",
+    "styles": {
+        "baseText": {
+            "values": {
+                "fontSize": "32dp"
+            }
+        },
+        "sectionHeader": {
+            "extends": "baseText",
+            "values": {
+                "paddingTop": "16dp",
+                "paddingBottom": "24dp"
+            }
+        },
+        "sectionUnderText": {
+            "extends": "baseText",
+            "values": {
+                "paddingTop": "16dp"
+            }
+        },
+        "textHint": {
+            "extends": "sectionUnderText",
+            "values": {
+                "fontStyle": "italic",
+                "fontFamily": "Bookerly"
+            }
+        }
+    },
+    "layouts": {
+        "bulletItem": {
+            "description": "An item in a bulleted list",
+            "parameters": [
+                {
+                    "name": "id",
+                    "type": "string"
+                },
+                {
+                    "name": "text",
+                    "type": "string"
+                }
+            ],
+            "items": [
+                {
+                    "type": "Container",
+                    "direction": "row",
+                    "width": "100%",
+                    "height": "auto",
+                    "items": [
+                        {
+                            "type": "Text",
+                            "text": "•",
+                            "style": "baseText",
+                            "paddingLeft": "16dp"
+                        },
+                        {
+                            "type": "Text",
+                            "id": "${id}",
+                            "text": "${text}",
+                            "style": "baseText",
+                            "spacing": "16dp"
+                        }
+                    ]
+                }
+            ]
+        },
+        "orderedListItem": {
+            "description": "An item in an ordered list",
+            "parameters": [
+                {
+                    "name": "ordinal",
+                    "type": "string"
+                },
+                {
+                    "name": "id",
+                    "type": "string"
+                },
+                {
+                    "name": "text",
+                    "type": "string"
+                }
+            ],
+            "items": [
+                {
+                    "type": "Container",
+                    "direction": "row",
+                    "width": "100%",
+                    "height": "auto",
+                    "items": [
+                        {
+                            "type": "Text",
+                            "text": "${ordinal}.",
+                            "style": "baseText",
+                            "paddingLeft": "16dp"
+                        },
+                        {
+                            "type": "Text",
+                            "id": "${id}",
+                            "text": "${text}",
+                            "style": "baseText",
+                            "spacing": "16dp"
+                        }
+                    ]
+                }
+            ]
+        },
+        "orderedSubListItem": {
+            "description": "An item in an ordered list",
+            "parameters": [
+                {
+                    "name": "ordinal",
+                    "type": "string"
+                },
+                {
+                    "name": "id",
+                    "type": "string"
+                },
+                {
+                    "name": "text",
+                    "type": "string"
+                }
+            ],
+            "items": [
+                {
+                    "type": "Container",
+                    "direction": "row",
+                    "width": "100%",
+                    "height": "auto",
+                    "items": [
+                        {
+                            "type": "Text",
+                            "text": "${ordinal}.",
+                            "style": "baseText",
+                            "paddingLeft": "32dp"
+                        },
+                        {
+                            "type": "Text",
+                            "id": "${id}",
+                            "text": "${text}",
+                            "style": "baseText",
+                            "spacing": "16dp"
+                        }
+                    ]
+                }
+            ]
+        },
+        "buttonRow": {
+            "parameters": [
+                "buttons",
+                "touchForwardSetting"
+            ],
+            "item": {
+                "type": "Sequence",
+                "width": "100%",
+                "scrollDirection": "horizontal",
+                "data": "${buttons}",
+                "items": [
+                    {
+                        "type": "AlexaButton",
+                        "buttonText": "${data.buttonText}",
+                        "buttonStyle": "${data.buttonStyle}",
+                        "touchForward": "${touchForwardSetting}",
+                        "primaryAction": "${data.primaryAction}"
+                    }
+                ]
+            }
+        }
+    }
+}

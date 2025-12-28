@@ -1,0 +1,19 @@
+[Unit]
+Description=Core Messaging Bridge
+After=ace_messaging_service.service halo-hub-core.service
+
+[Service]
+EnvironmentFile=-/etc/halo/common-env
+ExecStartPre=+/bin/sh -c 'mkdir -p /var/lib/data/halo/var/log'
+ExecStartPre=+/bin/chown -R system:system /var/lib/data/halo
+ExecStartPre=+/bin/chmod -R 770 /var/lib/data/halo
+ExecStart=/usr/bin/core-messaging-bridge
+Restart=always
+
+SupplementaryGroups=aipc kvstore
+ReadWritePaths=/var/lib/data/ace/aipc/ /var/lib/data/ace/kvstorage/
+
+User=system
+Group=system
+
+[Install]

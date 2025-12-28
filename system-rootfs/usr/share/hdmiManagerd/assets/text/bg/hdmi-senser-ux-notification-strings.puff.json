@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "Неподдържан HDMI хъб"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "Вашият Fire TV е свързан към неподдържан HDMI хъб. Това може да повлияе на производителността."
+        }
+    }
+}

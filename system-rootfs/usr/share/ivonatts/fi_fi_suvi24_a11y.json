@@ -1,0 +1,13 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 38,
+    "gender": "Female",
+    "language_codes": [
+        "fi-FI"
+    ],
+    "language_model_name": "finnish",
+    "name": "fi_fi_suvi",
+    "visible_name": "Suvi",
+    "ntts_pitch_dsp_min_f0": 150
+}

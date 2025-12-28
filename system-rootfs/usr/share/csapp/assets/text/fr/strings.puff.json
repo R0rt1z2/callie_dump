@@ -1,0 +1,32 @@
+{
+  "note": "fr resources for CSApp. Automatically generated, do not modify.",
+  "resources": {
+    "landing_wifi_tv_step1": "Red\u00e9marrez votre appareil Fire\u00a0TV\u00a0: d\u00e9branchez le chargeur, patientez 1\u00a0minute, puis rebranchez-le.",
+    "landing_wifi_tv_step2": "V\u00e9rifiez l\u2019\u00e9tat du r\u00e9seau sur votre appareil Fire\u00a0TV\u00a0:",
+    "landing_wifi_tv_step2a": "Acc\u00e9dez \u00e0 Param\u00e8tres.",
+    "landing_wifi_tv_step2b": "S\u00e9lectionnez R\u00e9seau.",
+    "landing_wifi_tv_step2c": "Recherchez le nom de votre r\u00e9seau.",
+    "landing_wifi_tv_step2d": "Appuyez sur Lecture/Pause sur votre t\u00e9l\u00e9commande pour voir l\u2019\u00e9tat de votre r\u00e9seau et suivre les \u00e9tapes recommand\u00e9es.",
+    "landing_wifi_tv_step3": "Si vous n\u2019\u00eates pas connect\u00e9 ou si ne voyez pas le nom de votre r\u00e9seau, faites d\u00e9filer l\u2019\u00e9cran jusqu\u2019\u00e0 la section Wi-Fi. Ensuite, d\u00e9sactivez et r\u00e9activez le Wi-Fi.",
+    "landing_wifi_tv_step4": "Oubliez votre r\u00e9seau Wi-Fi, puis essayez de vous connecter \u00e0 nouveau. Pour oublier votre r\u00e9seau\u00a0:",
+    "landing_wifi_tv_step4a": "Acc\u00e9dez aux Param\u00e8tres de votre appareil Fire\u00a0TV.",
+    "landing_wifi_tv_step4b": "S\u00e9lectionnez R\u00e9seau.",
+    "landing_wifi_tv_step4c": "Appuyez sur le bouton Menu, puis sur le bouton S\u00e9lectionner de votre t\u00e9l\u00e9commande pour oublier le r\u00e9seau.",
+    "landing_wifi_tv_step4d": "Oubliez votre r\u00e9seau Wi-Fi, puis essayez de vous connecter \u00e0 nouveau. Pour oublier votre r\u00e9seau\u00a0:",
+    "landing_wifi_tv_step5": "Red\u00e9marrez votre modem et votre routeur. Si possible, rapprochez votre appareil Fire\u00a0TV et votre routeur l\u2019un de l\u2019autre. Pour red\u00e9marrer vos appareils connect\u00e9s au r\u00e9seau domestique\u00a0:",
+    "landing_wifi_tv_step5a": "D\u00e9branchez votre modem et votre routeur, puis patientez 1\u00a0minute.",
+    "landing_wifi_tv_step5b": "Branchez d\u2019abord votre modem et attendez que les lumi\u00e8res s\u2019allument et qu\u2019il se connecte \u00e0 Internet (environ 1\u00a0minute).",
+    "landing_wifi_tv_step5c": "Branchez ensuite votre routeur et attendez que les lumi\u00e8res s\u2019allument et qu\u2019il se connecte \u00e0 Internet (environ 1\u00a0minute).",
+    "landing_wifi_tv_step6": "R\u00e9tablissez les param\u00e8tres d\u2019usine de votre appareil Fire\u00a0TV.",
+    "landing_wifi_tv_steps": "Essayez cette proc\u00e9dure de r\u00e9solution de probl\u00e8mes si vous ne parvenez pas \u00e0 vous connecter au Wi-Fi, si vos vid\u00e9os sont mises en m\u00e9moire tampon ou si le message \u00ab\u00a0Accueil actuellement indisponible\u00a0\u00bb s\u2019affiche. Essayez de vous connecter \u00e0 votre r\u00e9seau Wi-Fi entre chaque \u00e9tape\u00a0:",
+    "no_network_header": "Impossible de connecter votre appareil Fire\u00a0TV au r\u00e9seau Wi-Fi",
+    "get_more_help_header": "J\u0027ai toujours besoin d\u0027aide",
+    "ask_community_content": "Vous souhaitez obtenir des r\u00e9ponses et des conseils aupr\u00e8s d\u0027autres clients de Fire\u0020TV\u0020?\u003cbr\u003e\u003cbr\u003eVisitez les forums Amazon ou scannez le code QR \u00e0 l\u0027aide de l\u0027appareil photo ou de l\u0027application de lecture de code QR de votre appareil mobile.\u003cbr\u003e\u003cbr\u003eSi le code QR ne fonctionne pas, vous pouvez saisir l\u0027URL dans un navigateur.",
+    "ask_community_title": "Demandez \u00e0 la communaut\u00e9",
+    "cantilever_help_article_view_on_phone": "Voir l\u0027article sur mon t\u00e9l\u00e9phone",
+    "full_help_content": "Pour scanner ce code QR, dirigez l\u0027appareil photo de votre appareil mobile ou l\u0027application de lecture de code QR vers le code QR. Vous serez redirig\u00e9 vers la page d\u0027aide pour les services et appareils num\u00e9riques.\u003cbr\u003e\u003cbr\u003eSi le code QR ne fonctionne pas, vous pouvez saisir l\u0027URL dans un navigateur.",
+    "qr_code_description": "Code\u0020QR",
+    "cantilever_help_qr_code_modal_close": "Fermer",
+    "offline_alternative_marker": "ou"
+  }
+}

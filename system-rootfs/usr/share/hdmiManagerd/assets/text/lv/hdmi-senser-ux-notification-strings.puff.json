@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "Neatbalstīts HDMI centrmezgls"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "Jūsu Fire TV ierīce ir savienota ar neatbalstītu HDMI centrmezglu. Tas var ietekmēt veiktspēju."
+        }
+    }
+}

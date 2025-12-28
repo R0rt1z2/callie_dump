@@ -1,0 +1,127 @@
+{
+     "compatible": "power_config",
+     "version": 1,
+
+     "global": {
+         "autosleep_forbidden": true
+     },
+
+     "perflock": {
+        "cpu" : {
+            "module": "/usr/lib/libperflock_sysfs.so.1",
+            "default": "normal",
+            "powersave": [
+                {
+                    "key": "/sys/devices/system/cpu/cpufreq/policy0/scaling_governor",
+                    "value": "schedutil"
+                }
+            ],
+            "normal": [
+                {
+                    "key": "/sys/devices/system/cpu/cpufreq/policy0/scaling_governor",
+                    "value": "schedutil"
+                }
+            ],
+            "performance": [
+                {
+                    "key": "/sys/devices/system/cpu/cpufreq/policy0/scaling_governor",
+                    "value": "performance"
+                }
+            ]
+        },
+         "network" : {
+             "module": "/usr/lib/libperflockwifi.so",
+             "default": "powersave",
+             "release": [
+                 {
+                     "key": "ace_wifi_power_save_on",
+                     "value": "1"
+                 }
+             ],
+             "powersave": [
+                 {
+                     "key": "ace_wifi_power_save_on",
+                     "value": "1"
+                 }
+             ],
+             "normal": [
+                 {
+                     "key": "ace_wifi_power_save_on",
+                     "value": "0"
+                 }
+             ],
+             "performance": [
+                 {
+                     "key": "ace_wifi_power_save_off",
+                     "value": ""
+                 }
+             ]
+         },
+         "display" : {
+             "module": "/usr/lib/libperflockdisplay.so",
+             "default": "release",
+             "release": [
+                 {
+                     "key": "pm_mode",
+                     "value": "sleep"
+                 }
+             ],
+             "powersave": [
+                 {
+                     "key": "pm_mode",
+                     "value": "active"
+                 }
+             ],
+             "normal": [
+                 {
+                     "key": "pm_mode",
+                     "value": "active"
+                 }
+             ],
+             "performance": [
+                 {
+                     "key": "pm_mode",
+                     "value": "active"
+                 }
+             ]
+         }
+     },
+     "legacy" : {
+         "standby_low" : {
+             "cpu" : "powersave",
+             "network" : "powersave",
+             "display" : "release",
+             "backlight" : "release"
+         },
+         "standby_med" : {
+             "cpu" : "normal",
+             "network" : "powersave",
+             "display" : "release",
+             "backlight" : "release"
+         },
+         "standby_high" : {
+             "cpu" : "performance",
+             "network" : "powersave",
+             "display" : "release",
+             "backlight" : "release"
+         },
+         "active_low" : {
+             "cpu" : "normal",
+             "network" : "powersave",
+             "display" : "release",
+             "backlight" : "release"
+         },
+         "active_med" : {
+             "cpu" : "normal",
+             "network" : "powersave",
+             "display" : "release",
+             "backlight" : "release"
+         },
+         "active_high" : {
+             "cpu" : "performance",
+             "network" : "powersave",
+             "display" : "release",
+             "backlight" : "release"
+         }
+     }
+ }

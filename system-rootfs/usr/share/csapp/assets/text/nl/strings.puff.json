@@ -1,0 +1,32 @@
+{
+  "note": "nl resources for CSApp. Automatically generated, do not modify.",
+  "resources": {
+    "landing_wifi_tv_step1": "Je Fire TV-apparaat opnieuw opstarten: koppel de stroomadapter los, wacht 1 minuut en sluit deze vervolgens weer aan.",
+    "landing_wifi_tv_step2": "De netwerkstatus op je Fire TV-apparaat controleren:",
+    "landing_wifi_tv_step2a": "Ga naar Instellingen.",
+    "landing_wifi_tv_step2b": "Selecteer Netwerk.",
+    "landing_wifi_tv_step2c": "Zoek je netwerknaam.",
+    "landing_wifi_tv_step2d": "Druk op Afspelen/pauzeren op je afstandsbediening om je netwerkstatus te zien en volg de aanbevolen stappen",
+    "landing_wifi_tv_step3": "Als je geen verbinding hebt of je netwerknaam niet ziet, scrol je omlaag naar Wifi. Schakel vervolgens Wifi uit en aan.",
+    "landing_wifi_tv_step4": "Vergeet je wifi-netwerk en probeer vervolgens opnieuw verbinding te maken. Je netwerk vergeten:",
+    "landing_wifi_tv_step4a": "Ga naar Instellingen op je Fire TV-apparaat.",
+    "landing_wifi_tv_step4b": "Selecteer Netwerk.",
+    "landing_wifi_tv_step4c": "Druk op de Menu-knop en vervolgens op de knop Selecteren op je afstandsbediening om het netwerk te vergeten.",
+    "landing_wifi_tv_step4d": "Vergeet je wifi-netwerk en probeer vervolgens opnieuw verbinding te maken. Je netwerk vergeten:",
+    "landing_wifi_tv_step5": "Je modem en router opnieuw opstarten. Zet je Fire TV-apparaat en je router indien mogelijk dichter bij elkaar. Je thuisnetwerkapparaten opnieuw opstarten:",
+    "landing_wifi_tv_step5a": "Koppel je modem en router los en wacht 1 minuut.",
+    "landing_wifi_tv_step5b": "Sluit eerst je modem aan en wacht tot de lampjes zijn ingeschakeld en je modem verbinding maakt met internet (ongeveer 1 minuut).",
+    "landing_wifi_tv_step5c": "Sluit je router aan en wacht tot de lampjes zijn ingeschakeld en je router verbinding maakt met internet (ongeveer 1 minuut).",
+    "landing_wifi_tv_step6": "Je Fire TV-apparaat terugzetten naar de fabrieksinstellingen.",
+    "landing_wifi_tv_steps": "Probeer deze stappen om problemen op te lossen als je geen verbinding kunt maken met wifi, als je video's bufferen of als je de melding 'Home is momenteel niet beschikbaar' ziet. Probeer tussen elke stap verbinding te maken met je wifi-netwerk:",
+    "no_network_header": "Kan je Fire TV-apparaat niet met wifi verbinden",
+    "get_more_help_header": "Krijg meer hulp",
+    "ask_community_title": "Vraag het aan de community",
+    "ask_community_content": "Wil je antwoorden en advies vinden van andere Fire\u0020TV-klanten?\u003cbr\u003e\u003cbr\u003eBezoek de Amazon Forums of scan de QR-code met de camera of QR-codelezers app op je mobiele apparaat.\u003cbr\u003e\u003cbr\u003eAls de QR-code niet werkt, kun je de URL invoeren in een browser.",
+    "cantilever_help_article_view_on_phone": "Artikel bekijken op mijn telefoon",
+    "full_help_content": "Om deze QR-code te scannen, moet je de camera van je mobiele apparaat of de reader-app voor QR-codes op de QR-code richten. Je wordt doorgestuurd naar Digitale services en apparaatondersteuning.\u003cbr\u003e\u003cbr\u003eAls de QR-code niet werkt, kun je de URL invoeren in een browser.",
+    "qr_code_description": "QR-code",
+    "cantilever_help_qr_code_modal_close": "Sluiten",
+    "offline_alternative_marker": "of"
+  }
+}

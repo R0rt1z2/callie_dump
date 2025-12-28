@@ -1,0 +1,14 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 32,
+    "gender": "Female",
+    "language_codes": [
+        "es-ES"
+    ],
+    "language_model_name": "spanish",
+    "lex_addenda_file_path": "es_lucia_addenda.lex",
+    "name": "es_es_lucia",
+    "visible_name": "Lucia",
+    "ntts_pitch_dsp_min_f0": 150
+}

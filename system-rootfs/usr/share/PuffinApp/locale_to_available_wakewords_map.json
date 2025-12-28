@@ -1,0 +1,24 @@
+{
+  "configurations": {
+    "wakeWords": [
+      {
+        "values": [
+          ["ALEXA"]
+        ],
+        "scopes": ["DEFAULT"]
+      }
+    ],
+    "locales": ["de-DE","en-AU","en-CA","en-GB","en-IN","en-US","es-ES","es-MX","es-US","fr-CA","fr-FR","hi-IN","it-IT","ja-JP","pt-BR","ar-SA","nl-NL"],
+    "localeCombinations": [
+      ["es-US", "en-US"],
+      ["en-US", "es-US"],
+      ["pt-BR", "en-US"],
+      ["en-US", "pt-BR"],
+      ["en-US", "ja-JP"],
+      ["ja-JP", "en-US"],
+      ["en-CA", "fr-CA"],
+      ["fr-CA", "en-CA"],
+      ["en-IN", "hi-IN"],
+      ["hi-IN", "en-IN"]    ]
+  }
+}

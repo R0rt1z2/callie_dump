@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: alexa-alerts-extension-
+Description: 
+URL: 
+Version: ..
+Libs: -L${libdir} -lalexa-alerts-extension
+Cflags: -I${includedir}

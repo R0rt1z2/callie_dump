@@ -1,0 +1,8 @@
+[Unit]
+Description=Monitor /tmp/SystemGlassOnDeviceTools/SystemGlass.enable for SystemGlass service
+
+[Path]
+PathExists=/tmp/SystemGlassOnDeviceTools/SystemGlass.enable
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include
+ 
+Name: DataStoreClient-1.0.0
+Description: DataStore Client
+URL: https://code.amazon.com/packages/SarasDataStoreService
+Version: 1.0.0
+Libs: -L${libdir} -lDataStoreClient
+Cflags: -I${includedir}

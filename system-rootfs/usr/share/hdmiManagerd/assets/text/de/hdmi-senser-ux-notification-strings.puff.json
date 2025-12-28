@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "Nicht unterstützter HDMI-Hub"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "Fire TV ist mit einem nicht unterstützten HDMI-Hub verbunden. Dadurch kann die Leistung beeinträchtigt werden."
+        }
+    }
+}

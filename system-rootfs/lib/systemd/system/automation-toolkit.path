@@ -1,0 +1,5 @@
+[Path]
+PathExists=/tmp/automation-toolkit.enable
+
+[Install]
+WantedBy=multi-user.target

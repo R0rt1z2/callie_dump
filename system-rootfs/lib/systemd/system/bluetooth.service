@@ -1,0 +1,74 @@
+[Unit]
+Description=Acs BT service
+After=ace_eventmgr.service audioserver.service dbus.socket
+Wants=ace_eventmgr.service service-registrar.service
+PartOf=service-registrar.service
+
+[Service]
+User=bt
+Group=bt
+
+SupplementaryGroups=aipc
+SupplementaryGroups=kvstore
+SupplementaryGroups=input
+SupplementaryGroups=tty
+
+# Provide bluetooth service accesss to reserved blocks
+# for disk-full handling.
+SupplementaryGroups=reserved_disk
+
+ExecStart=/usr/bin/btmanagerd
+Restart=always
+
+RuntimeDirectory=bluetooth
+
+ReadWritePaths=/var/lib/data/ace/aipc/
+ReadWritePaths=/var/lib/bluetooth/
+ReadWritePaths=/var/lib/bluetooth/logs/
+
+SystemCallFilter=@system-service @network-io
+SystemCallErrorNumber=EPERM
+
+
+# Fortification of the service
+# CapabilityBoundingSet=none cannot be set since CAP_SYS_NICE is needed for
+# setting thread priority for the BT audio functionality.
+CapabilityBoundingSet=CAP_SYS_NICE
+AmbientCapabilities=CAP_SYS_NICE
+
+SmackProcessLabel=System
+
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+PrivateTmp=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ProtectKernelLogs=true
+ProtectClock=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+
+# Need to grant access to /dev/binder and /dev/stpbt if PrivateDevices set to true.
+PrivateDevices=true
+DeviceAllow=/dev/binder rw
+BindPaths=-/dev/binder
+ReadWritePaths=-/dev/binder
+DeviceAllow=/dev/stpbt rw
+BindPaths=-/dev/stpbt
+ReadWritePaths=-/dev/stpbt
+DeviceAllow=/dev/uhid rw
+BindPaths=-/dev/uhid
+ReadWritePaths=-/dev/uhid
+
+# Since ProtectClock=true sets "DeviceAllow=char-rtc r" implicitly and PrivateDevices=true prevents device access,
+# we need to explicitly specify which device files we have access to
+DeviceAllow=/dev/input rw
+BindPaths=-/dev/input
+ReadWritePaths=-/dev/input
+DeviceAllow=/dev/uinput rw
+BindPaths=-/dev/uinput
+ReadWritePaths=-/dev/uinput
+
+[Install]
+WantedBy=multi-user.target

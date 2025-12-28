@@ -1,0 +1,95 @@
+{
+    "US": {
+      "ForumsUrl": "https://www.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://a.co/8HcN9v6",
+      "OfflineHelpTinyUrl_es": "https://a.co/d/hUwcPOZ",
+      "MessageUsUrl": "https://a.co/9UmsE6N"
+    },
+    "CA": {
+      "ForumsUrl": "ca.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://a.co/7ln7KpS",
+      "OfflineHelpTinyUrl_fr": "https://a.co/d/9kGAsmE",
+      "MessageUsUrl": "https://www.amazon.ca/devicesupport/topic/help"
+    },
+    "UK": {
+      "ForumsUrl": "uk.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://amzn.eu/12No0ZK",
+      "MessageUsUrl": "https://www.amazon.co.uk/devicesupport/topic/help"
+    },
+    "IE": {
+      "ForumsUrl": "uk.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://amzn.eu/12No0ZK",
+      "MessageUsUrl": "https://www.amazon.co.uk/devicesupport/topic/help"
+    },
+    "GB": {
+      "ForumsUrl": "uk.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://amzn.eu/12No0ZK",
+      "MessageUsUrl": "https://www.amazon.co.uk/devicesupport/topic/help"
+    },
+    "DE": {
+      "ForumsUrl": "de.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://amzn.eu/5jxKlzw",
+      "OfflineHelpTinyUrl_en": "https://amzn.eu/d/1aRfr0F",
+      "OfflineHelpTinyUrl_de": "https://amzn.eu/d/6yhN0OL",
+      "MessageUsUrl": "https://www.amazon.de/devicesupport/topic/help"
+    },
+    "ES": {
+      "ForumsUrl": "es.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://amzn.eu/cdT4ICH",
+      "OfflineHelpTinyUrl_pt": "https://amzn.eu/d/haxTCtc",
+      "MessageUsUrl": "https://www.amazon.es/devicesupport/topic/help"
+    },
+    "JP": {
+      "ForumsUrl": "jp.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://a.co/achKs4X",
+      "OfflineHelpTinyUrl_ja": "https://a.co/d/gdm6EXg",
+      "MessageUsUrl": "https://www.amazon.co.jp/devicesupport/topic/help"
+    },
+    "IN": {
+      "ForumsUrl": "in.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://amzn.eu/hNNOqOB",
+      "OfflineHelpTinyUrl_hi": "https://amzn.eu/d/4SiV5aI",
+      "MessageUsUrl": "https://www.amazon.in/devicesupport/topic/help"
+    },
+    "FR": {
+      "ForumsUrl": "fr.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://amzn.eu/ir49Ci5",
+      "MessageUsUrl": "https://www.amazon.fr/devicesupport/topic/help"
+    },
+    "BR": {
+      "ForumsUrl": "br.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://a.co/15dUfwG",
+      "MessageUsUrl": "https://www.amazon.com.br/devicesupport/topic/help"
+    },
+    "IT": {
+      "ForumsUrl": "it.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://amzn.eu/6O4PfLV",
+      "MessageUsUrl": "https://www.amazon.it/devicesupport/topic/help"
+    },
+    "AU": {
+      "ForumsUrl": "au.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://a.co/1aTGesp",
+      "MessageUsUrl": "https://www.amazon.com.au/devicesupport/topic/help"
+    },
+    "MX": {
+      "ForumsUrl": "mx.amazonforum.com",
+      "OfflineHelpTinyUrl": "https://a.co/iUH7xFK",
+      "MessageUsUrl": "https://www.amazon.com.mx/devicesupport/topic/help"
+    },
+    "SE": {
+      "MarketplaceOverride": "A2NODRKZP88ZB9",
+      "OfflineHelpTinyUrl": "https://amzn.eu/czSzorM",
+      "MessageUsUrl": "https://www.amazon.se/devicesupport/topic/help"
+    },
+    "CN": {
+      "OfflineHelpTinyUrl": "https://z.cn/9kt5XAt"
+    },
+    "PL": {
+      "OfflineHelpTinyUrl": "https://amzn.eu/dSVgd3Y",
+      "MessageUsUrl": "https://www.amazon.pl/devicesupport/topic/help"
+    },
+    "NL": {
+      "OfflineHelpTinyUrl": "https://amzn.eu/2rm3iRn",
+      "MessageUsUrl": "https://www.amazon.nl/devicesupport/topic/help"
+    }
+}

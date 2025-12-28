@@ -1,0 +1,32 @@
+{
+  "note": "es resources for CSApp. Automatically generated, do not modify.",
+  "resources": {
+    "landing_wifi_tv_step1": "Reinicia el dispositivo Fire TV: desconecta el adaptador de corriente, espera 1 minuto y vuelve a enchufarlo.",
+    "landing_wifi_tv_step2": "Comprueba el estado de la red en tu dispositivo Fire TV:",
+    "landing_wifi_tv_step2a": "Ve a Configuraci\u00f3n.",
+    "landing_wifi_tv_step2b": "Selecciona Red.",
+    "landing_wifi_tv_step2c": "Busca el nombre de tu red.",
+    "landing_wifi_tv_step2d": "Pulsa Reproducir/Pausar en el mando a distancia para ver el estado de la red y sigue los pasos recomendados.",
+    "landing_wifi_tv_step3": "Si no hay conexi\u00f3n o no ves el nombre de tu red, despl\u00e1zate hacia abajo hasta wifi. A continuaci\u00f3n, desactiva y activa el wifi.",
+    "landing_wifi_tv_step4": "Olvida la red wifi e intenta conectarte de nuevo. Para olvidar la red:",
+    "landing_wifi_tv_step4a": "Ve a Configuraci\u00f3n en tu dispositivo Fire TV.",
+    "landing_wifi_tv_step4b": "Selecciona Red.",
+    "landing_wifi_tv_step4c": "Pulsa el bot\u00f3n Men\u00fa y, a continuaci\u00f3n, el bot\u00f3n Seleccionar del mando a distancia para olvidar la red.",
+    "landing_wifi_tv_step4d": "Olvida la red wifi e intenta conectarte de nuevo. Para olvidar la red:",
+    "landing_wifi_tv_step5": "Reinicia el m\u00f3dem y el r\u00fater. Si es posible, coloca el dispositivo Fire TV cerca del r\u00fater. Para reiniciar los dispositivos de la red dom\u00e9stica:",
+    "landing_wifi_tv_step5a": "Desconecta el m\u00f3dem y el r\u00fater y espera 1 minuto.",
+    "landing_wifi_tv_step5b": "Conecta primero el m\u00f3dem y espera a que se enciendan las luces y a que se conecte a internet (tardar\u00e1 aproximadamente 1 minuto).",
+    "landing_wifi_tv_step5c": "Conecta el r\u00fater y espera a que se enciendan las luces y a que se conecte a internet (tardar\u00e1 aproximadamente 1 minuto).",
+    "landing_wifi_tv_step6": "Restablece la configuraci\u00f3n de f\u00e1brica del dispositivo Fire TV.",
+    "landing_wifi_tv_steps": "Prueba estos pasos para solucionar problemas si no puedes conectarte a la red wifi, si tus v\u00eddeos no se terminan de cargar o si ves \u201cEl hogar no est\u00e1 disponible por el momento\u201d. Intenta conectarte a la red wifi despu\u00e9s de cada paso:",
+    "no_network_header": "No puedes conectar tu dispositivo Fire TV a una red wifi.",
+    "get_more_help_header": "Obt\u00e9n m\u00e1s ayuda",
+    "ask_community_title": "Preguntar a la comunidad",
+    "cantilever_help_article_view_on_phone": "Ver el art\u00edculo en mi tel\u00e9fono",
+    "full_help_content": "Para escanear este c\u00f3digo QR, orienta la c\u00e1mara o la aplicaci\u00f3n de lector de c\u00f3digo QR de tu dispositivo m\u00f3vil al c\u00f3digo QR. Se te redirigir\u00e1 a Ayuda de Dispositivos y Servicios Digitales.<br><br>Si el c\u00f3digo QR no funciona, puedes introducir la URL en el navegador.",
+    "ask_community_content": "\u00bfQuieres encontrar respuestas y consejos de otros clientes de Fire TV?<br><br>Visita los foros de Amazon o escanea el c\u00f3digo QR con la c\u00e1mara o la aplicaci\u00f3n del lector de c\u00f3digos QR de tu dispositivo m\u00f3vil.<br><br>Si el c\u00f3digo QR no funciona, puedes introducir la URL en un navegador.",
+    "qr_code_description": "C\u00f3digo QR",
+    "cantilever_help_qr_code_modal_close": "Cerrar",
+    "offline_alternative_marker": "o"
+  }
+}

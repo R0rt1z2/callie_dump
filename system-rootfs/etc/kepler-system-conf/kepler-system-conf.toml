@@ -1,0 +1,3732 @@
+# This file is auto-generated. Do not take a direct dependency on it.
+
+[[message]]
+uri = "broadcast://*/com.amazon.location.service/status/ready"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.location.service/status/restricted-mode-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.location.service/status/restricted-mode-disabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.location.service/tracking/nmea-string"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.location.privilege.access.fine",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.location.service/tracking/location-update"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.location.privilege.access.fine",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.location.service/tracking/location-ex-update"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.location.privilege.access.fine",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.location.service/tracking/restricted-nmea-string"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.location.privilege.access.fine", "com.amazon.location.privilege.system",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.location.service/tracking/restricted-location-update"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.location.privilege.access.fine", "com.amazon.location.privilege.system",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.location.service/tracking/restricted-location-ex-update"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.location.privilege.access.fine", "com.amazon.location.privilege.system",]
+
+[[message]]
+uri = "unicast://*/device-messaging/message"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.device-messaging.privilege.internal.access",]
+
+[[message]]
+uri = "unicast://*/device-messaging/payload"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.device-messaging.privilege.internal.access",]
+
+[[message]]
+uri = "unicast://*/com.amazon.device.messaging/message"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.device-messaging.privilege.access",]
+
+[[message]]
+uri = "unicast://*/com.amazon.device.messaging/payload"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.device-messaging.privilege.access",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.messaging/todo/item"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.system_time/time-changed"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.kepler.datetime/time-zone/changed"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.power/state/exit-sleep"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.power.privilege.state.exit-sleep",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.time_config/time/time-zone-changed"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.time_config/time/display-time-offset-changed"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.time_config/time/system-time-changed"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.external-storage-manager/state"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.external-storage-manager.privilege.state",]
+
+[[message]]
+uri = "broadcast://com.amazon.hdmi.control.manager/cec"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.hdmi.privilege.cecrawmessage",]
+
+[[message]]
+uri = "broadcast://com.amazon.hdmi.control.manager/device_added"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.hdmi.privilege.deviceinfo",]
+
+[[message]]
+uri = "broadcast://com.amazon.hdmi.control.manager/device_removed"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.hdmi.privilege.deviceinfo",]
+
+[[message]]
+uri = "broadcast://com.amazon.hdmi.control.manager/device_updated"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.hdmi.privilege.deviceinfo",]
+
+[[message]]
+uri = "broadcast://com.amazon.hdmi.control.manager/power_state"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.hdmi.privilege.deviceinfo",]
+
+[[message]]
+uri = "broadcast://com.amazon.hdmi.control.manager/active_source"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.hdmi.privilege.deviceinfo",]
+
+[[message]]
+uri = "broadcast://com.amazon.hdmi.control.manager/audio_status"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.hdmi.privilege.deviceinfo",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.netdatausage.service/onAppDataLimitStateChange"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.network.privilege.datausage.events",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.netdatausage.service/onInterfaceDataLimitStateChange"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.network.privilege.datausage.events",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.usermanagerservice/profile/created"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.user-management.privilege.profiles.message.access",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.usermanagerservice/profile/deleted"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.user-management.privilege.profiles.message.access",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.usermanagerservice/profile/changed"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.user-management.privilege.profiles.message.access",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.usermanagerservice/profile/inappprofileswitch"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.user-management.privilege.profiles.message.access",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.usermanagerservice/profile/state_changed"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.user-management.privilege.profiles.message.access",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.usermanagerservice/profile/switch"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.user-management.privilege.profiles.message.access",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.usermanagerservice/service/started"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.user-management.privilege.profiles.message.access",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.usermanagerservice/profile/enabled-profiles-fetched"
+sender-privileges = [ "self",]
+receiver-privileges = [ "self",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.datastore.rdb/table_update/reserved/_amazon_kepler_tv_database"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.datastore.rdb.privilege.read",]
+
+[[message]]
+uri = "unicast://*/com.amazon.kepler.notifications/notification_removal"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.lifecycle_management/splash-screen/show"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.kepler.lifecycle_management.privilege.splash-screen",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.lifecycle_management/splash-screen/stop"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.kepler.lifecycle_management.privilege.splash-screen",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.lifecycle_management/state-change/launch"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.kepler.lifecycle_management.privilege.state-change",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.lifecycle_management/state-change/start"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.kepler.lifecycle_management.privilege.state-change",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.lifecycle_management/state-change/stop"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.kepler.lifecycle_management.privilege.state-change",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.lifecycle_management/state-change/foreground"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.kepler.lifecycle_management.privilege.state-change",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.lifecycle_management/state-change/background"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.kepler.lifecycle_management.privilege.state-change",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.lifecycle_management/shutdown/app-exit-complete"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.kepler.lifecycle_management.privilege.device-shutdown",]
+
+[[message]]
+uri = "broadcast://com.amazon.kepler.lifecycle_management/state-change/nightmode-timeout"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.kepler.lifecycle_management.privilege.state-change",]
+
+[[message]]
+uri = "unicast://*/com.amazon.kepler.experimental.app_storage_management_2024_06/StorageCleared"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "os://home"
+sender-privileges = [ "*",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "os://launch-delegate"
+sender-privileges = [ "com.amazon.kepler.os_messages.privilege.launch-delegate",]
+receiver-privileges = [ "com.amazon.kepler.os_messages.privilege.launch-delegate-app",]
+
+[[message]]
+uri = "os://settings"
+sender-privileges = [ "*",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "os://request-privilege"
+sender-privileges = [ "*",]
+receiver-privileges = [ "com.amazon.messaging.privilege.assume-user-consent-app-role",]
+
+[[message]]
+uri = "os://captiveportal"
+sender-privileges = [ "*",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "os://uri-conflict-resolver"
+sender-privileges = [ "com.amazon.messaging.privilege.launch-conflict-resolver",]
+receiver-privileges = [ "com.amazon.messaging.privilege.assume-conflict-resolver-role",]
+
+[[message]]
+uri = "os://ambient-component"
+sender-privileges = [ "*",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "os://still-watching"
+sender-privileges = [ "com.amazon.messaging.privilege.launch-still-watching",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "os://app-failure"
+sender-privileges = [ "com.amazon.messaging.privilege.app-failure",]
+receiver-privileges = [ "com.amazon.messaging.privilege.assume-app-failure-role",]
+
+[[message]]
+uri = "amzn://apps"
+sender-privileges = [ "*",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "amzns://apps"
+sender-privileges = [ "*",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "http://www.amazon.com/gp/mas/dl/android"
+sender-privileges = [ "*",]
+receiver-privileges = [ "com.amazon.messaging.privilege.assume-app-details-provider-role",]
+
+[[message]]
+uri = "https://www.amazon.com/gp/mas/dl/android"
+sender-privileges = [ "*",]
+receiver-privileges = [ "com.amazon.messaging.privilege.assume-app-details-provider-role",]
+
+[[message]]
+uri = "http://"
+sender-privileges = [ "*",]
+receiver-privileges = [ "com.amazon.messaging.privilege.assume-default-browser-role",]
+
+[[message]]
+uri = "https://"
+sender-privileges = [ "*",]
+receiver-privileges = [ "com.amazon.messaging.privilege.assume-default-browser-role",]
+
+[[message]]
+uri = "os://browser"
+sender-privileges = [ "*",]
+receiver-privileges = [ "com.amazon.messaging.privilege.assume-default-browser-role",]
+
+[[message]]
+uri = "broadcast://com.amazon.kepler.packages/package/installed"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.kepler.packages.privilege.message.access",]
+
+[[message]]
+uri = "broadcast://com.amazon.kepler.packages/package/updated"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.kepler.packages.privilege.message.access",]
+
+[[message]]
+uri = "broadcast://com.amazon.kepler.packages/package/updating"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.kepler.packages.privilege.message.access",]
+
+[[message]]
+uri = "broadcast://com.amazon.kepler.packages/package/uninstalled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.kepler.packages.privilege.message.access",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/resource/level"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.resource.level",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/pressure/resource"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/pressure/memory/on-trim"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/pressure/cpu/on-trim"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/pressure/io/on-trim"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/task/start"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/task/stop"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/service/start"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/service/stop"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/service/normal/start"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/service/normal/stop"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/service/persistent/start"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/service/persistent/stop"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/stem/start"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/stem/stop"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/task/unscheduled/start"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/task/unscheduled/stop"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/task/normal/start"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/task/normal/stop"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/task/urgent/start"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.resmgr/schedule/task/urgent/stop"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.resmgr.schedule",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.idle/state/not_idle"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.idle.state",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.idle/state/idle/screensaver"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.idle.state",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.idle/state/idle/display_off"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.idle.state",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.idle/time_to_screensaver"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.idle.timer",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.package-installer/install/completed"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.package.install",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.kepler.package-installer/uninstall/completed"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.privilege.package.uninstall",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/VoiceViewEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/ScreenMagnifierEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/ColorInversionEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/ColorCorrectionMode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/RttEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.RttEnabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/ClosedCaptioningEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefTextSize"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefTextColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefFont"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefEdgeStyle"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefBgColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefWindowBgColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefTextColorOpacity"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefTextBgOpacity"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefWindowBgColorOpacity"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/WebSettingsForPV"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.WebSettingsForPV",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/AlexaCaptioningEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlexaCaptioningEnabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/AlxCapPrefTextSize"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxCapPrefTextSize",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/AlxCapPrefTextColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxCapPrefTextColor",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/AlxCapPrefFont"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxCapPrefFont",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/AlxCapCapitalization"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxCapCapitalization",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/AlxCapPrefEdgeStyle"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxCapPrefEdgeStyle",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/AlxPrefPrefBgColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxPrefPrefBgColor",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/AlxCapPrefWindowBgColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxCapPrefWindowBgColor",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CallCaptionsEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CallCaptionsEnabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CallCapPrefTextSize"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CallCapPrefTextSize",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CallCapPrefTextColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CallCapPrefTextColor",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CallCapPrefFont"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CallCapPrefFont",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CallCapPrefBgColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CallCapPrefBgColor",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/TapToAlexaEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.TapToAlexaEnabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CommsWithoutSpeechEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CommsWithoutSpeechEnabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/TextBannerEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/HighContrastTextEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/PreferAudioDescription"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/TimeToTakeAction"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/retail-demo/demo-type"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.demo-type",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/retail-demo/persist-demo-mode-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.persist-demo-mode-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/power-daemon-metrics/cache-interval-ms"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.power-daemon-metrics.cache-interval-ms",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/power-daemon-metrics/total-samples"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.power-daemon-metrics.total-samples",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/configuration/locale"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/configuration/time-zone"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/configuration/hour-clock-system"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/configuration/day-night-mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/configuration/color-theme"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/privacy-preferences/logging-analytics"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.logging-analytics",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/privacy-preferences/logging-critical"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.logging-critical",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/privacy-preferences/logging-consent"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.logging-consent",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/privacy-preferences/microphone"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.microphone",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/privacy-preferences/camera"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.camera",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/privacy-preferences/location-fine"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.location-fine",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/privacy-preferences/location-coarse"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.location-coarse",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/privacy-preferences/calendar"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.calendar",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/privacy-preferences/contacts"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.contacts",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/privacy-preferences/photos"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.photos",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/privacy-preferences/biometrics"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.biometrics",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/privacy-preferences/bluetooth"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.bluetooth",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/build-variant"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/os-version"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/build-desc"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/profile"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/product-model"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/product-manufacturer"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/launch-delegate/policy"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.launch-delegate.policy",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/SunriseEffectEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.SunriseEffectEnabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/hdmi-control-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.hdmi-control-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/launch-delegate/list"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.launch-delegate.list",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/amazon-kids/is-supported"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.amazon-kids.is-supported",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/amazon-kids/app-request"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.amazon-kids.app-request",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/amazon-kids/alexa-state"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.amazon-kids.alexa-state",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/boot/prod_device"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.boot.prod_device",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/boot/kernel_unlocked"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.boot.kernel_unlocked",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/boot/dm_verity_off"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.boot.dm_verity_off",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/boot/secure_cpu"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.boot.secure_cpu",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/boot/rpmb_state"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.boot.rpmb_state",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/boot/smack_logging"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.boot.smack_logging",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon-internal/cached-pin"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon-internal.cached-pin",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon/is-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.is-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/security/secure-access"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.security.secure-access",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/opt-outs/3p-user-action"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.opt-outs.3p-user-action",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/developer/vda_developer_mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.developer.vda_developer_mode",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/developer/vda_network_mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.developer.vda_network_mode",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/developer/vda_tcp_port"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.developer.vda_tcp_port",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/device-friendly-name"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/probabilisticguardalloc/enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.probabilisticguardalloc.enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/runtime-restriction/privileges"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.runtime-restriction.privileges",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/runtime-restriction/displays"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.runtime-restriction.displays",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pact/surface_consent"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pact.surface_consent",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pact/avl"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pact.avl",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pact/gvl"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pact.gvl",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/security/developer_mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.security.developer_mode",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/wake-up-handler/last-consent-check-time"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.wake-up-handler.last-consent-check-time",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/are-you-still-watching/still-watching-timeout"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.are-you-still-watching.still-watching-timeout",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/software-version"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/hardware-name"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/sysui/no-lost-remote"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.sysui.no-lost-remote",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/camera/operational-state"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.camera.operational-state",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/identifiers/device-friendly-name"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.identifiers.device-friendly-name",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/device-type-id"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.device-type-id",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/product-name"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.product-name",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/device-serial"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.device-serial",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/AlexaCaptionsEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlexaCaptionsEnabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/tap-to-alexa-toggle"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.tap-to-alexa-toggle",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/override-locale-time-format"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.override-locale-time-format",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/TestPluginEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.TestPluginEnabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/TestPluginSetting"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.TestPluginSetting",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CCPrefTextSize"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CCPrefTextSize",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CCPrefTextColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CCPrefTextColor",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CCPrefFont"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CCPrefFont",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/accessibility/CCPrefEdgeStyle"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CCPrefEdgeStyle",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/retail-demo/dcs-url"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.dcs-url",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/retail-demo/device-correlation-id"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.device-correlation-id",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/retail-demo/experience-mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.experience-mode",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/retail-demo/settings-last-sync-time"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.settings-last-sync-time",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/retail-demo/retry-fallback"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.retry-fallback",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/configuration/music-visualizer"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.configuration.music-visualizer",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/configuration/developer_mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.configuration.developer_mode",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/package-name"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.package-name",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/bt-device-name"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.bt-device-name",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/bootloader"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.bootloader",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/build-fingerprint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.build-fingerprint",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/build-tags"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.build-tags",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/device-info/product-id"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.product-id",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.AlexaAccountManagerdeviceOpMode",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/AlexaChildDirectedlockMode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.AlexaChildDirectedlockMode",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/audio-options"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.audio-options",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/developer_mode_dnp_count"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.developer_mode_dnp_count",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/display-options-beta-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.display-options-beta-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/LiveView"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.LiveView",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/wifi-locker-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.wifi-locker-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/sync-amazon-content"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.sync-amazon-content",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/country_code"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.country_code",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/language_locale"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.language_locale",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/surround-sound"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.surround-sound",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/navigation-sound"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.navigation-sound",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/dcos-endpoint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.dcos-endpoint",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/connected_fire_tv_soundbar"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.connected_fire_tv_soundbar",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/non-fastlane-flag"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.non-fastlane-flag",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/settings-flow-flag"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.settings-flow-flag",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/ScreenControllerPolicy"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.ScreenControllerPolicy",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/ProjectionDeviceId"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.ProjectionDeviceId",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/ProjectionType"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.ProjectionType",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/ObservableLogLevel"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.ObservableLogLevel",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/ObservableLogTimeout"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.ObservableLogTimeout",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/feature-developer-mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.feature-developer-mode",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings-restriction/WebBrowserEnablement"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings-restriction.WebBrowserEnablement",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/AudioAlert"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.AudioAlert",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/amazon-soundbar-feature-flag"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.amazon-soundbar-feature-flag",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/profile-sharing-feature-flag"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.profile-sharing-feature-flag",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/prime-video-feature-flag"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.prime-video-feature-flag",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/SecurityRecordingEnablement"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.SecurityRecordingEnablement",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/SecuritySnapshotEnablement"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.SecuritySnapshotEnablement",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/SecurityKvsChannelName"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.SecurityKvsChannelName",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/SecurityDeviceId"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.SecurityDeviceId",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/DefaultSecurityRecordingTimeInSec"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.DefaultSecurityRecordingTimeInSec",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/amazon-kids/app-allowlist"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.amazon-kids.app-allowlist",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/amazon-kids/app-store-set"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.amazon-kids.app-store-set",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon-internal/pin_operations_mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon-internal.pin_operations_mode",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon-internal/cached-pin-value"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon-internal.cached-pin-value",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon-internal/spinner-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon-internal.spinner-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon/project-fork-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.project-fork-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon/capability-exists-for-device"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.capability-exists-for-device",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/multimedia/group-ipc-buffer-count"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.group-ipc-buffer-count",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/multimedia/mediaTransform-decrypt-bufferpool-min-count"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.mediaTransform-decrypt-bufferpool-min-count",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/multimedia/mediaTransform-decrypt-bufferpool-max-count"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.mediaTransform-decrypt-bufferpool-max-count",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/multimedia/renderer-alignment"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.renderer-alignment",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/multimedia/mediaTransform-frameAlignment"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.mediaTransform-frameAlignment",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/multimedia/mediaTransform-v4l2-hevc_decName"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.mediaTransform-v4l2-hevc_decName",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/multimedia/mediaTransform-decoder-capture-io-mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.mediaTransform-decoder-capture-io-mode",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/multimedia/mediaTransform-v4l2converter-propose-allocation"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.mediaTransform-v4l2converter-propose-allocation",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/multimedia/enable_decoder_compression"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.enable_decoder_compression",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/security/allow_vsh"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.security.allow_vsh",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/idle/TimeoutToScreenOff"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.idle.TimeoutToScreenOff",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/idle/TimeoutToScreensaver"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.idle.TimeoutToScreensaver",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/idle/enableScreensaver"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.idle.enableScreensaver",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/geolocation-eca/enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.geolocation-eca.enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/resource-manager/power-config-state"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.resource-manager.power-config-state",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/resource-manager/ui-mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.resource-manager.ui-mode",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/resource-manager/day-night-mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.resource-manager.day-night-mode",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/resource-manager/__test__"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.resource-manager.__test__",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/qasf-consent/observability"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.qasf-consent.observability",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/power-day-mode-dim/status"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.power-day-mode-dim.status",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/netflixta/esn"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.netflixta.esn",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/persist-vts-bootid"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-vts-bootid",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/persist-otad-bootid"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-otad-bootid",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/oobe/oobe-complete"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.oobe.oobe-complete",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/persist-puffin_app-from_shutdown"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-puffin_app-from_shutdown",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/persist-puffin_app-from_crash"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-puffin_app-from_crash",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/persist-amazon-scl-host"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-amazon-scl-host",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/supportedLocales"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.supportedLocales",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/comms-active"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.comms-active",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/in-call"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.in-call",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/live-view"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.live-view",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/alexa-premium-default-status"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.alexa-premium-default-status",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/locale"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.locale",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/persist-otad-update_count"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-otad-update_count",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/oobe/ota-reboot-saved"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.oobe.ota-reboot-saved",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/override-locale-time-format"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.override-locale-time-format",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/locales"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.locales",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/oobe/locale-saved"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.oobe.locale-saved",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/oobe/ota-complete"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.oobe.ota-complete",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/oobe/registration-complete"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.oobe.registration-complete",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/content-personalization-settings/enablement"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.content-personalization-settings.enablement",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/content-personalization-settings/launch-consent"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.content-personalization-settings.launch-consent",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/persist-otad-target_sw_version"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-otad-target_sw_version",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/persist-otad-ux-target_sw_version"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-otad-ux-target_sw_version",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/persist-otad-ux-bootid"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-otad-ux-bootid",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/easyupgrade/eu-restore-complete"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.easyupgrade.eu-restore-complete",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/wakeword"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.wakeword",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/RequestedLocales"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.RequestedLocales",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/setupModePrivileges"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.setupModePrivileges",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/MaximumVolumeLimit"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.MaximumVolumeLimit",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/do-not-disturb"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.do-not-disturb",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/persist-puffin-i18nConfig"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-puffin-i18nConfig",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/persist-assetmgrd-updateIntSec"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-assetmgrd-updateIntSec",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/persist-memtotal"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-memtotal",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/debug-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.debug-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/is_asp_supported"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.is_asp_supported",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/comms-callId"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.comms-callId",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/eeroinsided-mesh-status"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.eeroinsided-mesh-status",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/userprofilemanager/child-profile-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.userprofilemanager.child-profile-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/puffin-app/comms-tap"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.comms-tap",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pin-policy/requirePinForAdultProfile"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pin-policy.requirePinForAdultProfile",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/ambient/max-image-resolution"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.ambient.max-image-resolution",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/ambient/max-video-resolution"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.ambient.max-video-resolution",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/ambient/cache-size-limit-mb"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.ambient.cache-size-limit-mb",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon/pin-protect-app-launch-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.pin-protect-app-launch-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon/pin-protect-purchases-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.pin-protect-purchases-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon/pin-protect-profile-switch-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.pin-protect-profile-switch-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon/content-restriction-level"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.content-restriction-level",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon-grace-period/last-ld-target"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon-grace-period.last-ld-target",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon-grace-period/level-two-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon-grace-period.level-two-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon/last-ld-target"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.last-ld-target",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/pcon/level-two-grace-period-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.level-two-grace-period-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/data-usage-monitoring"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.data-usage-monitoring",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/video-quality"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.video-quality",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/do-not-interrupt"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.do-not-interrupt",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/video-autoplay"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.video-autoplay",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/settings/audio-autoplay"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.audio-autoplay",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/vtr"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.vtr",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/experience"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.experience",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/alexa-experience"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.alexa-experience",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/catalog-token"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.catalog-token",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/edge-service-endpoint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.edge-service-endpoint",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/geo-context"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.geo-context",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/live-services-endpoint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.live-services-endpoint",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/live-station-list-topic"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.live-station-list-topic",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/media-browse-endpoint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.media-browse-endpoint",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/routing-endpoint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.routing-endpoint",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/expiration-time"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.expiration-time",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/cor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.cor",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/pfm"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.pfm",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/ttl-seconds"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.ttl-seconds",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/tv-routing-service/screen-builder-endpoint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.screen-builder-endpoint",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/profile-picker/alexa-state"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.profile-picker.alexa-state",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/afxtvoobe/eu-dsn"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.afxtvoobe.eu-dsn",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/afxtvoobe/cw-complete"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.afxtvoobe.cw-complete",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/afxtvoobe/testSystemSetting"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.afxtvoobe.testSystemSetting",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/appstore-client/auto-update-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.appstore-client.auto-update-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/appstore-client/in-app-purchase-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.appstore-client.in-app-purchase-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/appstore-client/notifications-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.appstore-client.notifications-enabled",]
+
+[[message]]
+uri = "broadcast://com.amazon.devconf/system/wake-up-handler/is-default-set"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.wake-up-handler.is-default-set",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/VoiceViewEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/ScreenMagnifierEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/ColorInversionEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/ColorCorrectionMode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/RttEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.RttEnabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/ClosedCaptioningEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefTextSize"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefTextColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefFont"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefEdgeStyle"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefBgColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefWindowBgColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefTextColorOpacity"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefTextBgOpacity"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefWindowBgColorOpacity"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/WebSettingsForPV"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.WebSettingsForPV",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/AlexaCaptioningEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlexaCaptioningEnabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/AlxCapPrefTextSize"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxCapPrefTextSize",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/AlxCapPrefTextColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxCapPrefTextColor",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/AlxCapPrefFont"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxCapPrefFont",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/AlxCapCapitalization"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxCapCapitalization",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/AlxCapPrefEdgeStyle"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxCapPrefEdgeStyle",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/AlxPrefPrefBgColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxPrefPrefBgColor",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/AlxCapPrefWindowBgColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlxCapPrefWindowBgColor",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CallCaptionsEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CallCaptionsEnabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CallCapPrefTextSize"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CallCapPrefTextSize",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CallCapPrefTextColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CallCapPrefTextColor",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CallCapPrefFont"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CallCapPrefFont",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CallCapPrefBgColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CallCapPrefBgColor",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/TapToAlexaEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.TapToAlexaEnabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CommsWithoutSpeechEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CommsWithoutSpeechEnabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/TextBannerEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/HighContrastTextEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/PreferAudioDescription"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/TimeToTakeAction"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/retail-demo/demo-type"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.demo-type",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/retail-demo/persist-demo-mode-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.persist-demo-mode-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/power-daemon-metrics/cache-interval-ms"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.power-daemon-metrics.cache-interval-ms",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/power-daemon-metrics/total-samples"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.power-daemon-metrics.total-samples",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/configuration/locale"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/configuration/time-zone"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/configuration/hour-clock-system"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/configuration/day-night-mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/configuration/color-theme"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/privacy-preferences/logging-analytics"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.logging-analytics",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/privacy-preferences/logging-critical"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.logging-critical",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/privacy-preferences/logging-consent"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.logging-consent",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/privacy-preferences/microphone"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.microphone",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/privacy-preferences/camera"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.camera",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/privacy-preferences/location-fine"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.location-fine",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/privacy-preferences/location-coarse"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.location-coarse",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/privacy-preferences/calendar"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.calendar",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/privacy-preferences/contacts"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.contacts",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/privacy-preferences/photos"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.photos",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/privacy-preferences/biometrics"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.biometrics",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/privacy-preferences/bluetooth"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.privacy-preferences.bluetooth",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/build-variant"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/os-version"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/build-desc"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/profile"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/product-model"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/product-manufacturer"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/launch-delegate/policy"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.launch-delegate.policy",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/SunriseEffectEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.SunriseEffectEnabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/hdmi-control-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.hdmi-control-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/launch-delegate/list"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.launch-delegate.list",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/amazon-kids/is-supported"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.amazon-kids.is-supported",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/amazon-kids/app-request"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.amazon-kids.app-request",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/amazon-kids/alexa-state"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.amazon-kids.alexa-state",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/boot/prod_device"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.boot.prod_device",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/boot/kernel_unlocked"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.boot.kernel_unlocked",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/boot/dm_verity_off"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.boot.dm_verity_off",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/boot/secure_cpu"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.boot.secure_cpu",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/boot/rpmb_state"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.boot.rpmb_state",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/boot/smack_logging"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.boot.smack_logging",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon-internal/cached-pin"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon-internal.cached-pin",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon/is-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.is-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/security/secure-access"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.security.secure-access",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/opt-outs/3p-user-action"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.opt-outs.3p-user-action",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/developer/vda_developer_mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.developer.vda_developer_mode",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/developer/vda_network_mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.developer.vda_network_mode",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/developer/vda_tcp_port"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.developer.vda_tcp_port",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/device-friendly-name"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/probabilisticguardalloc/enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.probabilisticguardalloc.enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/runtime-restriction/privileges"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.runtime-restriction.privileges",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/runtime-restriction/displays"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.runtime-restriction.displays",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pact/surface_consent"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pact.surface_consent",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pact/avl"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pact.avl",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pact/gvl"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pact.gvl",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/security/developer_mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.security.developer_mode",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/wake-up-handler/last-consent-check-time"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.wake-up-handler.last-consent-check-time",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/are-you-still-watching/still-watching-timeout"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.are-you-still-watching.still-watching-timeout",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/software-version"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/hardware-name"
+sender-privileges = [ "self",]
+receiver-privileges = [ "*",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/sysui/no-lost-remote"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.sysui.no-lost-remote",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/camera/operational-state"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.camera.operational-state",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/identifiers/device-friendly-name"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.identifiers.device-friendly-name",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/device-type-id"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.device-type-id",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/product-name"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.product-name",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/device-serial"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.device-serial",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/AlexaCaptionsEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.AlexaCaptionsEnabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/tap-to-alexa-toggle"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.tap-to-alexa-toggle",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/override-locale-time-format"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.override-locale-time-format",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/TestPluginEnabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.TestPluginEnabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/TestPluginSetting"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.TestPluginSetting",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CCPrefTextSize"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CCPrefTextSize",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CCPrefTextColor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CCPrefTextColor",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CCPrefFont"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CCPrefFont",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/accessibility/CCPrefEdgeStyle"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.accessibility.CCPrefEdgeStyle",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/retail-demo/dcs-url"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.dcs-url",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/retail-demo/device-correlation-id"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.device-correlation-id",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/retail-demo/experience-mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.experience-mode",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/retail-demo/settings-last-sync-time"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.settings-last-sync-time",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/retail-demo/retry-fallback"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.retail-demo.retry-fallback",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/configuration/music-visualizer"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.configuration.music-visualizer",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/configuration/developer_mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.configuration.developer_mode",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/package-name"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.package-name",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/bt-device-name"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.bt-device-name",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/bootloader"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.bootloader",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/build-fingerprint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.build-fingerprint",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/build-tags"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.build-tags",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/device-info/product-id"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.device-info.product-id",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.AlexaAccountManagerdeviceOpMode",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/AlexaChildDirectedlockMode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.AlexaChildDirectedlockMode",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/audio-options"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.audio-options",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/developer_mode_dnp_count"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.developer_mode_dnp_count",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/display-options-beta-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.display-options-beta-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/LiveView"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.LiveView",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/wifi-locker-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.wifi-locker-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/sync-amazon-content"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.sync-amazon-content",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/country_code"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.country_code",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/language_locale"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.language_locale",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/surround-sound"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.surround-sound",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/navigation-sound"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.navigation-sound",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/dcos-endpoint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.dcos-endpoint",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/connected_fire_tv_soundbar"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.connected_fire_tv_soundbar",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/non-fastlane-flag"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.non-fastlane-flag",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/settings-flow-flag"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.settings-flow-flag",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/ScreenControllerPolicy"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.ScreenControllerPolicy",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/ProjectionDeviceId"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.ProjectionDeviceId",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/ProjectionType"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.ProjectionType",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/ObservableLogLevel"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.ObservableLogLevel",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/ObservableLogTimeout"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.ObservableLogTimeout",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/feature-developer-mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.feature-developer-mode",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings-restriction/WebBrowserEnablement"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings-restriction.WebBrowserEnablement",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/AudioAlert"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.AudioAlert",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/amazon-soundbar-feature-flag"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.amazon-soundbar-feature-flag",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/profile-sharing-feature-flag"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.profile-sharing-feature-flag",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/prime-video-feature-flag"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.prime-video-feature-flag",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/SecurityRecordingEnablement"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.SecurityRecordingEnablement",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/SecuritySnapshotEnablement"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.SecuritySnapshotEnablement",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/SecurityKvsChannelName"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.SecurityKvsChannelName",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/SecurityDeviceId"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.SecurityDeviceId",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/DefaultSecurityRecordingTimeInSec"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.DefaultSecurityRecordingTimeInSec",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/amazon-kids/app-allowlist"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.amazon-kids.app-allowlist",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/amazon-kids/app-store-set"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.amazon-kids.app-store-set",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon-internal/pin_operations_mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon-internal.pin_operations_mode",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon-internal/cached-pin-value"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon-internal.cached-pin-value",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon-internal/spinner-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon-internal.spinner-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon/project-fork-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.project-fork-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon/capability-exists-for-device"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.capability-exists-for-device",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/multimedia/group-ipc-buffer-count"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.group-ipc-buffer-count",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/multimedia/mediaTransform-decrypt-bufferpool-min-count"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.mediaTransform-decrypt-bufferpool-min-count",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/multimedia/mediaTransform-decrypt-bufferpool-max-count"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.mediaTransform-decrypt-bufferpool-max-count",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/multimedia/renderer-alignment"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.renderer-alignment",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/multimedia/mediaTransform-frameAlignment"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.mediaTransform-frameAlignment",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/multimedia/mediaTransform-v4l2-hevc_decName"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.mediaTransform-v4l2-hevc_decName",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/multimedia/mediaTransform-decoder-capture-io-mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.mediaTransform-decoder-capture-io-mode",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/multimedia/mediaTransform-v4l2converter-propose-allocation"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.mediaTransform-v4l2converter-propose-allocation",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/multimedia/enable_decoder_compression"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.multimedia.enable_decoder_compression",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/security/allow_vsh"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.security.allow_vsh",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/idle/TimeoutToScreenOff"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.idle.TimeoutToScreenOff",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/idle/TimeoutToScreensaver"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.idle.TimeoutToScreensaver",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/idle/enableScreensaver"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.idle.enableScreensaver",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/geolocation-eca/enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.geolocation-eca.enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/resource-manager/power-config-state"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.resource-manager.power-config-state",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/resource-manager/ui-mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.resource-manager.ui-mode",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/resource-manager/day-night-mode"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.resource-manager.day-night-mode",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/resource-manager/__test__"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.resource-manager.__test__",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/qasf-consent/observability"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.qasf-consent.observability",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/power-day-mode-dim/status"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.power-day-mode-dim.status",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/netflixta/esn"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.netflixta.esn",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/persist-vts-bootid"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-vts-bootid",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/persist-otad-bootid"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-otad-bootid",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/oobe/oobe-complete"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.oobe.oobe-complete",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/persist-puffin_app-from_shutdown"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-puffin_app-from_shutdown",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/persist-puffin_app-from_crash"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-puffin_app-from_crash",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/persist-amazon-scl-host"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-amazon-scl-host",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/supportedLocales"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.supportedLocales",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/comms-active"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.comms-active",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/in-call"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.in-call",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/live-view"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.live-view",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/alexa-premium-default-status"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.alexa-premium-default-status",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/locale"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.locale",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/persist-otad-update_count"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-otad-update_count",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/oobe/ota-reboot-saved"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.oobe.ota-reboot-saved",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/override-locale-time-format"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.override-locale-time-format",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/locales"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.locales",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/oobe/locale-saved"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.oobe.locale-saved",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/oobe/ota-complete"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.oobe.ota-complete",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/oobe/registration-complete"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.oobe.registration-complete",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/content-personalization-settings/enablement"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.content-personalization-settings.enablement",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/content-personalization-settings/launch-consent"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.content-personalization-settings.launch-consent",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/persist-otad-target_sw_version"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-otad-target_sw_version",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/persist-otad-ux-target_sw_version"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-otad-ux-target_sw_version",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/persist-otad-ux-bootid"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-otad-ux-bootid",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/easyupgrade/eu-restore-complete"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.easyupgrade.eu-restore-complete",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/wakeword"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.wakeword",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/RequestedLocales"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.RequestedLocales",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/setupModePrivileges"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.setupModePrivileges",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/MaximumVolumeLimit"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.MaximumVolumeLimit",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/do-not-disturb"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.do-not-disturb",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/persist-puffin-i18nConfig"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-puffin-i18nConfig",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/persist-assetmgrd-updateIntSec"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-assetmgrd-updateIntSec",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/persist-memtotal"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.persist-memtotal",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/debug-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.debug-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/is_asp_supported"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.is_asp_supported",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/comms-callId"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.comms-callId",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/eeroinsided-mesh-status"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.eeroinsided-mesh-status",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/userprofilemanager/child-profile-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.userprofilemanager.child-profile-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/puffin-app/comms-tap"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.puffin-app.comms-tap",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pin-policy/requirePinForAdultProfile"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pin-policy.requirePinForAdultProfile",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/ambient/max-image-resolution"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.ambient.max-image-resolution",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/ambient/max-video-resolution"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.ambient.max-video-resolution",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/ambient/cache-size-limit-mb"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.ambient.cache-size-limit-mb",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon/pin-protect-app-launch-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.pin-protect-app-launch-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon/pin-protect-purchases-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.pin-protect-purchases-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon/pin-protect-profile-switch-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.pin-protect-profile-switch-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon/content-restriction-level"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.content-restriction-level",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon-grace-period/last-ld-target"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon-grace-period.last-ld-target",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon-grace-period/level-two-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon-grace-period.level-two-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon/last-ld-target"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.last-ld-target",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/pcon/level-two-grace-period-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.pcon.level-two-grace-period-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/data-usage-monitoring"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.data-usage-monitoring",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/video-quality"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.video-quality",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/do-not-interrupt"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.do-not-interrupt",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/video-autoplay"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.video-autoplay",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/settings/audio-autoplay"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.settings.audio-autoplay",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/vtr"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.vtr",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/experience"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.experience",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/alexa-experience"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.alexa-experience",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/catalog-token"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.catalog-token",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/edge-service-endpoint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.edge-service-endpoint",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/geo-context"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.geo-context",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/live-services-endpoint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.live-services-endpoint",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/live-station-list-topic"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.live-station-list-topic",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/media-browse-endpoint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.media-browse-endpoint",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/routing-endpoint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.routing-endpoint",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/expiration-time"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.expiration-time",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/cor"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.cor",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/pfm"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.pfm",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/ttl-seconds"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.ttl-seconds",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/tv-routing-service/screen-builder-endpoint"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.tv-routing-service.screen-builder-endpoint",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/profile-picker/alexa-state"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.profile-picker.alexa-state",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/afxtvoobe/eu-dsn"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.afxtvoobe.eu-dsn",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/afxtvoobe/cw-complete"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.afxtvoobe.cw-complete",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/afxtvoobe/testSystemSetting"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.afxtvoobe.testSystemSetting",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/appstore-client/auto-update-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.appstore-client.auto-update-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/appstore-client/in-app-purchase-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.appstore-client.in-app-purchase-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/appstore-client/notifications-enabled"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.appstore-client.notifications-enabled",]
+
+[[message]]
+uri = "broadcast://*/com.amazon.devconf/system/wake-up-handler/is-default-set"
+sender-privileges = [ "self",]
+receiver-privileges = [ "com.amazon.devconf.privilege.wake-up-handler.is-default-set",]
+
+[[module]]
+id = "/com.amazon.kepler.kepler_media_account_login_1@IKeplerMediaAccountLogin_1"
+uses-modules = [ "/com.amazon.kepler.media.@IAccountLogin1",]
+
+[[module]]
+id = "/com.amazon.kepler.kepler_media_content_launcher_2@IKeplerMediaContentLauncher_0"
+uses-modules = [ "/com.amazon.kepler.media@IContentLauncher1",]
+
+[[module]]
+id = "/com.amazon.kepler.kepler_metrics_1@IKeplerMetrics_2"
+
+[[module]]
+id = "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_5"
+
+[[module]]
+id = "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_6"
+includes-modules = [ "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_5",]
+
+[[module]]
+id = "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_7"
+includes-modules = [ "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_6",]
+
+[[module]]
+id = "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_8"
+includes-modules = [ "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_7",]
+
+[[module]]
+id = "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_9"
+includes-modules = [ "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_8",]
+
+[[module]]
+id = "/com.amazon.kepler.epg_2@IEpg_7"
+
+[[module]]
+id = "/com.amazon.kepler.env@IEnvModule"
+uses-modules = [ "/com.amazon.kepler.device_config@IDeviceConfigModule", "/com.amazon.kepler.experimental_mr33.messaging@IKeplerMessagingModule",]
+
+[[module]]
+id = "/com.amazon.kepler.file_system@IFileSystems"
+
+[[module]]
+id = "/com.amazon.kepler.identifiers@IIdentifiers"
+uses-modules = [ "/com.amazon.kepler.device_config@IDeviceConfigModule",]
+
+[[module]]
+id = "/com.amazon.kepler.netmgr_turbomodule_0@INetmgrTurbomodule_0"
+
+[[module]]
+id = "/com.amazon.kepler.netmgr_turbomodule_2@INetmgrTurbomodule_0"
+includes-modules = [ "/com.amazon.kepler.netmgr_turbomodule_0@INetmgrTurbomodule_0",]
+
+[[module]]
+id = "/com.amazon.location@ILocation"
+includes-messages = [ "broadcast://*/com.amazon.location.service/status/ready", "broadcast://*/com.amazon.location.service/status/restricted-mode-enabled", "broadcast://*/com.amazon.location.service/status/restricted-mode-disabled", "broadcast://*/com.amazon.location.service/tracking/nmea-string", "broadcast://*/com.amazon.location.service/tracking/location-update", "broadcast://*/com.amazon.location.service/tracking/location-ex-update", "broadcast://*/com.amazon.location.service/tracking/restricted-nmea-string", "broadcast://*/com.amazon.location.service/tracking/restricted-location-update", "broadcast://*/com.amazon.location.service/tracking/restricted-location-ex-update",]
+
+[[module]]
+id = "/com.amazon.auth.mapclient@IMapClient"
+uses-services = [ "com.amazon.map.async.service.main",]
+
+[[module]]
+id = "/com.amazon.ace.messaging.service@IDeviceMessaging"
+includes-messages = [ "unicast://*/device-messaging/message", "unicast://*/device-messaging/payload", "unicast://*/com.amazon.device.messaging/message", "unicast://*/com.amazon.device.messaging/payload", "broadcast://*/com.amazon.messaging/todo/item",]
+
+[[module]]
+id = "/com.amazon.ace.timeservice@ITimeService"
+includes-messages = [ "broadcast://*/com.amazon.kepler.system_time/time-changed", "broadcast://com.amazon.kepler.datetime/time-zone/changed",]
+
+[[module]]
+id = "/com.amazon.kepler.kepler_compatibility_1@IKeplerCompatibility_0"
+
+[[module]]
+id = "/com.amazon.kepler.kepler_compatibility_1@IKeplerCompatibility_0"
+
+[[module]]
+id = "/com.amazon.kepler.headless.runtime.loader_2@IKeplerScript_2_0"
+
+[[module]]
+id = "/com.amazon.kepler.headless.runtime.loader_2.legacy@IKeplerScript_2_0"
+
+[[module]]
+id = "/com.amazon.kepler.async_storage__async_storage_2@IAsyncStorage__AsyncStorage_0"
+
+[[module]]
+id = "/com.amazon.kepler.cookies__cookies_1@ICookies__Cookies_0"
+
+[[module]]
+id = "/com.amazon.kepler.device_info_2@IDeviceInfo_0"
+
+[[module]]
+id = "/com.amazon.kepler.expo_gl_2@IExpoGl_0"
+
+[[module]]
+id = "/com.amazon.kepler.expo_image_2@IExpoImage_0"
+
+[[module]]
+id = "/com.amazon.kepler.fast_image_2@IFastImage_0"
+
+[[module]]
+id = "/com.amazon.kepler.linear_gradient_2@ILinearGradient_0"
+
+[[module]]
+id = "/com.amazon.kepler.linear_gradient_2@ILinearGradient_0"
+
+[[module]]
+id = "/com.amazon.kepler.localize_2@ILocalize_0"
+
+[[module]]
+id = "/com.amazon.kepler.lottie_react_native_2@ILottieReactNative"
+
+[[module]]
+id = "/com.amazon.kepler.lottie_2@ILottie0"
+includes-modules = [ "/com.amazon.kepler.lottie_react_native_2@ILottieReactNative",]
+
+[[module]]
+id = "/com.amazon.kepler.lottie_2@ILottie_0"
+includes-modules = [ "/com.amazon.kepler.lottie_2@ILottie0",]
+
+[[module]]
+id = "/com.amazon.kepler.masked_view__masked_view_2@IMaskedView__MaskedView_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__bottom_tabs_2@INavigation__BottomTabs_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__devtools_2@INavigation__Devtools_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__devtools_7@INavigation__Devtools_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__drawer_2@INavigation__Drawer_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__material_bottom_tabs_2@INavigation__MaterialBottomTabs_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__material_top_tabs_2@INavigation__MaterialTopTabs_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__stack_2@INavigation__Stack_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__native_stack_2@INavigation__NativeStack_0"
+
+[[module]]
+id = "/com.amazon.kepler.shopify__performance_2@IShopify__Performance_0"
+
+[[module]]
+id = "/com.amazon.kepler.shopify__performance_lists_profiler_1@IShopify__PerformanceListsProfiler_1"
+
+[[module]]
+id = "/com.amazon.kepler.shopify__performance_navigation_3@IShopify__PerformanceNavigation_0"
+
+[[module]]
+id = "/com.amazon.kepler.shopify__performance_navigation_drawer_3@IShopify__PerformanceNavigationDrawer_0"
+
+[[module]]
+id = "/com.amazon.kepler.shopify__performance_navigation_bottom_tabs_3@IShopify__PerformanceNavigationBottomTabs_0"
+
+[[module]]
+id = "/com.amazon.kepler.svg_2@ISVG_0"
+
+[[module]]
+id = "/com.amazon.kepler.svg_2@ISVG_0"
+
+[[module]]
+id = "/com.amazon.kepler.vector_icons_2@IVectorIcons_0"
+
+[[module]]
+id = "/com.amazon.kepler.runtime.keplerscript_2@IKeplerScript"
+uses-modules = [ "/com.amazon.kepler.unstable_closure@ICommon", "/com.amazon.kepler.device_config@IDeviceConfigModule", "/com.amazon.kepler.experimental.device_config_2024_01@IDeviceConfig", "/com.amazon.kepler.os_messages@IOsMessageModule",]
+
+[[module]]
+id = "/com.amazon.kepler.keplerscript.runtime.loader_2@IKeplerScript_2_0"
+uses-modules = [ "/com.amazon.kepler.unstable_closure@ICommon", "/com.amazon.kepler.device_config@IDeviceConfigModule", "/com.amazon.kepler.experimental.device_config_2024_01@IDeviceConfig", "/com.amazon.kepler.os_messages@IOsMessageModule",]
+
+[[module]]
+id = "/com.amazon.kepler.runtime.keplerscript_2.stable@IKeplerScript"
+uses-modules = [ "/com.amazon.kepler.unstable_closure@ICommon", "/com.amazon.kepler.device_config@IDeviceConfigModule", "/com.amazon.kepler.experimental.device_config_2024_01@IDeviceConfig", "/com.amazon.kepler.os_messages@IOsMessageModule",]
+
+[[module]]
+id = "/com.amazon.kepler.runtime.keplerscript_2.legacy@IKeplerScript"
+uses-modules = [ "/com.amazon.kepler.unstable_closure@ICommon", "/com.amazon.kepler.device_config@IDeviceConfigModule", "/com.amazon.kepler.experimental.device_config_2024_01@IDeviceConfig", "/com.amazon.kepler.os_messages@IOsMessageModule",]
+
+[[module]]
+id = "/com.amazon.kepler.headless.runtime.loader_2@IKeplerScript_2_0"
+uses-modules = [ "/com.amazon.kepler.device_config@IDeviceConfigModule", "/com.amazon.kepler.experimental.device_config_2024_01@IDeviceConfig", "/com.amazon.kepler.os_messages@IOsMessageModule",]
+
+[[module]]
+id = "/com.amazon.kepler.kepler_graphics_2@IKeplerGraphics_1"
+uses-modules = [ "/com.amazon.kepler.graphics@IObjectFactory3",]
+
+[[module]]
+id = "/com.amazon.kepler.power.power_manager@IPowerManager"
+includes-messages = [ "broadcast://*/com.amazon.power/state/exit-sleep",]
+
+[[module]]
+id = "/com.amazon.kepler.webview_3@IWebview_3"
+uses-modules = [ "/com.amazon.kepler.webview@IWebView",]
+
+[[module]]
+id = "/com.amazon.kepler.time_config@ITimeConfig"
+includes-messages = [ "broadcast://*/com.amazon.kepler.time_config/time/time-zone-changed", "broadcast://*/com.amazon.kepler.time_config/time/display-time-offset-changed", "broadcast://*/com.amazon.kepler.time_config/time/system-time-changed",]
+
+[[module]]
+id = "/com.amazon.kepler.external_storage_manager@IVolumeObject"
+includes-messages = [ "broadcast://*/com.amazon.external-storage-manager/state",]
+
+[[module]]
+id = "/com.amazon.kepler.navigation__elements_2@INavigation__Elements_0"
+
+[[module]]
+id = "/com.amazon.kepler.shopify__flash_list_2@IShopify__FlashList_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__bottom_tabs_7@INavigation__BottomTabs_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__tab_view_2@INavigation__TabView_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__drawer_7@INavigation__Drawer_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__material_bottom_tabs_7@INavigation__MaterialBottomTabs_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__material_top_tabs_7@INavigation__MaterialTopTabs_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__native_stack_7@INavigation__NativeStack_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__stack_7@INavigation__Stack_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__native_2@INavigation__Native_0"
+
+[[module]]
+id = "/com.amazon.kepler.gesture_handler_2@IGestureHandler_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__tab_view_7@INavigation__TabView_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__elements_7@INavigation__Elements_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__core_2@INavigation__Core_0"
+
+[[module]]
+id = "/com.amazon.kepler.reanimated_2@IReanimated_0"
+
+[[module]]
+id = "/com.amazon.kepler.screens_2@IScreens_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__native_7@INavigation__Native_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__routers_2@INavigation__Routers_0"
+
+[[module]]
+id = "/com.amazon.kepler.safe_area_context_2@ISafeAreaContext_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__core_7@INavigation__Core_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation__routers_7@INavigation__Routers_0"
+
+[[module]]
+id = "/com.amazon.kepler.navigation_reanimated_2@INavigation_Reanimated_0"
+
+[[module]]
+id = "/com.amazon.kepler.gesture_handler_2@IGestureHandler_0"
+
+[[module]]
+id = "/com.amazon.hdmi.control.manager@IHdmiControlManager"
+includes-messages = [ "broadcast://com.amazon.hdmi.control.manager/device_added", "broadcast://com.amazon.hdmi.control.manager/device_removed", "broadcast://com.amazon.hdmi.control.manager/device_updated", "broadcast://com.amazon.hdmi.control.manager/power_state", "broadcast://com.amazon.hdmi.control.manager/active_source", "broadcast://com.amazon.hdmi.control.manager/audio_status", "broadcast://com.amazon.hdmi.control.manager/cec",]
+
+[[module]]
+id = "/com.amazon.netdatausage@INetdatausage"
+includes-messages = [ "broadcast://*/com.amazon.netdatausage.service/onAppDataLimitStateChange", "broadcast://*/com.amazon.netdatausage.service/onInterfaceDataLimitStateChange",]
+
+[[module]]
+id = "/com.amazon.usermanagerservice@IProfileManager"
+includes-messages = [ "broadcast://*/com.amazon.usermanagerservice/profile/created", "broadcast://*/com.amazon.usermanagerservice/profile/deleted", "broadcast://*/com.amazon.usermanagerservice/profile/changed", "broadcast://*/com.amazon.usermanagerservice/profile/inappprofileswitch", "broadcast://*/com.amazon.usermanagerservice/profile/state_changed", "broadcast://*/com.amazon.usermanagerservice/profile/switch", "broadcast://*/com.amazon.usermanagerservice/service/started", "broadcast://*/com.amazon.usermanagerservice/profile/enabled-profiles-fetched",]
+
+[[module]]
+id = "/com.amazon.kepler.w3cmedia@IW3CMedia"
+
+[[module]]
+id = "/com.amazon.kepler.kepler_media_controls_1@IKeplerMediaControls_0"
+uses-modules = [ "/com.amazon.kepler.media.control.server@IMediaControlServerComponentAsync", "/com.amazon.kepler.media.control.client@IMediaControlComponentAsync",]
+
+[[module]]
+id = "/com.amazon.kepler.keplerscript_2@IKeplerScript_0"
+
+[[module]]
+id = "/com.amazon.kepler.uitoolkit.view@IViewModule"
+uses-modules = [ "/com.amazon.kepler.device_config@IDeviceConfigModule", "/com.amazon.kepler.experimental_mr33.messaging@IKeplerMessagingModule",]
+
+[[module]]
+id = "/com.amazon.kepler.net.net_manager@INetManager"
+
+[[module]]
+id = "/com.amazon.datastore.rdb.module@IDatastoreRDB"
+includes-messages = [ "broadcast://*/com.amazon.datastore.rdb/table_update/reserved/_amazon_kepler_tv_database",]
+
+[[module]]
+id = "/com.amazon.kepler.beta_2024.tv@IBeta1"
+
+[[module]]
+id = "/com.amazon.kepler.app.lifecycle@IAppLifecycleModule"
+
+[[module]]
+id = "/com.amazon.kepler.tasks@ITasksModule"
+
+[[module]]
+id = "/com.amazon.kepler.security@ISecurityModule"
+
+[[module]]
+id = "/com.amazon.kepler.packages@IPackageModule"
+
+[[module]]
+id = "/com.amazon.kepler.packages.installer@IInstallerModule"
+
+[[module]]
+id = "/com.amazon.kepler.experimental.asset_resolver_2024_03@IAssetResolverModule"
+uses-modules = [ "/com.amazon.kepler.device_config@IDeviceConfigModule", "/com.amazon.kepler.experimental_mr33.messaging@IKeplerMessagingModule",]
+
+[[module]]
+id = "/com.amazon.kepler.asset_resolver@IAssetResolverModule"
+uses-modules = [ "/com.amazon.kepler.device_config@IDeviceConfigModule", "/com.amazon.kepler.experimental_mr33.messaging@IKeplerMessagingModule",]
+
+[[module]]
+id = "/com.amazon.kepler.shared_asset_resolver@ISharedAssetResolverModule"
+uses-modules = [ "/com.amazon.kepler.device_config@IDeviceConfigModule", "/com.amazon.kepler.experimental_mr33.messaging@IKeplerMessagingModule",]
+
+[[module]]
+id = "/com.amazon.kepler.device_config@IDeviceConfigModule"
+uses-modules = [ "/com.amazon.kepler.internal.device_config@IDeviceConfigModule",]
+
+[[module]]
+id = "/com.amazon.kepler.experimental.device_config_2024_01@IDeviceConfig"
+uses-modules = [ "/com.amazon.kepler.experimental.internal.device_config_2024_01@IDeviceConfig",]
+
+[[module]]
+id = "/com.amazon.kepler.experimental.intl_2024_02@ILocaleConfig"
+uses-modules = [ "/com.amazon.kepler.experimental.device_config_2024_01@IDeviceConfig", "/com.amazon.kepler.experimental_mr33.messaging@IKeplerMessagingModule",]
+
+[[module]]
+id = "/com.amazon.kepler.experimental_mr33.notification_manager@INotificationManager"
+includes-messages = [ "unicast://*/com.amazon.kepler.notifications/notification_removal",]
+
+[[module]]
+id = "/com.amazon.kepler.experimental_mr33.notification_reader@INotificationReaderModule"
+
+[[module]]
+id = "/com.amazon.kepler.resources@IResourceStatsModule"
+
+[[module]]
+id = "/com.amazon.kepler.experimental_mr33.messaging@IKeplerMessagingModule"
+
+[[module]]
+id = "/com.amazon.kepler.messaging@IMessagingModule"
+
+[[module]]
+id = "/com.amazon.kepler.notifications@INotificationModule"
+uses-modules = [ "/com.amazon.kepler.experimental_mr33.notification_manager@INotificationManager",]
+
+[[module]]
+id = "/com.amazon.kepler.lifecycle_management@ILifecycleManagementModule"
+includes-messages = [ "broadcast://*/com.amazon.kepler.lifecycle_management/splash-screen/show", "broadcast://*/com.amazon.kepler.lifecycle_management/splash-screen/stop", "broadcast://*/com.amazon.kepler.lifecycle_management/state-change/launch", "broadcast://*/com.amazon.kepler.lifecycle_management/state-change/start", "broadcast://*/com.amazon.kepler.lifecycle_management/state-change/stop", "broadcast://*/com.amazon.kepler.lifecycle_management/state-change/foreground", "broadcast://*/com.amazon.kepler.lifecycle_management/state-change/background", "broadcast://*/com.amazon.kepler.lifecycle_management/shutdown/app-exit-complete", "broadcast://com.amazon.kepler.lifecycle_management/state-change/nightmode-timeout",]
+
+[[module]]
+id = "/com.amazon.kepler.experimental.app_storage_management_2024_06@IAppStorageManagement"
+includes-messages = [ "unicast://*/com.amazon.kepler.experimental.app_storage_management_2024_06/StorageCleared",]
+
+[[module]]
+id = "/com.amazon.kepler.os_messages@IOsMessageModule"
+includes-messages = [ "os://home", "os://launch-delegate", "os://settings", "os://request-privilege", "os://captiveportal", "os://uri-conflict-resolver", "os://still-watching", "os://ambient-component", "os://app-failure", "amzn://apps", "amzns://apps", "http://www.amazon.com/gp/mas/dl/android", "https://www.amazon.com/gp/mas/dl/android", "http://", "https://", "os://browser",]
+
+[[module]]
+id = "/com.amazon.kepler.experimental.features_2025_02@IFeature"
+
+[[module]]
+id = "/com.amazon.kepler.packages@IPackageMessage"
+includes-messages = [ "broadcast://com.amazon.kepler.packages/package/installed", "broadcast://com.amazon.kepler.packages/package/updated", "broadcast://com.amazon.kepler.packages/package/updating", "broadcast://com.amazon.kepler.packages/package/uninstalled",]
+
+[[module]]
+id = "/com.amazon.resmgr.resource_manager@IResourceManager"
+includes-messages = [ "broadcast://*/com.amazon.resmgr/schedule/task/start", "broadcast://*/com.amazon.resmgr/schedule/task/stop", "broadcast://*/com.amazon.resmgr/schedule/service/start", "broadcast://*/com.amazon.resmgr/schedule/service/stop", "broadcast://*/com.amazon.resmgr/schedule/service/normal/start", "broadcast://*/com.amazon.resmgr/schedule/service/normal/stop", "broadcast://*/com.amazon.resmgr/schedule/service/persistent/start", "broadcast://*/com.amazon.resmgr/schedule/service/persistent/stop", "broadcast://*/com.amazon.resmgr/schedule/stem/start", "broadcast://*/com.amazon.resmgr/schedule/stem/stop", "broadcast://*/com.amazon.resmgr/schedule/task/unscheduled/start", "broadcast://*/com.amazon.resmgr/schedule/task/unscheduled/stop", "broadcast://*/com.amazon.resmgr/schedule/task/normal/start", "broadcast://*/com.amazon.resmgr/schedule/task/normal/stop", "broadcast://*/com.amazon.resmgr/schedule/task/urgent/start", "broadcast://*/com.amazon.resmgr/schedule/task/urgent/stop", "broadcast://*/com.amazon.resmgr/resource/level", "broadcast://*/com.amazon.resmgr/pressure/resource", "broadcast://*/com.amazon.resmgr/pressure/memory/on-trim", "broadcast://*/com.amazon.resmgr/pressure/cpu/on-trim", "broadcast://*/com.amazon.resmgr/pressure/io/on-trim",]
+
+[[module]]
+id = "/com.amazon.kepler.idle@IIdleManager"
+includes-messages = [ "broadcast://*/com.amazon.idle/state/not_idle", "broadcast://*/com.amazon.idle/state/idle/screensaver", "broadcast://*/com.amazon.idle/state/idle/display_off", "broadcast://*/com.amazon.idle/time_to_screensaver",]
+
+[[module]]
+id = "/com.amazon.kepler.experimental_mr33.installer@IInstallRequestStatus"
+includes-messages = [ "broadcast://*/com.amazon.kepler.package-installer/install/completed", "broadcast://*/com.amazon.kepler.package-installer/uninstall/completed",]
+
+[[module]]
+id = "/com.amazon.kepler.experimental.internal.device_config_2024_01@IDeviceConfig"
+includes-messages = [ "broadcast://*/com.amazon.devconf/system/accessibility/VoiceViewEnabled", "broadcast://*/com.amazon.devconf/system/accessibility/ScreenMagnifierEnabled", "broadcast://*/com.amazon.devconf/system/accessibility/ColorInversionEnabled", "broadcast://*/com.amazon.devconf/system/accessibility/ColorCorrectionMode", "broadcast://*/com.amazon.devconf/system/accessibility/RttEnabled", "broadcast://*/com.amazon.devconf/system/accessibility/ClosedCaptioningEnabled", "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefTextSize", "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefTextColor", "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefFont", "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefEdgeStyle", "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefBgColor", "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefWindowBgColor", "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefTextColorOpacity", "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefTextBgOpacity", "broadcast://*/com.amazon.devconf/system/accessibility/CaptionsPrefWindowBgColorOpacity", "broadcast://*/com.amazon.devconf/system/accessibility/WebSettingsForPV", "broadcast://*/com.amazon.devconf/system/accessibility/AlexaCaptioningEnabled", "broadcast://*/com.amazon.devconf/system/accessibility/AlxCapPrefTextSize", "broadcast://*/com.amazon.devconf/system/accessibility/AlxCapPrefTextColor", "broadcast://*/com.amazon.devconf/system/accessibility/AlxCapPrefFont", "broadcast://*/com.amazon.devconf/system/accessibility/AlxCapCapitalization", "broadcast://*/com.amazon.devconf/system/accessibility/AlxCapPrefEdgeStyle", "broadcast://*/com.amazon.devconf/system/accessibility/AlxPrefPrefBgColor", "broadcast://*/com.amazon.devconf/system/accessibility/AlxCapPrefWindowBgColor", "broadcast://*/com.amazon.devconf/system/accessibility/CallCaptionsEnabled", "broadcast://*/com.amazon.devconf/system/accessibility/CallCapPrefTextSize", "broadcast://*/com.amazon.devconf/system/accessibility/CallCapPrefTextColor", "broadcast://*/com.amazon.devconf/system/accessibility/CallCapPrefFont", "broadcast://*/com.amazon.devconf/system/accessibility/CallCapPrefBgColor", "broadcast://*/com.amazon.devconf/system/accessibility/TapToAlexaEnabled", "broadcast://*/com.amazon.devconf/system/accessibility/CommsWithoutSpeechEnabled", "broadcast://*/com.amazon.devconf/system/accessibility/TextBannerEnabled", "broadcast://*/com.amazon.devconf/system/accessibility/HighContrastTextEnabled", "broadcast://*/com.amazon.devconf/system/accessibility/PreferAudioDescription", "broadcast://*/com.amazon.devconf/system/accessibility/TimeToTakeAction", "broadcast://*/com.amazon.devconf/system/retail-demo/demo-type", "broadcast://*/com.amazon.devconf/system/retail-demo/persist-demo-mode-enabled", "broadcast://*/com.amazon.devconf/system/power-daemon-metrics/cache-interval-ms", "broadcast://*/com.amazon.devconf/system/power-daemon-metrics/total-samples", "broadcast://*/com.amazon.devconf/system/configuration/locale", "broadcast://*/com.amazon.devconf/system/configuration/time-zone", "broadcast://*/com.amazon.devconf/system/configuration/hour-clock-system", "broadcast://*/com.amazon.devconf/system/configuration/day-night-mode", "broadcast://*/com.amazon.devconf/system/configuration/color-theme", "broadcast://*/com.amazon.devconf/system/privacy-preferences/logging-analytics", "broadcast://*/com.amazon.devconf/system/privacy-preferences/logging-critical", "broadcast://*/com.amazon.devconf/system/privacy-preferences/logging-consent", "broadcast://*/com.amazon.devconf/system/privacy-preferences/microphone", "broadcast://*/com.amazon.devconf/system/privacy-preferences/camera", "broadcast://*/com.amazon.devconf/system/privacy-preferences/location-fine", "broadcast://*/com.amazon.devconf/system/privacy-preferences/location-coarse", "broadcast://*/com.amazon.devconf/system/privacy-preferences/calendar", "broadcast://*/com.amazon.devconf/system/privacy-preferences/contacts", "broadcast://*/com.amazon.devconf/system/privacy-preferences/photos", "broadcast://*/com.amazon.devconf/system/privacy-preferences/biometrics", "broadcast://*/com.amazon.devconf/system/privacy-preferences/bluetooth", "broadcast://*/com.amazon.devconf/system/device-info/build-variant", "broadcast://*/com.amazon.devconf/system/device-info/os-version", "broadcast://*/com.amazon.devconf/system/device-info/build-desc", "broadcast://*/com.amazon.devconf/system/device-info/profile", "broadcast://*/com.amazon.devconf/system/device-info/product-model", "broadcast://*/com.amazon.devconf/system/device-info/product-manufacturer", "broadcast://*/com.amazon.devconf/system/launch-delegate/policy", "broadcast://*/com.amazon.devconf/system/settings/SunriseEffectEnabled", "broadcast://*/com.amazon.devconf/system/settings/hdmi-control-enabled", "broadcast://*/com.amazon.devconf/system/launch-delegate/list", "broadcast://*/com.amazon.devconf/system/amazon-kids/is-supported", "broadcast://*/com.amazon.devconf/system/amazon-kids/app-request", "broadcast://*/com.amazon.devconf/system/amazon-kids/alexa-state", "broadcast://*/com.amazon.devconf/system/boot/prod_device", "broadcast://*/com.amazon.devconf/system/boot/kernel_unlocked", "broadcast://*/com.amazon.devconf/system/boot/dm_verity_off", "broadcast://*/com.amazon.devconf/system/boot/secure_cpu", "broadcast://*/com.amazon.devconf/system/boot/rpmb_state", "broadcast://*/com.amazon.devconf/system/boot/smack_logging", "broadcast://*/com.amazon.devconf/system/pcon-internal/cached-pin", "broadcast://*/com.amazon.devconf/system/pcon/is-enabled", "broadcast://*/com.amazon.devconf/system/security/secure-access", "broadcast://*/com.amazon.devconf/system/opt-outs/3p-user-action", "broadcast://*/com.amazon.devconf/system/developer/vda_developer_mode", "broadcast://*/com.amazon.devconf/system/developer/vda_network_mode", "broadcast://*/com.amazon.devconf/system/developer/vda_tcp_port", "broadcast://*/com.amazon.devconf/system/settings/device-friendly-name", "broadcast://*/com.amazon.devconf/system/probabilisticguardalloc/enabled", "broadcast://*/com.amazon.devconf/system/runtime-restriction/privileges", "broadcast://*/com.amazon.devconf/system/runtime-restriction/displays", "broadcast://*/com.amazon.devconf/system/pact/surface_consent", "broadcast://*/com.amazon.devconf/system/pact/avl", "broadcast://*/com.amazon.devconf/system/pact/gvl", "broadcast://*/com.amazon.devconf/system/security/developer_mode", "broadcast://*/com.amazon.devconf/system/wake-up-handler/last-consent-check-time", "broadcast://*/com.amazon.devconf/system/are-you-still-watching/still-watching-timeout", "broadcast://*/com.amazon.devconf/system/device-info/software-version", "broadcast://*/com.amazon.devconf/system/device-info/hardware-name", "broadcast://*/com.amazon.devconf/system/sysui/no-lost-remote", "broadcast://*/com.amazon.devconf/system/camera/operational-state", "broadcast://*/com.amazon.devconf/system/identifiers/device-friendly-name", "broadcast://*/com.amazon.devconf/system/device-info/device-type-id", "broadcast://*/com.amazon.devconf/system/device-info/product-name", "broadcast://*/com.amazon.devconf/system/device-info/device-serial", "broadcast://*/com.amazon.devconf/system/accessibility/AlexaCaptionsEnabled", "broadcast://*/com.amazon.devconf/system/accessibility/tap-to-alexa-toggle", "broadcast://*/com.amazon.devconf/system/accessibility/override-locale-time-format", "broadcast://*/com.amazon.devconf/system/accessibility/TestPluginEnabled", "broadcast://*/com.amazon.devconf/system/accessibility/TestPluginSetting", "broadcast://*/com.amazon.devconf/system/accessibility/CCPrefTextSize", "broadcast://*/com.amazon.devconf/system/accessibility/CCPrefTextColor", "broadcast://*/com.amazon.devconf/system/accessibility/CCPrefFont", "broadcast://*/com.amazon.devconf/system/accessibility/CCPrefEdgeStyle", "broadcast://*/com.amazon.devconf/system/retail-demo/dcs-url", "broadcast://*/com.amazon.devconf/system/retail-demo/device-correlation-id", "broadcast://*/com.amazon.devconf/system/retail-demo/experience-mode", "broadcast://*/com.amazon.devconf/system/retail-demo/settings-last-sync-time", "broadcast://*/com.amazon.devconf/system/retail-demo/retry-fallback", "broadcast://*/com.amazon.devconf/system/configuration/music-visualizer", "broadcast://*/com.amazon.devconf/system/configuration/developer_mode", "broadcast://*/com.amazon.devconf/system/device-info/package-name", "broadcast://*/com.amazon.devconf/system/device-info/bt-device-name", "broadcast://*/com.amazon.devconf/system/device-info/bootloader", "broadcast://*/com.amazon.devconf/system/device-info/build-fingerprint", "broadcast://*/com.amazon.devconf/system/device-info/build-tags", "broadcast://*/com.amazon.devconf/system/device-info/product-id", "broadcast://*/com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode", "broadcast://*/com.amazon.devconf/system/settings/AlexaChildDirectedlockMode", "broadcast://*/com.amazon.devconf/system/settings/audio-options", "broadcast://*/com.amazon.devconf/system/settings/developer_mode_dnp_count", "broadcast://*/com.amazon.devconf/system/settings/display-options-beta-enabled", "broadcast://*/com.amazon.devconf/system/settings/LiveView", "broadcast://*/com.amazon.devconf/system/settings/wifi-locker-enabled", "broadcast://*/com.amazon.devconf/system/settings/sync-amazon-content", "broadcast://*/com.amazon.devconf/system/settings/country_code", "broadcast://*/com.amazon.devconf/system/settings/language_locale", "broadcast://*/com.amazon.devconf/system/settings/surround-sound", "broadcast://*/com.amazon.devconf/system/settings/navigation-sound", "broadcast://*/com.amazon.devconf/system/settings/dcos-endpoint", "broadcast://*/com.amazon.devconf/system/settings/connected_fire_tv_soundbar", "broadcast://*/com.amazon.devconf/system/settings/non-fastlane-flag", "broadcast://*/com.amazon.devconf/system/settings/settings-flow-flag", "broadcast://*/com.amazon.devconf/system/settings/ScreenControllerPolicy", "broadcast://*/com.amazon.devconf/system/settings/ProjectionDeviceId", "broadcast://*/com.amazon.devconf/system/settings/ProjectionType", "broadcast://*/com.amazon.devconf/system/settings/ObservableLogLevel", "broadcast://*/com.amazon.devconf/system/settings/ObservableLogTimeout", "broadcast://*/com.amazon.devconf/system/settings/feature-developer-mode", "broadcast://*/com.amazon.devconf/system/settings-restriction/WebBrowserEnablement", "broadcast://*/com.amazon.devconf/system/settings/AudioAlert", "broadcast://*/com.amazon.devconf/system/settings/amazon-soundbar-feature-flag", "broadcast://*/com.amazon.devconf/system/settings/profile-sharing-feature-flag", "broadcast://*/com.amazon.devconf/system/settings/prime-video-feature-flag", "broadcast://*/com.amazon.devconf/system/settings/SecurityRecordingEnablement", "broadcast://*/com.amazon.devconf/system/settings/SecuritySnapshotEnablement", "broadcast://*/com.amazon.devconf/system/settings/SecurityKvsChannelName", "broadcast://*/com.amazon.devconf/system/settings/SecurityDeviceId", "broadcast://*/com.amazon.devconf/system/settings/DefaultSecurityRecordingTimeInSec", "broadcast://*/com.amazon.devconf/system/amazon-kids/app-allowlist", "broadcast://*/com.amazon.devconf/system/amazon-kids/app-store-set", "broadcast://*/com.amazon.devconf/system/pcon-internal/pin_operations_mode", "broadcast://*/com.amazon.devconf/system/pcon-internal/cached-pin-value", "broadcast://*/com.amazon.devconf/system/pcon-internal/spinner-enabled", "broadcast://*/com.amazon.devconf/system/pcon/project-fork-enabled", "broadcast://*/com.amazon.devconf/system/pcon/capability-exists-for-device", "broadcast://*/com.amazon.devconf/system/multimedia/group-ipc-buffer-count", "broadcast://*/com.amazon.devconf/system/multimedia/mediaTransform-decrypt-bufferpool-min-count", "broadcast://*/com.amazon.devconf/system/multimedia/mediaTransform-decrypt-bufferpool-max-count", "broadcast://*/com.amazon.devconf/system/multimedia/renderer-alignment", "broadcast://*/com.amazon.devconf/system/multimedia/mediaTransform-frameAlignment", "broadcast://*/com.amazon.devconf/system/multimedia/mediaTransform-v4l2-hevc_decName", "broadcast://*/com.amazon.devconf/system/multimedia/mediaTransform-decoder-capture-io-mode", "broadcast://*/com.amazon.devconf/system/multimedia/mediaTransform-v4l2converter-propose-allocation", "broadcast://*/com.amazon.devconf/system/multimedia/enable_decoder_compression", "broadcast://*/com.amazon.devconf/system/security/allow_vsh", "broadcast://*/com.amazon.devconf/system/idle/TimeoutToScreenOff", "broadcast://*/com.amazon.devconf/system/idle/TimeoutToScreensaver", "broadcast://*/com.amazon.devconf/system/idle/enableScreensaver", "broadcast://*/com.amazon.devconf/system/geolocation-eca/enabled", "broadcast://*/com.amazon.devconf/system/resource-manager/power-config-state", "broadcast://*/com.amazon.devconf/system/resource-manager/ui-mode", "broadcast://*/com.amazon.devconf/system/resource-manager/day-night-mode", "broadcast://*/com.amazon.devconf/system/resource-manager/__test__", "broadcast://*/com.amazon.devconf/system/qasf-consent/observability", "broadcast://*/com.amazon.devconf/system/power-day-mode-dim/status", "broadcast://*/com.amazon.devconf/system/netflixta/esn", "broadcast://*/com.amazon.devconf/system/puffin-app/persist-vts-bootid", "broadcast://*/com.amazon.devconf/system/puffin-app/persist-otad-bootid", "broadcast://*/com.amazon.devconf/system/oobe/oobe-complete", "broadcast://*/com.amazon.devconf/system/puffin-app/persist-puffin_app-from_shutdown", "broadcast://*/com.amazon.devconf/system/puffin-app/persist-puffin_app-from_crash", "broadcast://*/com.amazon.devconf/system/puffin-app/persist-amazon-scl-host", "broadcast://*/com.amazon.devconf/system/puffin-app/supportedLocales", "broadcast://*/com.amazon.devconf/system/puffin-app/comms-active", "broadcast://*/com.amazon.devconf/system/puffin-app/in-call", "broadcast://*/com.amazon.devconf/system/puffin-app/live-view", "broadcast://*/com.amazon.devconf/system/puffin-app/alexa-premium-default-status", "broadcast://*/com.amazon.devconf/system/puffin-app/locale", "broadcast://*/com.amazon.devconf/system/puffin-app/persist-otad-update_count", "broadcast://*/com.amazon.devconf/system/oobe/ota-reboot-saved", "broadcast://*/com.amazon.devconf/system/puffin-app/override-locale-time-format", "broadcast://*/com.amazon.devconf/system/puffin-app/locales", "broadcast://*/com.amazon.devconf/system/oobe/locale-saved", "broadcast://*/com.amazon.devconf/system/oobe/ota-complete", "broadcast://*/com.amazon.devconf/system/oobe/registration-complete", "broadcast://*/com.amazon.devconf/system/content-personalization-settings/enablement", "broadcast://*/com.amazon.devconf/system/content-personalization-settings/launch-consent", "broadcast://*/com.amazon.devconf/system/puffin-app/persist-otad-target_sw_version", "broadcast://*/com.amazon.devconf/system/puffin-app/persist-otad-ux-target_sw_version", "broadcast://*/com.amazon.devconf/system/puffin-app/persist-otad-ux-bootid", "broadcast://*/com.amazon.devconf/system/easyupgrade/eu-restore-complete", "broadcast://*/com.amazon.devconf/system/puffin-app/wakeword", "broadcast://*/com.amazon.devconf/system/puffin-app/RequestedLocales", "broadcast://*/com.amazon.devconf/system/puffin-app/setupModePrivileges", "broadcast://*/com.amazon.devconf/system/puffin-app/MaximumVolumeLimit", "broadcast://*/com.amazon.devconf/system/puffin-app/do-not-disturb", "broadcast://*/com.amazon.devconf/system/puffin-app/persist-puffin-i18nConfig", "broadcast://*/com.amazon.devconf/system/puffin-app/persist-assetmgrd-updateIntSec", "broadcast://*/com.amazon.devconf/system/puffin-app/persist-memtotal", "broadcast://*/com.amazon.devconf/system/puffin-app/debug-enabled", "broadcast://*/com.amazon.devconf/system/puffin-app/is_asp_supported", "broadcast://*/com.amazon.devconf/system/puffin-app/comms-callId", "broadcast://*/com.amazon.devconf/system/puffin-app/eeroinsided-mesh-status", "broadcast://*/com.amazon.devconf/system/userprofilemanager/child-profile-enabled", "broadcast://*/com.amazon.devconf/system/puffin-app/comms-tap", "broadcast://*/com.amazon.devconf/system/pin-policy/requirePinForAdultProfile", "broadcast://*/com.amazon.devconf/system/ambient/max-image-resolution", "broadcast://*/com.amazon.devconf/system/ambient/max-video-resolution", "broadcast://*/com.amazon.devconf/system/ambient/cache-size-limit-mb", "broadcast://*/com.amazon.devconf/system/pcon/pin-protect-app-launch-enabled", "broadcast://*/com.amazon.devconf/system/pcon/pin-protect-purchases-enabled", "broadcast://*/com.amazon.devconf/system/pcon/pin-protect-profile-switch-enabled", "broadcast://*/com.amazon.devconf/system/pcon/content-restriction-level", "broadcast://*/com.amazon.devconf/system/pcon-grace-period/last-ld-target", "broadcast://*/com.amazon.devconf/system/pcon-grace-period/level-two-enabled", "broadcast://*/com.amazon.devconf/system/pcon/last-ld-target", "broadcast://*/com.amazon.devconf/system/pcon/level-two-grace-period-enabled", "broadcast://*/com.amazon.devconf/system/settings/data-usage-monitoring", "broadcast://*/com.amazon.devconf/system/settings/video-quality", "broadcast://*/com.amazon.devconf/system/settings/do-not-interrupt", "broadcast://*/com.amazon.devconf/system/settings/video-autoplay", "broadcast://*/com.amazon.devconf/system/settings/audio-autoplay", "broadcast://*/com.amazon.devconf/system/tv-routing-service/vtr", "broadcast://*/com.amazon.devconf/system/tv-routing-service/experience", "broadcast://*/com.amazon.devconf/system/tv-routing-service/alexa-experience", "broadcast://*/com.amazon.devconf/system/tv-routing-service/catalog-token", "broadcast://*/com.amazon.devconf/system/tv-routing-service/edge-service-endpoint", "broadcast://*/com.amazon.devconf/system/tv-routing-service/geo-context", "broadcast://*/com.amazon.devconf/system/tv-routing-service/live-services-endpoint", "broadcast://*/com.amazon.devconf/system/tv-routing-service/live-station-list-topic", "broadcast://*/com.amazon.devconf/system/tv-routing-service/media-browse-endpoint", "broadcast://*/com.amazon.devconf/system/tv-routing-service/routing-endpoint", "broadcast://*/com.amazon.devconf/system/tv-routing-service/expiration-time", "broadcast://*/com.amazon.devconf/system/tv-routing-service/cor", "broadcast://*/com.amazon.devconf/system/tv-routing-service/pfm", "broadcast://*/com.amazon.devconf/system/tv-routing-service/ttl-seconds", "broadcast://*/com.amazon.devconf/system/tv-routing-service/screen-builder-endpoint", "broadcast://*/com.amazon.devconf/system/profile-picker/alexa-state", "broadcast://*/com.amazon.devconf/system/afxtvoobe/eu-dsn", "broadcast://*/com.amazon.devconf/system/afxtvoobe/cw-complete", "broadcast://*/com.amazon.devconf/system/afxtvoobe/testSystemSetting", "broadcast://*/com.amazon.devconf/system/appstore-client/auto-update-enabled", "broadcast://*/com.amazon.devconf/system/appstore-client/in-app-purchase-enabled", "broadcast://*/com.amazon.devconf/system/appstore-client/notifications-enabled", "broadcast://*/com.amazon.devconf/system/wake-up-handler/is-default-set",]
+
+[[module]]
+id = "/com.amazon.kepler.internal.device_config@IDeviceConfigModule"
+includes-messages = [ "broadcast://com.amazon.devconf/system/accessibility/WebSettingsForPV", "broadcast://com.amazon.devconf/system/launch-delegate/list", "broadcast://com.amazon.devconf/system/accessibility/override-locale-time-format", "broadcast://com.amazon.devconf/system/puffin-app/persist-vts-bootid", "broadcast://com.amazon.devconf/system/settings/surround-sound", "broadcast://com.amazon.devconf/system/settings/dcos-endpoint", "broadcast://com.amazon.devconf/system/accessibility/ColorInversionEnabled", "broadcast://com.amazon.devconf/system/pcon-internal/cached-pin", "broadcast://com.amazon.devconf/system/security/developer_mode", "broadcast://com.amazon.devconf/system/settings/display-options-beta-enabled", "broadcast://com.amazon.devconf/system/settings/AudioAlert", "broadcast://com.amazon.devconf/system/content-personalization-settings/enablement", "broadcast://com.amazon.devconf/system/privacy-preferences/contacts", "broadcast://com.amazon.devconf/system/settings/hdmi-control-enabled", "broadcast://com.amazon.devconf/system/easyupgrade/eu-restore-complete", "broadcast://com.amazon.devconf/system/settings/prime-video-feature-flag", "broadcast://com.amazon.devconf/system/settings/wifi-locker-enabled", "broadcast://com.amazon.devconf/system/accessibility/RttEnabled", "broadcast://com.amazon.devconf/system/settings/SunriseEffectEnabled", "broadcast://com.amazon.devconf/system/wake-up-handler/last-consent-check-time", "broadcast://com.amazon.devconf/system/multimedia/mediaTransform-v4l2-hevc_decName", "broadcast://com.amazon.devconf/system/privacy-preferences/bluetooth", "broadcast://com.amazon.devconf/system/puffin-app/persist-otad-bootid", "broadcast://com.amazon.devconf/system/puffin-app/in-call", "broadcast://com.amazon.devconf/system/puffin-app/do-not-disturb", "broadcast://com.amazon.devconf/system/accessibility/CallCapPrefBgColor", "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefWindowBgColor", "broadcast://com.amazon.devconf/system/boot/prod_device", "broadcast://com.amazon.devconf/system/puffin-app/comms-active", "broadcast://com.amazon.devconf/system/power-daemon-metrics/cache-interval-ms", "broadcast://com.amazon.devconf/system/settings/ProjectionType", "broadcast://com.amazon.devconf/system/settings-restriction/WebBrowserEnablement", "broadcast://com.amazon.devconf/system/ambient/max-image-resolution", "broadcast://com.amazon.devconf/system/pact/avl", "broadcast://com.amazon.devconf/system/tv-routing-service/ttl-seconds", "broadcast://com.amazon.devconf/system/userprofilemanager/child-profile-enabled", "broadcast://com.amazon.devconf/system/pcon/content-restriction-level", "broadcast://com.amazon.devconf/system/retail-demo/experience-mode", "broadcast://com.amazon.devconf/system/power-daemon-metrics/total-samples", "broadcast://com.amazon.devconf/system/privacy-preferences/location-coarse", "broadcast://com.amazon.devconf/system/pact/surface_consent", "broadcast://com.amazon.devconf/system/privacy-preferences/logging-consent", "broadcast://com.amazon.devconf/system/accessibility/AlxCapPrefWindowBgColor", "broadcast://com.amazon.devconf/system/puffin-app/supportedLocales", "broadcast://com.amazon.devconf/system/configuration/time-zone", "broadcast://com.amazon.devconf/system/settings/developer_mode_dnp_count", "broadcast://com.amazon.devconf/system/tv-routing-service/live-station-list-topic", "broadcast://com.amazon.devconf/system/configuration/developer_mode", "broadcast://com.amazon.devconf/system/afxtvoobe/eu-dsn", "broadcast://com.amazon.devconf/system/puffin-app/override-locale-time-format", "broadcast://com.amazon.devconf/system/device-info/profile", "broadcast://com.amazon.devconf/system/settings/country_code", "broadcast://com.amazon.devconf/system/sysui/no-lost-remote", "broadcast://com.amazon.devconf/system/puffin-app/MaximumVolumeLimit", "broadcast://com.amazon.devconf/system/pcon/level-two-grace-period-enabled", "broadcast://com.amazon.devconf/system/afxtvoobe/cw-complete", "broadcast://com.amazon.devconf/system/boot/rpmb_state", "broadcast://com.amazon.devconf/system/settings/connected_fire_tv_soundbar", "broadcast://com.amazon.devconf/system/device-info/build-tags", "broadcast://com.amazon.devconf/system/accessibility/HighContrastTextEnabled", "broadcast://com.amazon.devconf/system/accessibility/AlxCapPrefTextSize", "broadcast://com.amazon.devconf/system/puffin-app/persist-amazon-scl-host", "broadcast://com.amazon.devconf/system/puffin-app/persist-otad-ux-bootid", "broadcast://com.amazon.devconf/system/puffin-app/comms-tap", "broadcast://com.amazon.devconf/system/pcon/last-ld-target", "broadcast://com.amazon.devconf/system/device-info/hardware-name", "broadcast://com.amazon.devconf/system/puffin-app/persist-puffin_app-from_crash", "broadcast://com.amazon.devconf/system/pcon/pin-protect-profile-switch-enabled", "broadcast://com.amazon.devconf/system/security/allow_vsh", "broadcast://com.amazon.devconf/system/settings/ProjectionDeviceId", "broadcast://com.amazon.devconf/system/accessibility/TimeToTakeAction", "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefBgColor", "broadcast://com.amazon.devconf/system/accessibility/TestPluginSetting", "broadcast://com.amazon.devconf/system/tv-routing-service/vtr", "broadcast://com.amazon.devconf/system/puffin-app/persist-assetmgrd-updateIntSec", "broadcast://com.amazon.devconf/system/puffin-app/locale", "broadcast://com.amazon.devconf/system/settings/device-friendly-name", "broadcast://com.amazon.devconf/system/settings/ScreenControllerPolicy", "broadcast://com.amazon.devconf/system/settings/ObservableLogTimeout", "broadcast://com.amazon.devconf/system/device-info/device-type-id", "broadcast://com.amazon.devconf/system/settings/SecurityRecordingEnablement", "broadcast://com.amazon.devconf/system/pcon/pin-protect-purchases-enabled", "broadcast://com.amazon.devconf/system/resource-manager/power-config-state", "broadcast://com.amazon.devconf/system/puffin-app/RequestedLocales", "broadcast://com.amazon.devconf/system/configuration/color-theme", "broadcast://com.amazon.devconf/system/puffin-app/persist-puffin_app-from_shutdown", "broadcast://com.amazon.devconf/system/pcon/is-enabled", "broadcast://com.amazon.devconf/system/settings/feature-developer-mode", "broadcast://com.amazon.devconf/system/device-info/device-serial", "broadcast://com.amazon.devconf/system/oobe/oobe-complete", "broadcast://com.amazon.devconf/system/qasf-consent/observability", "broadcast://com.amazon.devconf/system/device-info/build-fingerprint", "broadcast://com.amazon.devconf/system/puffin-app/wakeword", "broadcast://com.amazon.devconf/system/runtime-restriction/privileges", "broadcast://com.amazon.devconf/system/multimedia/mediaTransform-v4l2converter-propose-allocation", "broadcast://com.amazon.devconf/system/appstore-client/in-app-purchase-enabled", "broadcast://com.amazon.devconf/system/configuration/hour-clock-system", "broadcast://com.amazon.devconf/system/tv-routing-service/live-services-endpoint", "broadcast://com.amazon.devconf/system/camera/operational-state", "broadcast://com.amazon.devconf/system/geolocation-eca/enabled", "broadcast://com.amazon.devconf/system/amazon-kids/alexa-state", "broadcast://com.amazon.devconf/system/accessibility/CCPrefFont", "broadcast://com.amazon.devconf/system/settings/non-fastlane-flag", "broadcast://com.amazon.devconf/system/accessibility/TextBannerEnabled", "broadcast://com.amazon.devconf/system/launch-delegate/policy", "broadcast://com.amazon.devconf/system/runtime-restriction/displays", "broadcast://com.amazon.devconf/system/settings/SecuritySnapshotEnablement", "broadcast://com.amazon.devconf/system/multimedia/mediaTransform-frameAlignment", "broadcast://com.amazon.devconf/system/accessibility/CallCaptionsEnabled", "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefWindowBgColorOpacity", "broadcast://com.amazon.devconf/system/settings/amazon-soundbar-feature-flag", "broadcast://com.amazon.devconf/system/accessibility/VoiceViewEnabled", "broadcast://com.amazon.devconf/system/accessibility/CommsWithoutSpeechEnabled", "broadcast://com.amazon.devconf/system/boot/dm_verity_off", "broadcast://com.amazon.devconf/system/accessibility/ScreenMagnifierEnabled", "broadcast://com.amazon.devconf/system/privacy-preferences/calendar", "broadcast://com.amazon.devconf/system/security/secure-access", "broadcast://com.amazon.devconf/system/accessibility/AlxCapPrefTextColor", "broadcast://com.amazon.devconf/system/oobe/locale-saved", "broadcast://com.amazon.devconf/system/pcon/pin-protect-app-launch-enabled", "broadcast://com.amazon.devconf/system/settings/data-usage-monitoring", "broadcast://com.amazon.devconf/system/tv-routing-service/catalog-token", "broadcast://com.amazon.devconf/system/device-info/package-name", "broadcast://com.amazon.devconf/system/accessibility/CCPrefTextSize", "broadcast://com.amazon.devconf/system/configuration/day-night-mode", "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefTextColorOpacity", "broadcast://com.amazon.devconf/system/oobe/ota-complete", "broadcast://com.amazon.devconf/system/puffin-app/debug-enabled", "broadcast://com.amazon.devconf/system/profile-picker/alexa-state", "broadcast://com.amazon.devconf/system/pcon-grace-period/last-ld-target", "broadcast://com.amazon.devconf/system/accessibility/AlxCapPrefEdgeStyle", "broadcast://com.amazon.devconf/system/multimedia/renderer-alignment", "broadcast://com.amazon.devconf/system/settings/video-quality", "broadcast://com.amazon.devconf/system/settings/SecurityKvsChannelName", "broadcast://com.amazon.devconf/system/privacy-preferences/photos", "broadcast://com.amazon.devconf/system/settings/language_locale", "broadcast://com.amazon.devconf/system/pcon/capability-exists-for-device", "broadcast://com.amazon.devconf/system/multimedia/enable_decoder_compression", "broadcast://com.amazon.devconf/system/accessibility/ColorCorrectionMode", "broadcast://com.amazon.devconf/system/pact/gvl", "broadcast://com.amazon.devconf/system/pcon-internal/pin_operations_mode", "broadcast://com.amazon.devconf/system/accessibility/AlxCapPrefFont", "broadcast://com.amazon.devconf/system/amazon-kids/app-request", "broadcast://com.amazon.devconf/system/multimedia/mediaTransform-decrypt-bufferpool-max-count", "broadcast://com.amazon.devconf/system/puffin-app/persist-memtotal", "broadcast://com.amazon.devconf/system/resource-manager/__test__", "broadcast://com.amazon.devconf/system/privacy-preferences/biometrics", "broadcast://com.amazon.devconf/system/retail-demo/persist-demo-mode-enabled", "broadcast://com.amazon.devconf/system/content-personalization-settings/launch-consent", "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefTextColor", "broadcast://com.amazon.devconf/system/tv-routing-service/geo-context", "broadcast://com.amazon.devconf/system/accessibility/AlexaCaptioningEnabled", "broadcast://com.amazon.devconf/system/idle/TimeoutToScreensaver", "broadcast://com.amazon.devconf/system/oobe/ota-reboot-saved", "broadcast://com.amazon.devconf/system/multimedia/mediaTransform-decoder-capture-io-mode", "broadcast://com.amazon.devconf/system/privacy-preferences/logging-analytics", "broadcast://com.amazon.devconf/system/puffin-app/persist-otad-update_count", "broadcast://com.amazon.devconf/system/settings/audio-options", "broadcast://com.amazon.devconf/system/settings/audio-autoplay", "broadcast://com.amazon.devconf/system/puffin-app/persist-otad-ux-target_sw_version", "broadcast://com.amazon.devconf/system/settings/sync-amazon-content", "broadcast://com.amazon.devconf/system/accessibility/AlxCapCapitalization", "broadcast://com.amazon.devconf/system/pcon-internal/cached-pin-value", "broadcast://com.amazon.devconf/system/settings/video-autoplay", "broadcast://com.amazon.devconf/system/ambient/max-video-resolution", "broadcast://com.amazon.devconf/system/amazon-kids/app-store-set", "broadcast://com.amazon.devconf/system/configuration/locale", "broadcast://com.amazon.devconf/system/accessibility/tap-to-alexa-toggle", "broadcast://com.amazon.devconf/system/privacy-preferences/logging-critical", "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefTextBgOpacity", "broadcast://com.amazon.devconf/system/developer/vda_developer_mode", "broadcast://com.amazon.devconf/system/boot/smack_logging", "broadcast://com.amazon.devconf/system/developer/vda_tcp_port", "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefTextSize", "broadcast://com.amazon.devconf/system/pcon-internal/spinner-enabled", "broadcast://com.amazon.devconf/system/resource-manager/day-night-mode", "broadcast://com.amazon.devconf/system/accessibility/TestPluginEnabled", "broadcast://com.amazon.devconf/system/identifiers/device-friendly-name", "broadcast://com.amazon.devconf/system/tv-routing-service/screen-builder-endpoint", "broadcast://com.amazon.devconf/system/resource-manager/ui-mode", "broadcast://com.amazon.devconf/system/ambient/cache-size-limit-mb", "broadcast://com.amazon.devconf/system/tv-routing-service/alexa-experience", "broadcast://com.amazon.devconf/system/retail-demo/demo-type", "broadcast://com.amazon.devconf/system/puffin-app/alexa-premium-default-status", "broadcast://com.amazon.devconf/system/accessibility/CallCapPrefFont", "broadcast://com.amazon.devconf/system/accessibility/TapToAlexaEnabled", "broadcast://com.amazon.devconf/system/boot/secure_cpu", "broadcast://com.amazon.devconf/system/device-info/product-name", "broadcast://com.amazon.devconf/system/settings/profile-sharing-feature-flag", "broadcast://com.amazon.devconf/system/settings/do-not-interrupt", "broadcast://com.amazon.devconf/system/accessibility/CCPrefEdgeStyle", "broadcast://com.amazon.devconf/system/tv-routing-service/media-browse-endpoint", "broadcast://com.amazon.devconf/system/accessibility/ClosedCaptioningEnabled", "broadcast://com.amazon.devconf/system/puffin-app/comms-callId", "broadcast://com.amazon.devconf/system/device-info/bt-device-name", "broadcast://com.amazon.devconf/system/settings/SecurityDeviceId", "broadcast://com.amazon.devconf/system/puffin-app/persist-puffin-i18nConfig", "broadcast://com.amazon.devconf/system/tv-routing-service/experience", "broadcast://com.amazon.devconf/system/pin-policy/requirePinForAdultProfile", "broadcast://com.amazon.devconf/system/settings/AlexaChildDirectedlockMode", "broadcast://com.amazon.devconf/system/settings/settings-flow-flag", "broadcast://com.amazon.devconf/system/multimedia/mediaTransform-decrypt-bufferpool-min-count", "broadcast://com.amazon.devconf/system/puffin-app/is_asp_supported", "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefFont", "broadcast://com.amazon.devconf/system/configuration/music-visualizer", "broadcast://com.amazon.devconf/system/developer/vda_network_mode", "broadcast://com.amazon.devconf/system/wake-up-handler/is-default-set", "broadcast://com.amazon.devconf/system/tv-routing-service/edge-service-endpoint", "broadcast://com.amazon.devconf/system/retail-demo/settings-last-sync-time", "broadcast://com.amazon.devconf/system/settings/navigation-sound", "broadcast://com.amazon.devconf/system/boot/kernel_unlocked", "broadcast://com.amazon.devconf/system/pcon/project-fork-enabled", "broadcast://com.amazon.devconf/system/puffin-app/locales", "broadcast://com.amazon.devconf/system/probabilisticguardalloc/enabled", "broadcast://com.amazon.devconf/system/settings/DefaultSecurityRecordingTimeInSec", "broadcast://com.amazon.devconf/system/accessibility/PreferAudioDescription", "broadcast://com.amazon.devconf/system/power-day-mode-dim/status", "broadcast://com.amazon.devconf/system/tv-routing-service/pfm", "broadcast://com.amazon.devconf/system/retail-demo/device-correlation-id", "broadcast://com.amazon.devconf/system/privacy-preferences/location-fine", "broadcast://com.amazon.devconf/system/are-you-still-watching/still-watching-timeout", "broadcast://com.amazon.devconf/system/accessibility/CCPrefTextColor", "broadcast://com.amazon.devconf/system/tv-routing-service/expiration-time", "broadcast://com.amazon.devconf/system/accessibility/AlexaCaptionsEnabled", "broadcast://com.amazon.devconf/system/device-info/build-variant", "broadcast://com.amazon.devconf/system/device-info/bootloader", "broadcast://com.amazon.devconf/system/device-info/product-id", "broadcast://com.amazon.devconf/system/accessibility/CallCapPrefTextSize", "broadcast://com.amazon.devconf/system/puffin-app/persist-otad-target_sw_version", "broadcast://com.amazon.devconf/system/appstore-client/auto-update-enabled", "broadcast://com.amazon.devconf/system/retail-demo/dcs-url", "broadcast://com.amazon.devconf/system/appstore-client/notifications-enabled", "broadcast://com.amazon.devconf/system/oobe/registration-complete", "broadcast://com.amazon.devconf/system/amazon-kids/is-supported", "broadcast://com.amazon.devconf/system/privacy-preferences/camera", "broadcast://com.amazon.devconf/system/settings/ObservableLogLevel", "broadcast://com.amazon.devconf/system/opt-outs/3p-user-action", "broadcast://com.amazon.devconf/system/retail-demo/retry-fallback", "broadcast://com.amazon.devconf/system/multimedia/group-ipc-buffer-count", "broadcast://com.amazon.devconf/system/accessibility/AlxPrefPrefBgColor", "broadcast://com.amazon.devconf/system/netflixta/esn", "broadcast://com.amazon.devconf/system/accessibility/CaptionsPrefEdgeStyle", "broadcast://com.amazon.devconf/system/device-info/os-version", "broadcast://com.amazon.devconf/system/accessibility/CallCapPrefTextColor", "broadcast://com.amazon.devconf/system/idle/enableScreensaver", "broadcast://com.amazon.devconf/system/amazon-kids/app-allowlist", "broadcast://com.amazon.devconf/system/privacy-preferences/microphone", "broadcast://com.amazon.devconf/system/puffin-app/setupModePrivileges", "broadcast://com.amazon.devconf/system/tv-routing-service/cor", "broadcast://com.amazon.devconf/system/pcon-grace-period/level-two-enabled", "broadcast://com.amazon.devconf/system/afxtvoobe/testSystemSetting", "broadcast://com.amazon.devconf/system/settings/LiveView", "broadcast://com.amazon.devconf/system/tv-routing-service/routing-endpoint", "broadcast://com.amazon.devconf/system/device-info/build-desc", "broadcast://com.amazon.devconf/system/device-info/software-version", "broadcast://com.amazon.devconf/system/puffin-app/live-view", "broadcast://com.amazon.devconf/system/settings/AlexaAccountManagerdeviceOpMode", "broadcast://com.amazon.devconf/system/puffin-app/eeroinsided-mesh-status", "broadcast://com.amazon.devconf/system/device-info/product-manufacturer", "broadcast://com.amazon.devconf/system/device-info/product-model", "broadcast://com.amazon.devconf/system/idle/TimeoutToScreenOff",]
+
+feature = []
+
+[[module]]
+id = "/com.amazon.kepler.kepler_content_personalization_1@IKeplerContentPersonalization_2"
+
+[[module]]
+id = "/com.amazon.kepler.usermanager_lib_1@IUsermanagerLib_0"
+[[module]]
+id = "/com.amazon.kepler.epg_2@IEpg_7"
+
+[[module]]
+id = "/com.amazon.kepler.epg_2@IEpg_8"
+includes-modules = ["/com.amazon.kepler.epg_2@IEpg_7"]
+
+[[module]]
+id = "/com.amazon.kepler.kepler_subscription_entitlement_1@IKeplerSubscriptionEntitlement_1"
+
+[[module]]
+id = "/com.amazon.kepler.kepler_amazon_device_messaging_1@IKeplerAmazonDeviceMessaging_0"
+[[module]]
+id = "/com.amazon.kepler.kepler_parental_controls_1@IKeplerParentalControls_0"
+[[module]]
+id = "/com.amazon.kepler.arcus_1@IArcus_1"
+includes-modules = [
+    "/com.amazon.kepler.arcus_1@IArcus_0"
+]
+[[module]]
+id = "/com.amazon.kepler.kepler_player_client_2@IKeplerPlayerClient_0"
+
+[[module]]
+id = "/com.amazon.kepler.kepler_player_client_2@IKeplerPlayerClient_1"
+includes-modules = [
+  "/com.amazon.kepler.kepler_player_client_2@IKeplerPlayerClient_0"
+]
+
+[[module]]
+id = "/com.amazon.kepler.kepler_player_client_2@IKeplerPlayerClient_2"
+includes-modules = [
+  "/com.amazon.kepler.kepler_player_client_2@IKeplerPlayerClient_1"
+]
+
+[[module]]
+id = "/com.amazon.kepler.message_router_lib_0@IMessageRouterLib_0"
+[[module]]
+id = "/com.amazon.kepler.keplermediadescriptor_1@IKeplermediadescriptor_1"
+[[module]]
+id = "/com.amazon.kepler.kepler_aps_client_1@IKeplerApsClient_0"
+[[module]]
+id = "/com.amazon.kepler.kepler_channel_1@IKeplerChannel_1"
+uses-modules = ["/com.amazon.kepler.livetv@ILiveTvProvider1"]
+[[module]]
+id = "/com.amazon.kepler.kepler_file_system_0@IKeplerFileSystem_0"
+[[module]]
+id = "/com.amazon.kepler.keplerscript_netmgr_lib_2@INetmgrTurbomodule_0"
+
+[[module]]
+id = "/com.amazon.kepler.package_installer_lib_1@IPackageInstallerLib_0"
+[[module]]
+id = "/com.amazon.kepler.i18n_preferences_lib_1@II18nPreferencesLib_0"
+[[module]]
+id = "/com.amazon.kepler.resource_manager_lib_1@IResourceManagerLib_0"
+[[module]]
+id = "/com.amazon.kepler.event_manager_lib_1@IEventManagerLib_0"
+[[module]]
+id = "/com.amazon.kepler.security_manager_lib_1@ISecurityManagerLib_0"
+[[module]]
+id = "/com.amazon.kepler.package_manager_lib_1@IPackageManagerLib_0"
+[[module]]
+id = "/com.amazon.kepler.headless_task_manager_1@IHeadlessTaskManager_2"
+[[module]]
+id = "/com.amazon.kepler.kepler_media_content_launcher_2@IKeplerMediaContentLauncher_0"
+uses-modules = ["/com.amazon.kepler.media@IContentLauncher1"]
+[[module]]
+id = "/com.amazon.kepler.device_config_lib_1@IDeviceConfigLib_0"
+[[module]]
+id = "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_5"
+
+[[module]]
+id = "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_6"
+includes-modules = ["/com.amazon.kepler.native_ui_components_2@INativeUiComponents_5"]
+
+[[module]]
+id = "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_7"
+includes-modules = ["/com.amazon.kepler.native_ui_components_2@INativeUiComponents_6"]
+
+[[module]]
+id = "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_8"
+includes-modules = ["/com.amazon.kepler.native_ui_components_2@INativeUiComponents_7"]
+
+[[module]]
+id = "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_9"
+includes-modules = ["/com.amazon.kepler.native_ui_components_2@INativeUiComponents_8"]
+
+[[module]]
+id = "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_10"
+includes-modules = ["/com.amazon.kepler.native_ui_components_2@INativeUiComponents_9"]
+
+[[module]]
+id = "/com.amazon.kepler.native_ui_components_2@INativeUiComponents_11"
+includes-modules = ["/com.amazon.kepler.native_ui_components_2@INativeUiComponents_10"]
+[[module]]
+id = "/com.amazon.kepler.kepler_adid_manager_1@IKeplerAdidManager_0"
+[[module]]
+id = "/com.amazon.kepler.kepler_player_server_2@IKeplerPlayerServer_0"
+
+[[module]]
+id = "/com.amazon.kepler.kepler_player_server_2@IKeplerPlayerServer_1"
+includes-modules = [
+  "/com.amazon.kepler.kepler_player_server_2@IKeplerPlayerServer_0"
+]
+
+[[module]]
+id = "/com.amazon.kepler.kepler_player_server_2@IKeplerPlayerServer_2"
+includes-modules = [
+  "/com.amazon.kepler.kepler_player_server_2@IKeplerPlayerServer_1"
+]
+
+[[module]]
+id = "/com.amazon.kepler.webview_3@IWebview_3"
+uses-modules = ["/com.amazon.kepler.webview@IWebView"]
+
+[[module]]
+id = "/com.amazon.kepler.keplercrypto_2@IKeplercrypto_0"
+[[module]]
+id = "/com.amazon.kepler.audio_lib_2@IAudioLib_0"
+[[module]]
+id = "/com.amazon.kepler.kepler_metrics_1@IKeplerMetrics_3"
+[[module]]
+id = "/com.amazon.kepler.kepler_epg_provider_1@IKeplerEpgProvider_9"
+uses-modules = ["/com.amazon.kepler.livetv@ILiveTvProvider1"]
+
+[[module]]
+id = "/com.amazon.kepler.livetv@ILiveTvProvider1"
+uses-modules = [
+    "/com.amazon.kcp.messages@IMessage",
+    "/com.amazon.vegasettingslivetv@IDeeplinks",
+    "/com.amazon.kepler.directive@IDirectiveHandler1",
+]
+
+uses-services = ["com.amazon.alexa.datastore.service"]
+
+[[module]]
+id = "/com.amazon.kepler.pact_0@IPact_0"
+[[module]]
+id = "/com.amazon.kepler.vega_system_native_ceviche_service_turbomodule_0@IVegaSystemNativeCevicheServiceTurbomodule_4"
+[[module]]
+id = "/com.amazon.kepler.kepler_adid_amazon_1@IKeplerAdidAmazon_0"
+[[module]]
+id = "/com.amazon.kepler.native_ad_module_turbomodule_1@INativeAdModuleTurbomodule_0"
+[[module]]
+id = "/com.amazon.kepler.kepler_personalization_consent_1@IKeplerPersonalizationConsent_0"
+[[module]]
+id = "/com.amazon.kepler.w3cmedia_2@IW3cmedia_1"
+[[module]]
+id = "/com.amazon.kepler.kepler_epg_sync_scheduler_1@IKeplerEpgSyncScheduler_2"
+uses-modules = ["/com.amazon.kepler.livetv@ILiveTvProvider1"]
+[[module]]
+id = "/com.amazon.kepler.app_storage_management_lib_1@IAppStorageManagementLib_0"
+[[module]]
+id = "/com.amazon.kepler.kepler_media_controls_1@IKeplerMediaControls_0"
+uses-modules = ["/com.amazon.kepler.media.control.server@IMediaControlServerComponentAsync", "/com.amazon.kepler.media.control.client@IMediaControlComponentAsync"]
+
+[[module]]
+id = "/com.amazon.kepler.kepler_media_account_login_1@IKeplerMediaAccountLogin_1"
+uses-modules = ["/com.amazon.kepler.media.@IAccountLogin1"]
+[[module]]
+id = "/com.amazon.kepler.maptm_1@IMaptm_0"
+[[module]]
+id = "/com.amazon.kepler.asset_resolver_lib_1@IAssetResolverLib_0"
+[[module]]
+id = "/com.amazon.kepler.kepler_device_messaging_internal_0@IKeplerDeviceMessagingInternal_0"
+[[module]]
+id = "/com.amazon.kepler.storage_stats_lib_1@IStorageStatsLib_0"
+[[module]]
+id = "/com.amazon.kepler.recommendation_manager_2@IRecommendationManager_0"
+[[module]]
+id = "/com.amazon.kepler.appstore_pwa_lib_1@IAppstorePwaLib_3"
+
+[[module]]
+id = "/com.amazon.kepler.kepler_identifiers_0@IKeplerIdentifiers_0"
+[[module]]
+id = "/com.amazon.kepler.kepler_media_content_metadata_1@IKeplerMediaContentMetadata_0"
+[[module]]
+id = "/com.amazon.kepler.identity_lwa_lib_0@IIdentityLwaLib_0"
+[[module]]
+id = "/com.amazon.kepler.factoryreset_lib_1@IFactoryresetLib_0"
+[[module]]
+id = "/com.amazon.kepler.kepler_camera_system_1@IKeplerCameraSystem_0"
+[[module]]
+id = "/com.amazon.kepler.notification_manager_lib_1@INotificationManagerLib_0"
+[[module]]
+id = "/com.amazon.kepler.camera_lib_2@IKeplerScriptCamera_0"
+
+[[module]]
+id = "/com.amazon.kepler.kepler_adid_retriever_1@IKeplerAdidRetriever_0"
+[[module]]
+id = "/com.amazon.kepler.appstore_iap_lib_2@IAppstoreIapLib_12"
+
+[[module]]
+id = "/com.amazon.kepler.unstable.runtime.closure@IKeplerScript_2_0"
+includes-rootfs-overlays = [
+
+]
+uses-modules = [
+
+]
+
+[[module]]
+id = "/com.amazon.kepler.unstable.runtime.closure@ISysrootOrganizerDeliveringArtifacts_1_0_99697_0"
+includes-rootfs-overlays = [
+
+]
+uses-modules = [
+
+]
+
+[[module]]
+id = "/com.amazon.kepler.unstable.runtime.closure@IOpenSsl"
+includes-rootfs-overlays = [
+"/usr/local/share/system-modules/OpenSsl"
+]
+uses-modules = [
+
+]

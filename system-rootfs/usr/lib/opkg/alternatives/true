@@ -1,0 +1,4 @@
+/bin/true
+/bin/busybox 50
+/bin/true.coreutils 100
+/bin/toybox 60

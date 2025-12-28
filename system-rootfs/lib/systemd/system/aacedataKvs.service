@@ -1,0 +1,44 @@
+[Unit]
+Description=Start the process to manage all kvs db files and provide secure KeyValue service
+Wants=service-registrar.service
+PartOf=service-registrar.service
+Before=kvs_util.service
+DefaultDependencies=no
+StartLimitBurst=5
+StartLimitIntervalSec=10
+OnFailure=failure-manager@%N.service
+
+[Service]
+Type=notify
+ExecStartPre=+/usr/bin/chsmack -r -s -a System /var/lib/private/SecureKvs
+ExecStart=/usr/bin/KvsServer
+Restart=always
+StateDirectory=SecureKvs
+StateDirectoryMode=750
+UMask=0007
+SmackProcessLabel=System
+DynamicUser=yes
+ReadWritePaths=-/dev/binder -/home/app_user/packages/ /var/lib/data/ace/aipc/ -/dev/socket -/run/systemd/journal/socket
+BindPaths=-/dev/binder -/dev/socket -/run/systemd/journal/socket
+DeviceAllow=/dev/binder rw
+SupplementaryGroups=root kvstore app_user system wifi aipc reserved_disk
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.secureKvs.service

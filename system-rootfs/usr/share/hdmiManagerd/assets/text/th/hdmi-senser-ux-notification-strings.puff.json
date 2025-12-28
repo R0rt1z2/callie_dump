@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "ฮับ HDMI ที่ไม่รองรับ"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "Fire TV ของคุณเชื่อมต่อกับฮับ HDMI ที่ไม่รองรับ ซึ่งอาจส่งผลกระทบต่อประสิทธิภาพการทำงาน"
+        }
+    }
+}

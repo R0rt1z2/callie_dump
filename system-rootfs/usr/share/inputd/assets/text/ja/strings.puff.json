@@ -1,0 +1,26 @@
+{
+    "note": "Resources for Inputd Dialogs",
+    "dir": "ltr",
+    "resources": {
+        "log-upload-start-title": {
+            "note": "Title for the log upload start toast",
+            "value": "ログのアップロードが開始されました"
+        },
+        "log-upload-start-body": {
+            "note": "Body text for the log upload start toast",
+            "value": "ログは「{tag}」というタグ付きでサーバーにアップロードされます。"
+        },
+        "log-upload-end-title": {
+            "note": "Title for the log upload end toast",
+            "value": "ログのアップロード完了"
+        },
+        "log-upload-end-body": {
+            "note": "Body text for the log upload success end toast",
+            "value": "ログのアップロードが完了しました。"
+        },
+        "log-upload-end-fail-body": {
+            "note": "Body text for the log upload failed end toast",
+            "value": "ログをアップロードできませんでした。"
+        }
+    }
+}

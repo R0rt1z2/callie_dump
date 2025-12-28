@@ -1,0 +1,182 @@
+{
+    "pl_pl_ola24_a11y": [
+        {
+            "language_data": [
+                "lang_pl_pl.dat"
+            ],
+            "language_library": "liblanguage_polish.so"
+        }
+    ],
+    "nl_nl_laura24_a11y": [
+        {
+            "language_data": [
+                "lang_nl_nl.dat"
+            ],
+            "language_library": "liblanguage_dutch.so"
+        }
+    ],
+    "sv_se_elin24_a11y": [
+        {
+            "language_data": [
+                "lang_sv_se.dat"
+            ],
+            "language_library": "liblanguage_swedish.so"
+        }
+    ],
+    "ar_ae_hala24_a11y": [
+        {
+            "language_data": [
+                "lang_en_us.dat"
+            ],
+            "language_library": "liblanguage_english.so"
+        },
+        {
+            "language_data": [
+                "lang_arb.dat"
+            ],
+            "language_library": "liblanguage_arabic.so"
+        }
+    ],
+    "en_in_kajal24_a11y": [
+        {
+            "language_data": [
+                "lang_en_in.dat"
+            ],
+            "language_library": "liblanguage_english.so"
+        },
+        {
+            "language_data": [
+                "lang_hi_in.dat"
+            ],
+            "language_library": "liblanguage_hindi.so"
+        }
+    ],
+    "ja_jp_tomoko24_a11y": [
+        {
+            "language_data": [
+                "lang_ja_jp.dat"
+            ],
+            "language_library": "liblanguage_japanese.so"
+        }
+    ],
+    "pt_br_vitoria24_a11y": [
+        {
+            "language_data": [
+                "lang_pt_br.dat"
+            ],
+            "language_library": "liblanguage_portuguese.so"
+        }
+    ],
+    "en_au_olivia24_a11y": [
+        {
+            "language_data": [
+                "lang_en_au.dat"
+            ],
+            "language_library": "liblanguage_english.so"
+        }
+    ],
+    "fr_ca_gabrielle24_a11y": [
+        {
+            "language_data": [
+                "lang_fr_ca.dat"
+            ],
+            "language_library": "liblanguage_french.so"
+        }
+    ],
+    "fr_fr_lea24_a11y": [
+        {
+            "language_data": [
+                "lang_fr_fr.dat"
+            ],
+            "language_library": "liblanguage_french.so"
+        }
+    ],
+    "de_de_vicki24_a11y": [
+        {
+            "language_data": [
+                "lang_de_de.dat"
+            ],
+            "language_library": "liblanguage_german.so"
+        }
+    ],
+    "en_gb_amy24_a11y": [
+        {
+            "language_data": [
+                "lang_en_gb.dat"
+            ],
+            "language_library": "liblanguage_english.so"
+        }
+    ],
+    "en_us_salli24_a11y": [
+        {
+            "language_data": [
+                "lang_en_us.dat"
+            ],
+            "language_library": "liblanguage_english.so"
+        }
+    ],
+    "es_es_lucia24_a11y": [
+        {
+            "language_data": [
+                "lang_es_es.dat"
+            ],
+            "language_library": "liblanguage_spanish.so"
+        }
+    ],
+    "es_mx_mia24_a11y": [
+        {
+            "language_data": [
+                "lang_es_mx.dat"
+            ],
+            "language_library": "liblanguage_spanish.so"
+        }
+    ],
+    "es_us_lupe24_a11y": [
+        {
+            "language_data": [
+                "lang_es_us.dat"
+            ],
+            "language_library": "liblanguage_spanish.so"
+        }
+    ],
+    "it_it_bianca24_a11y": [
+        {
+            "language_data": [
+                "lang_it_it.dat"
+            ],
+            "language_library": "liblanguage_italian.so"
+        }
+    ],
+    "fi_fi_suvi24_a11y": [
+        {
+            "language_data": [
+                "lang_fi_fi.dat"
+            ],
+            "language_library": "liblanguage_finnish.so"
+        }
+    ],
+    "cs_cz_jitka24_a11y": [
+        {
+            "language_data": [
+                "lang_cs_cz.dat"
+            ],
+            "language_library": "liblanguage_czech.so"
+        }
+    ],
+    "pt_pt_ines24_a11y": [
+        {
+            "language_data": [
+                "lang_pt_pt.dat"
+            ],
+            "language_library": "liblanguage_portuguese.so"
+        }
+    ],
+    "en_ie_niamh24_a11y": [
+        {
+            "language_data": [
+                "lang_en_ie.dat"
+            ],
+            "language_library": "liblanguage_english.so"
+        }
+    ]
+}

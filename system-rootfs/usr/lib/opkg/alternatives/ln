@@ -1,0 +1,4 @@
+/bin/ln
+/bin/busybox 50
+/bin/ln.coreutils 100
+/bin/toybox 60

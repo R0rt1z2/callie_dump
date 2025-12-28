@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Paristojen virta vähissä"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Kaukosäätimen paristot ovat hyvin vähissä. Vaihda ne mahdollisimman pian. Saat parhaat tulokset käyttämällä vaihtoparistoina alkaliparistoja."
+        },
+        "remote_connected_title": {
+            "value": "Kaukosäädin yhdistetty"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} on yhdistetty kohteeseen {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Kaukosäätimen yhteys katkaistu"
+        },
+        "remote_disconnected_message": {
+            "value": "Laitteen {remote_name} yhteys on nyt katkaistu"
+        },
+        "firetv_remote": {
+            "value": "Amazon Fire TV -kaukosäädin"
+        },
+        "firetv_controller": {
+            "value": "Amazon Fire -peliohjain"
+        },
+        "headset_connected_title": {
+            "value": "Kuulokemikrofoni yhdistetty"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} lähettää nyt äänen kohteeseen {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Kuulokemikrofonin yhteys katkaistu"
+        },
+        "headset_disconnected_message": {
+            "value": "Laitteen {headset_name} yhteys on nyt katkaistu"
+        },
+        "device_connected_title": {
+            "value": "Laite yhdistetty"
+        },
+        "device_connected_message": {
+            "value": "{device_name} on nyt yhdistetty"
+        },
+        "device_disconnected_title": {
+            "value": "Laitteen yhteys katkaistu"
+        },
+        "device_disconnected_message": {
+            "value": "Laitteen {device_name} yhteys on nyt katkaistu"
+        },
+        "device_connection_failed_title": {
+            "value": "Yhteys katkesi"
+        },
+        "device_connection_failed": {
+            "value": "Yhteys kohteeseen {device_name} katkesi. Tarkista, että se on kantaman sisällä ja päällä, ja yritä sitten uudelleen."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Muodosta laitepari Bluetooth-kaukosäätimen kanssa"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Jos haluat käyttää kaukosäätimen äänipainiketta, viimeistele määritys asetuksissa"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Ohjain yhdistetty"
+        },
+        "controller_disconnected_title": {
+            "value": "Ohjaimen yhteys katkaistu"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} on nyt yhdistetty Bluetoothin kautta"
+        },
+        "controller_disconnected_message": {
+            "value": "Laitteen {controller_name} yhteys on nyt katkaistu Bluetoothista"
+        }
+    }
+}

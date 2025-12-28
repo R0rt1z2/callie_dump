@@ -1,0 +1,14 @@
+{
+    "US" : "https://parents.amazon.com/",
+    "CA": "https://parents.amazon.ca/",
+    "BR": "https://parents.amazon.com.br/",
+    "MX": "https://parents.amazon.com.mx/",
+    "GB": "https://parents.amazon.co.uk/",
+    "DE": "https://eltern.amazon.de/",
+    "FR": "https://parents.amazon.fr/",
+    "IT": "https://parents.amazon.it/",
+    "ES": "https://parents.amazon.es/",
+    "JP": "https://parents.amazon.co.jp/",
+    "AU": "https://parents.amazon.com.au/",
+    "IN": "https://parents.amazon.in/"
+}

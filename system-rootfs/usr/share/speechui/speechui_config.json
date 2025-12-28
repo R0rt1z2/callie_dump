@@ -1,0 +1,17 @@
+{
+    "version": "1.0",
+    "dynamic_surface": true,
+    "full_window_dimming": false,
+    "scrim": true,
+    "window_height": 428,
+    "window_width": 0,
+    "safe_zone_percent": 61.0,
+    "bar_height": 7.0,
+    "bar_offset": 42.0,
+    "beam_width": 0.55,
+    "pulse_width_start": 0.1,
+    "pulse_width_end": 1.0,
+    "duration_beam_scale": 140,
+    "beam_arclen_min": 50.0,
+    "beam_arclen_max": 200.0
+}

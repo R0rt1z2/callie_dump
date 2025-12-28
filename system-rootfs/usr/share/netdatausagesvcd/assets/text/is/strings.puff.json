@@ -1,0 +1,12 @@
+{
+    "note": "String resources for Network Data Usage Reaching Limit UI Notifications",
+    "dir": "ltr",
+    "resources": {
+        "network_data_usage_reaching_limit_title": {
+            "value": "Farið yfir {}% gagnatakmörk"
+        },
+        "network_data_usage_reaching_limit_description": {
+            "value": "Þú hefur notað {}GB af {}GB gagnatakmörkum þínum"
+        }
+    }
+}

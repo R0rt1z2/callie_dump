@@ -1,0 +1,709 @@
+{
+    "type": "APL",
+    "version": "2023.3",
+    "settings": {
+        "supportsResizing": true
+    },
+    "theme": "dark",
+    "onConfigChange": [
+        {
+          "when": "${environment.colorTheme != event.colorTheme}",
+          "type": "Reinflate"
+        }
+    ],
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts.json",
+            "version": "1.8.0-eifjcbfcricnvrkrhlgjgenukunicfjckifgllhclecv"
+        },
+        {
+            "when": "${viewport.width > viewport.height && viewport.width >= 0 && viewport.width < 600 && viewport.height >= 0 && viewport.height < 600 && viewport.mode == 'hub'}",
+            "name": "alexa-color-theme-style",
+            "version": "1.0.0",
+            "source": "file:///usr/share/apl-runtime/assets/color-theme/color-theme-1.0.0.json"
+        }
+    ],
+    "extensions": [
+        {
+            "name": "Alert",
+            "uri": "aplext:alert:10"
+        }
+    ],
+    "resources": [
+        {
+            "dimension": {
+                "displayUnit": "${1vw > 1vh ? 1vh : 1vw}",
+                "noAlertFontSize": "${@displayUnit * 10}"
+            }
+        },
+	{
+            "when": "${@viewportProfile != @hubLandscapeXSmall}",
+            "dimension": {
+                "primaryTextFontSize": "${@displayUnit * 14}",
+                "secondaryTextFontSize": "${@displayUnit * 4}",
+                "tertiaryTextFontSize": "${@displayUnit * 4}",
+                "tertiaryTextPaddingTop": "${@displayUnit * 5}",
+                "tertiaryTextPaddingLeft": "0"
+            }
+        },
+        {
+            "when": "${@viewportProfile == @hubLandscapeXSmall}",
+            "dimension": {
+                "primaryTextFontSize": "40dp",
+                "secondaryTextFontSize": "24dp",
+                "tertiaryTextFontSize": "40dp",
+                "tertiaryTextPaddingTop": "0dp",
+                "tertiaryTextPaddingLeft": "8dp",
+                "noAlertFontSize": "40dp",
+                "noAlertPaddingTop": "24dp",
+                "topGradientHeight": "32",
+                "bottomGradientHeight": "32"
+            }
+        }
+    ],
+    "styles": {
+        "primaryText": {
+        "values": [
+            {
+            "fontWeight": "bold"
+            }
+        ]
+        },
+        "primaryTextXSmall": {
+        "values": [
+            {
+            "color": "#FAFAFA",
+            "fontWeight": "400",
+            "fontFamily": "amazon-ember"
+            }
+        ]
+        },
+        "secondaryText": {
+        "values": [
+            {
+            "fontWeight": "bold"
+            }
+        ]
+        },
+        "secondaryTextXSmall": {
+        "values": [
+            {
+            "color": "#FAFAFA",
+            "fontWeight": "400",
+            "fontFamily": "amazon-ember",
+            "opacity": "0.8"
+            }
+        ]
+        }
+    },
+    "graphics": {
+        "alarmsBackgroundAM": {
+            "type": "AVG",
+            "version": "1.2",
+            "height": 100,
+            "width": 100,
+            "scaleTypeWidth": "stretch",
+            "scaleTypeHeight": "stretch",
+            "resources": {
+                "gradients": {
+                    "yellowGradient": {
+                        "inputRange": [
+                            0,
+                            1
+                        ],
+                        "colorRange": [
+                            "#504054",
+                            "#A77D54"
+                        ],
+                        "type": "linear",
+                        "units": "boundingBox"
+                    }
+                }
+            },
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+                    "fill": "@yellowGradient",
+                    "fillTransform": "scale(0.6)"
+                }
+            ]
+        },
+        "alarmsBackgroundPM": {
+            "type": "AVG",
+            "version": "1.2",
+            "height": 100,
+            "width": 100,
+            "scaleTypeWidth": "stretch",
+            "scaleTypeHeight": "stretch",
+            "resources": {
+                "gradients": {
+                    "purpleGradient": {
+                        "inputRange": [
+                            0,
+                            1
+                        ],
+                        "colorRange": [
+                            "#4C546D",
+                            "#836374"
+                        ],
+                        "type": "linear",
+                        "units": "boundingBox"
+                    }
+                }
+            },
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+                    "fill": "@purpleGradient",
+                    "fillTransform": "scale(0.6)"
+                }
+            ]
+        },
+        "alarmsBlackBackground": {
+            "type": "AVG",
+            "version": "1.2",
+            "height": 100,
+            "width": 100,
+            "scaleTypeWidth": "stretch",
+            "scaleTypeHeight": "stretch",
+            "resources": {
+                "gradients": {
+                    "blackGradient": {
+                        "colorRange": [
+                            "#000000",
+                            "#000000"
+                        ],
+                    "type": "linear",
+                    "units": "boundingBox"
+                    }
+                }
+            },
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+                    "fill": "@blackGradient"
+                }
+            ]
+        },
+        "alarmIconHeader": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": 96,
+            "height": 96,
+            "parameters": [
+                {
+                    "name": "playbackSpeed",
+                    "default": 1
+                },
+                {
+                    "name": "repeatMode",
+                    "default": "restart"
+                },
+                {
+                    "name": "repeatCount",
+                    "default": 0
+                },
+                {
+                    "name": "__ELAPSED_TIME",
+                    "default": 0
+                }
+            ],
+            "items": {
+                "type": "group",
+                "items": [
+                    {
+                        "type": "group",
+                        "items": [
+                            {
+                                "items": [
+                                    {
+                                        "type": "path",
+                                        "pathData": "M1,-6.941 C5.499,-6.443 9,-2.6319999999999997 9,2 C9,6.971 4.971,11 0,11 C-4.971,11 -9,6.971 -9,2 C-9,-0.4620000000000002 -8.011,-2.6910000000000003 -6.409,-4.315 C-6.401,-4.323 -4.736000000000001,-3.0180000000000002 -4.687,-2.736 C-4.6850000000000005,-2.725 -5.368,-2.118 -4.711,-1.295 C-4.502000000000001,-1.0939999999999999 -1.5499999999999998,1.86 -0.849,2.568 C-0.25,3.063 0.499,2.997 0.499,2.997 C0.499,2.997 3.8329999999999997,2.992 5.018,2.996 C6.202999999999999,3 6.25,0.884 4.711,0.894 C4.6930000000000005,0.894 0.474,0.904 0.474,0.904 C0.474,0.904 -3.159,-2.596 -3.286,-2.698 C-4.023,-3.328 -4.658,-2.7430000000000003 -4.67,-2.748 C-4.987,-2.882 -6.413,-4.31 -6.405,-4.318 C-4.998,-5.721 -3.083,-6.71 -1,-6.941 C-1,-6.941 -0.398,-7.015 0.008,-7.011 C0.41400000000000003,-7.008 1,-6.941 1,-6.941 z",
+                                        "fill": "@colorPrimary"
+                                    }
+                                ],
+                                "type": "group",
+                                "translateX": 12.125,
+                                "translateY": 12,
+                                "pivotY": 1.9949999999999992,
+                                "rotation": "${@ease5(frame)}"
+                            },
+                            {
+                                "items": [
+                                    {
+                                        "type": "path",
+                                        "pathData": "M3.5,1.5 C3.5,1.5 -3.5,1.5 -3.5,1.5 C-4.328,1.5 -5,0.829 -5,0 C-5,-0.829 -4.328,-1.5 -3.5,-1.5 C-3.5,-1.5 3.5,-1.5 3.5,-1.5 C4.328,-1.5 5,-0.829 5,0 C5,0.829 4.328,1.5 3.5,1.5 z",
+                                        "fill": "@colorPrimary"
+                                    }
+                                ],
+                                "type": "group",
+                                "translateX": 12,
+                                "translateY": 2.5,
+                                "pivotY": 9.5,
+                                "rotation": "${@ease1(frame)}",
+                                "scaleX": "${(@ease2(frame)*0.01)}",
+                                "scaleY": "${(@ease2(frame)*0.01)}"
+                            }
+                        ],
+                        "translateX": 36,
+                        "translateY": 36,
+                        "pivotX": 12,
+                        "pivotY": 12,
+                        "rotation": "${@ease3(frame)}",
+                        "scaleX": "${(@ease4(frame)*0.01)}",
+                        "scaleY": "${(@ease4(frame)*0.01)}"
+                    },
+                    {
+                        "items": [
+                            {
+                                "type": "path",
+                                "pathData": "M6.561,6.147 C6.561,6.147 7.707,7.293 7.707,7.293 C8.097999999999999,7.684 8.097999999999999,8.316 7.707,8.707 C7.512,8.902000000000001 7.256,9 7,9 C6.744,9 6.488,8.902000000000001 6.293,8.707 C6.293,8.707 5.042,7.456 5.042,7.456 C3.6029999999999998,8.43 1.868,9 0,9 C-1.868,9 -3.6029999999999998,8.43 -5.042,7.456 C-5.042,7.456 -6.293,8.707 -6.293,8.707 C-6.488,8.902000000000001 -6.744,9 -7,9 C-7.256,9 -7.512,8.902000000000001 -7.707,8.707 C-8.097999999999999,8.316 -8.097999999999999,7.684 -7.707,7.293 C-7.707,7.293 -6.561,6.147 -6.561,6.147 C-2.4370000000000003,8.75 2.125,9 6.561,6.147 z",
+                                "fill": "@colorPrimary"
+                            }
+                        ],
+                        "type": "group",
+                        "translateX": 48,
+                        "translateY": 50,
+                        "pivotY": -2,
+                        "rotation": "${@ease3(frame)}",
+                        "scaleX": "${(@ease4(frame)*0.01)}",
+                        "scaleY": "${(@ease4(frame)*0.01)}"
+                    }
+                ],
+                "bind": [
+                    {
+                        "name": "frames",
+                        "value": 90
+                    },
+                    {
+                        "name": "startFrame",
+                        "value": 0
+                    },
+                    {
+                        "name": "__ELLAPSED_FRAME",
+                        "value": "${Math.abs(playbackSpeed) * ((__ELAPSED_TIME ? __ELAPSED_TIME : elapsedTime) * 0.06)}"
+                    },
+                    {
+                        "name": "__ELLAPSED_FRAME_CONSTRAINED",
+                        "value": "${repeatCount == -1 ? __ELLAPSED_FRAME : __ELLAPSED_FRAME < frames * (repeatCount + 1) ? __ELLAPSED_FRAME : frames * (repeatCount + 1) - 1}"
+                    },
+                    {
+                        "name": "__FRAME",
+                        "value": "${__ELLAPSED_FRAME_CONSTRAINED % frames}"
+                    },
+                    {
+                        "name": "__SEESAWED_FRAME",
+                        "value": "${__ELLAPSED_FRAME_CONSTRAINED % (frames * 2) > frames ? frames * 2 - __ELLAPSED_FRAME_CONSTRAINED % (frames * 2) - 1 : __ELLAPSED_FRAME_CONSTRAINED % (frames * 2)}"
+                    },
+                    {
+                        "name": "__CURRENT_FRAME",
+                        "value": "${repeatMode == 'reverse' ? __SEESAWED_FRAME : __FRAME}"
+                    },
+                    {
+                        "name": "frame",
+                        "value": "${startFrame + (playbackSpeed < 0 ? (frames - __CURRENT_FRAME - 1) : __CURRENT_FRAME)}"
+                    }
+                ]
+            },
+            "resources": [
+                {
+                    "easing": {
+                        "ease1": "curve(36,0,0.5,0,0.5,1) curve(42.521,6,0.5,0,0.5,1) curve(51.232,-6,0.5,0,0.5,1) end(58,0)",
+                        "ease2": "curve(36,100,0.167,0.167,0.1,1) curve(48,103,0.9,0,0.833,0.833) end(58,100)",
+                        "ease3": "curve(36,0,0.5,0,0.5,1) curve(43,6,0.5,0,0.5,1) curve(51.232,-6,0.5,0,0.5,1) end(58,0)",
+                        "ease4": "curve(36,400,0.167,0.167,0.1,1) curve(48,404,0.9,0,0.833,0.833) end(58,400)",
+                        "ease5": "curve(0,0,0.9,0,0.5,1) end(36,360)"
+                    }
+                }
+            ]
+        },
+        "top_gradient": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": "${viewport.width}",
+            "height": "@topGradientHeight",
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M0 0h${width}v${height}H0z",
+                    "fill": {
+                    "type": "linear",
+                    "colorRange": [
+                        "rgba(0,0,0,1)",
+                        "rgba(0,0,0,0)"
+                    ],
+                    "x1": 160,
+                    "x2": 160,
+                    "y1": 0,
+                    "y2": 31,
+                    "inputRange": [
+                        0,
+                        1
+                    ],
+                    "units": "userSpace"
+                    }
+                }
+            ]
+        },
+        "bottom_gradient": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": "${viewport.width}",
+            "height": "@bottomGradientHeight",
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M0 0h${width}v${height}H0z",
+                    "fill": {
+                    "type": "linear",
+                    "colorRange": [
+                        "rgba(0,0,0,0)",
+                        "rgba(0,0,0,1)"
+                    ],
+                    "x1": 160,
+                    "x2": 160,
+                    "y1": 0,
+                    "y2": 31,
+                    "inputRange": [
+                        0,
+                        1
+                    ],
+                    "units": "userSpace"
+                    }
+                }
+            ]
+        }
+    },
+    "commands": {},
+    "layouts": {
+        "AlertListItem": {
+            "description": "Functional wrapper for alert list items.",
+            "parameters": [
+                {
+                    "name": "content",
+                    "type": "object"
+                },
+                {
+                    "name": "notificationId",
+                    "type": "string"
+                }
+            ],
+            "items": [
+                {
+                    "when": "${@viewportProfile != @hubLandscapeXSmall}",
+                    "type": "TouchWrapper",
+                    "paddingLeft": "${@displayUnit * 6}",
+                    "paddingTop": 30,
+                    "gestures": [],
+                    "item": {
+                        "type": "Container",
+                        "direction": "column",
+                        "justifyContent": "center",
+                        "items": [
+                            {
+                                "type": "Container",
+                                "direction": "row",
+                                "alignItems": "center",
+                                "paddingBottom": 10,
+                                "items": [
+                                    {
+                                        "type": "AlexaOrdinal"
+                                    },
+                                    "${content}"
+                                ]
+                            },
+                            {
+                                "type": "Frame",
+                                "when": "${payload.listItems.length > 1 && ordinal != payload.listItems.length}",
+                                "width": "90%",
+                                "height": 2,
+                                "backgroundColor": "white",
+                                "opacity": 0.3
+                            }
+                        ]
+                    }
+                },
+                {
+                    "when": "${@viewportProfile == @hubLandscapeXSmall}",
+                    "type": "TouchWrapper",
+                    "paddingTop": "24dp",
+                    "paddingLeft": "4dp",
+                    "paddingRight": "4dp",
+                    "gestures": [],
+                    "item": {
+                        "type": "Container",
+                        "direction": "column",
+                        "justifyContent": "center",
+                        "items": [
+                            {
+                                "type": "Container",
+                                "direction": "row",
+                                "alignSelf": "center",
+                                "paddingBottom": "24dp",
+                                "items": [
+                                    "${content}"
+                                ]
+                            },
+                            {
+                                "type": "Frame",
+                                "when": "${payload.listItems.length > 1 && ordinal != payload.listItems.length}",
+                                "width": "100%",
+                                "height": 1,
+                                "backgroundColor": "white",
+                                "opacity": 0.2
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "AlarmItem": {
+            "description": "Formatting layout for alarm list items.",
+            "parameters": [
+                {
+                    "name": "alarmPrimaryText",
+                    "type": "string"
+                },
+                {
+                    "name": "alarmSecondaryText",
+                    "type": "string"
+                },
+                {
+                    "name": "alarmTertiaryText",
+                    "type": "string"
+                },
+                {
+                    "name": "notificationId",
+                    "type": "string"
+                }
+            ],
+            "items": [
+                {
+                    "type": "AlertListItem",
+                    "notificationId": "${notificationId}",
+                    "accessibilityLabel": "${alarmSecondaryText} ${alarmPrimaryText} ${alarmTertiaryText}",
+                    "content": [
+                        {
+                            "type": "Container",
+                            "direction": "column",
+                            "spacing": 20,
+                            "items": [
+                                {
+                                    "type": "Text",
+                                    "style": "${@viewportProfile == @hubLandscapeXSmall ? 'secondaryTextXSmall' : 'secondaryText'}",
+                                    "textAlign": "${@viewportProfile == @hubLandscapeXSmall ? 'center' : 'auto'}",
+                                    "id": "secondaryText",
+                                    "fontSize": "@secondaryTextFontSize",
+                                    "textAlignVertical": "bottom",
+                                    "text": "${alarmSecondaryText}"
+                                },
+                                {
+                                    "type": "Container",
+                                    "paddingTop" :"secondaryTextPaddingTop",
+                                    "justifyContent": "${@viewportProfile == @hubLandscapeXSmall ? 'center' : 'auto'}",
+                                    "direction": "row",
+                                    "items": [
+                                        {
+                                            "type": "Text",
+                                            "style": "${@viewportProfile == @hubLandscapeXSmall ? 'primaryTextXSmall' : 'primaryText'}",
+                                            "id": "primaryText",
+                                            "fontSize": "@primaryTextFontSize",
+                                            "text": "${alarmPrimaryText}",
+                                            "textAlignVertical": "bottom"
+                                        },
+                                        {
+                                            "type": "Text",
+                                            "id": "tertiaryText",
+                                            "fontSize": "@tertiaryTextFontSize",
+                                            "alignSelf": "center",
+                                            "paddingTop": "@tertiaryTextPaddingTop",
+                                            "paddingLeft" :"@tertiaryTextPaddingLeft",
+                                            "textAlignVertical": "center",
+                                            "text": "${alarmTertiaryText}"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "onMount": [
+        {
+            "type": "Sequential",
+            "sequencer": "MountSequencer",
+            "commands": [
+                {
+                    "type": "Alert:SetScreenID",
+                    "notificationId": "LIST_ALERTS"
+                }
+            ]
+        }
+    ],
+    "mainTemplate": {
+        "parameters": [
+            "payload"
+        ],
+        "bind": [
+            {
+                "name": "canceledAlertCount",
+                "value": 0
+            },
+            {
+                "name": "shouldDisplayList",
+                "value": "${payload.listItems.length > 0 && canceledAlertCount < payload.listItems.length}"
+            }
+        ],
+        "items": [
+            {
+                "type": "Container",
+                "alignItems": "center",
+                "justifyContent": "center",
+                "bind": [
+                    {
+                        "name": "scrollPosition",
+                        "value": 0
+                    }
+                ],
+                "items": [
+                    {
+                        "type": "VectorGraphic",
+                        "source": "${Time.hours(localTime) < 12 ? 'alarmsBackgroundPM' : 'alarmsBackgroundPM'}",
+                        "width": "100%",
+                        "height": "100%",
+                        "scale": "fill",
+                        "position": "absolute"
+                    },
+                    {
+                        "type": "VectorGraphic",
+                        "source": "alarmsBlackBackground",
+                        "display": "${@viewportProfile == @hubLandscapeXSmall ? 'normal' : 'invisible'}",
+                        "width": "100%",
+                        "height": "100%",
+                        "scale": "best-fill",
+                        "position": "absolute",
+                        "id": "black_background"
+                    },
+                    {
+                        "when": "${@viewportProfile == @hubLandscapeXSmall && !shouldDisplayList}",
+                        "type": "VectorGraphic",
+                        "position": "absolute",
+                        "top": 0,
+                        "source": "alarmIconHeader",
+                        "width": "100%",
+                        "height": "72dp",
+                        "align": "center",
+                        "scale": "best-fit",
+                        "bind": [
+                            {
+                                "name": "maxFrameRate",
+                                "value": 60
+                            }
+                        ],
+                        "handleTick": [
+                            {
+                                "description": "Use the above 'maxFrameRate' to adjust the upper limit for animation frame rate.",
+                                "minimumDelay": "${1000 / Math.max(1, Math.min(60, maxFrameRate || 1))}",
+                                "commands": [
+                                    {
+                                        "type": "SetValue",
+                                        "property": "__ELAPSED_TIME",
+                                        "value": "${elapsedTime}"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "Text",
+                        "display": "${!shouldDisplayList ? 'normal' : 'none'}",
+                        "text": "${payload.documentData.noAlertsMessage}",
+                        "accessibilityLabel": "${payload.documentData.noAlertsMessage}",
+                        "fontSize": "@noAlertFontSize",
+                        "paddingTop": "@noAlertPaddingTop",
+                        "paddingLeft": "${@displayUnit * 6}",
+                        "paddingRight": "${@displayUnit * 6}",
+                        "textAlign": "center"
+                    },
+                    {
+                        "type": "AlexaHeader",
+                        "display": "${shouldDisplayList && @viewportProfile != @hubLandscapeXSmall ? 'normal' : 'none'}",
+                        "headerTitle": "${payload.documentData.headerTitle}",
+                        "accessibilityLabel": "${payload.documentData.headerTitle}",
+                        "alignSelf": "start"
+                    },
+                    {
+                        "type": "Sequence",
+                        "display": "${shouldDisplayList ? 'normal' : 'none'}",
+                        "numbered": true,
+                        "width": "100%",
+                        "height": "${@viewportProfile == @hubLandscapeXSmall ? '100%' : '80%'}",
+                        "marginBottom": 500,
+                        "scrollDirection": "vertical",
+                        "onScroll": [
+                            {
+                                "type": "SetValue",
+                                "property": "scrollPosition",
+                                "value": "${event.source.position}"
+                            }
+                        ],
+                        "firstItem": [
+                            {
+                                "when": "${@viewportProfile == @hubLandscapeXSmall}",
+                                "type": "VectorGraphic",
+                                "source": "alarmIconHeader",
+                                "width": "100%",
+                                "height": "72dp",
+                                "align": "center",
+                                "scale": "best-fit",
+                                "bind": [
+                                    {
+                                        "name": "maxFrameRate",
+                                        "value": 60
+                                    }
+                                ],
+                                "handleTick": [
+                                    {
+                                        "description": "Use the above 'maxFrameRate' to adjust the upper limit for animation frame rate.",
+                                        "minimumDelay": "${1000 / Math.max(1, Math.min(60, maxFrameRate || 1))}",
+                                        "commands": [
+                                            {
+                                                "type": "SetValue",
+                                                "property": "__ELAPSED_TIME",
+                                                "value": "${elapsedTime}"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ],
+                        "item": "${payload.listItems}"
+                    },
+                    {
+                        "when": "${@viewportProfile == @hubLandscapeXSmall}",
+                        "type": "VectorGraphic",
+                        "source": "top_gradient",
+                        "position": "absolute",
+                        "top": 0,
+                        "scale": "fill",
+                        "display": "${scrollPosition != 0 ? 'normal': 'none'}"
+                    },
+                    {
+                        "when": "${@viewportProfile == @hubLandscapeXSmall}",
+                        "type": "VectorGraphic",
+                        "source": "bottom_gradient",
+                        "position": "absolute",
+                        "bottom": 0,
+                        "scale": "fill"
+                    }
+                ]
+            }
+        ]
+    }
+}

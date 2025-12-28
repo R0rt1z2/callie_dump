@@ -1,0 +1,10 @@
+{
+   "bridges": [
+      "bluetooth",
+      "mocked"
+   ],
+
+   "deny_accessories": [
+
+  ]
+}

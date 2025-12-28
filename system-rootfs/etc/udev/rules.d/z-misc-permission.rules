@@ -1,0 +1,10 @@
+# Once misc partition permission is set, 
+# create trigger file to let amzn-update-verifier depend on
+
+# For block devices
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", ENV{ID_PART_ENTRY_NAME}=="misc", \
+    MODE="0660", GROUP="disk", RUN+="/bin/sh -c 'touch /run/misc-ready'"
+
+# For ubi devices
+ACTION=="add|change", SUBSYSTEM=="ubi", ATTR{name}=="misc", \
+    MODE="0660", GROUP="disk", RUN+="/bin/sh -c 'touch /run/misc-ready'"

@@ -1,0 +1,53 @@
+[Unit]
+Description=ACS Diode Service
+After=eventmgr.service device-messaging.service minerva.service netsvc.service
+Wants=service-registrar.service netsvc.service
+Conflicts=shutdown.target
+PartOf=service-registrar.service
+
+[Service]
+User=system
+Group=system
+ExecStart=/usr/bin/ace_dioded
+Restart=always
+
+PrivateDevices=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+#AIPC Binder
+DeviceAllow=/dev/binder rw
+BindPaths=-/dev/binder
+ReadWritePaths=-/dev/binder
+
+ReadWritePaths=/var/lib/data/ace/aipc
+ReadWritePaths=-/dev/socket -/dev/log
+
+BindPaths=-/dev/socket -/dev/log
+
+SmackProcessLabel=System
+
+SupplementaryGroups=aipc kvstore
+
+# Fortifying the service
+# PrivateNetwork=true        # Exposed due to VTrace.
+CapabilityBoundingSet=none
+# RestrictAddressFamilies=AF_UNIX  # Exposed to allow http(s)
+# RestrictNamespaces=true
+NoNewPrivileges=true
+#PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.ace.dioded

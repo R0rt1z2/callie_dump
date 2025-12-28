@@ -1,0 +1,660 @@
+{
+    "type": "APL",
+    "version": "2023.3",
+    "theme": "dark",
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts-2.0.0.json",
+            "version": "2.0.0-development"
+        },
+        {
+            "name": "alexa-icon",
+            "version": "1.0.0",
+            "source": "file:///usr/share/alerts/apldocument/packages/alexa-icon-1.0.0.json"
+        }
+    ],
+    "settings": {
+        "Alert": {
+            "isImplicitDismissSupported": true
+        },
+        "supportsResizing": true
+    },
+    "resources": [
+        {
+        "description": "Common dimensions between round and rectangle displays",
+        "dimension": {
+            "displayUnit": "${1vw > 1vh ? 1vh : 1vw}",
+            "top&BottomBar": "20%",
+            "middleBar": "60%",
+            "weatherSeparator": "${@displayUnit * 1}",
+            "midMargin": "${@displayUnit * 1}",
+            "width": "85vw",
+            "timeSpace": "${@displayUnit * 3}",
+            "buttonWidth": "45vw",
+            "buttonTextSize": "${@displayUnit * 7}",
+            "mainTextWidth": "75vw",
+            "sideMargin": "${@displayUnit * 7}",
+            "weatherLeftPadding": "@sideMargin",
+            "greetingPaddingTop": "0",
+            "greetingTop": "0",
+            "weatherIconSize": "${@displayUnit * 18}",
+            "greeting": "${@displayUnit * 32}",
+            "standardFontSize": "${@displayUnit * 12}"
+        },
+        "string": {
+            "dismissIconVector": "M9,19c-0.256,0-0.512-0.098-0.707-0.293l-6-6c-0.391-0.391-0.391-1.023,0-1.414s1.023-0.391,1.414,0L9,16.586L20.293,5.293c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-12,12C9.512,18.902,9.256,19,9,19z"
+        }
+        },
+        {
+        "when": "${@viewportProfile == @hubRoundSmall}",
+        "dimension": {
+            "weatherIconSize": "${@displayUnit * 20}",
+            "greeting": "${@displayUnit * 50}",
+            "greetingPaddingTop": "10vh",
+            "standardFontSize": "${@displayUnit * 10}"
+        }
+        },
+        {
+        "when": "${@viewportProfile == @hubLandscapeSmall}",
+        "dimension": {            
+            "buttonWidth": "240px"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeMedium}",
+        "dimension": {
+            "buttonWidth": "240px"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeLarge}",
+        "dimension": {
+            "buttonWidth": "330px"
+        }
+    },
+    {
+        "when": "${@viewportOrientation == @viewportOrientationPortrait}",
+        "dimension": {
+            "weatherLeftPadding": "0",
+            "greeting":"30%",
+            "greetingPadding":"100px",
+            "buttonWidth": "80vw"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeXLarge}",
+        "dimension": {
+            "buttonWidth": "360px",
+            "standardFontSize":"128px"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubPortraitMedium}",
+        "dimension": {
+            "buttonWidth": "400px",
+            "standardFontSize":"128px"
+        }
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeXSmall}",
+        "dimension": {
+            "mainTextWidth": "320dp",
+            "greeting": "128dp",
+            "greetingTop": "24dp",
+            "buttonContainerWidth": "100%",
+            "buttonContainerHeight": "88dp",
+            "bottomGradientHeight": "32"
+        }
+    }
+    ],
+    "styles": {
+        "mainText": {
+        "values": [
+            {
+                "fontSize": "@standardFontSize",
+                "fontWeight": "@fontWeightLight"
+            }
+        ]
+    },
+        "Bold": {
+        "values": [
+            {
+            "fontSize": "@standardFontSize",
+            "fontWeight": "@fontWeightMedium"
+            }
+        ]
+        }
+    },
+    "extensions": [
+        {
+        "name": "Alert",
+        "uri": "aplext:alert:10"
+        }
+    ],
+    "graphics": {
+        "snoozeButtonBackgroundVector": {
+        "type": "AVG",
+        "version": "1.2",
+        "height": 100,
+        "width": 100,
+        "scaleTypeWidth": "stretch",
+        "scaleTypeHeight": "stretch",
+        "resources": {
+            "gradients": {
+            "whiteGradient": {
+                "inputRange": [
+                    0.4,
+                    1
+                ],
+                "x1": 0.5,
+                "y1": 0,
+                "x2": 0.5,
+                "y2": 1,
+                "colorRange": [
+                    "#FFFFFF00",
+                    "#FFFFFF76"
+                ],
+                "type": "linear",
+                "units": "boundingBox"
+            }
+            }
+        },
+        "items": [
+            {
+            "type": "path",
+            "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+            "fill": "@whiteGradient"
+            }
+        ]
+        },
+        "ft_backgroundVector": {
+        "type": "AVG",
+        "version": "1.2",
+        "height": 100,
+        "width": 100,
+        "scaleTypeWidth": "stretch",
+        "scaleTypeHeight": "stretch",
+        "resources": {
+            "gradients": {
+            "grayGradient": {
+                "inputRange": [
+                0,
+                1
+                ],
+                "colorRange": [
+                "#5dd9cc",
+                "#009687"
+                ],
+                "type": "radial",
+                "units": "boundingBox",
+                "centerX": 1,
+                "centerY": 0,
+                "radius": 2
+            }
+            }
+        },
+        "items": [
+            {
+            "type": "path",
+            "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+            "fill": "@grayGradient",
+            "fillTransform": "translate(${-1*(elapsedTime/100)} 0) scale(0.5)",
+            "fillOpacity": "${elapsedTime/600}"
+            }
+        ]
+        },
+        "bottom_gradient": {
+        "type": "AVG",
+        "version": "1.2",
+        "width": "${viewport.width}",
+        "height": "@bottomGradientHeight",
+        "items": [
+          {
+            "type": "path",
+            "pathData": "M0 0h${width}v${height}H0z",
+            "fill": {
+              "type": "linear",
+              "colorRange": [
+                "rgba(0,0,0,0)",
+                "rgba(0,0,0,1)"
+              ],
+              "x1": 160,
+              "x2": 160,
+              "y1": 0,
+              "y2": 31,
+              "inputRange": [
+                0,
+                1
+              ],
+              "units": "userSpace"
+            }
+          }
+        ]
+      }
+    },
+    "layouts": {
+        "mainText": {
+        "description": "Layout for timer label",
+        "parameters": [
+            "timerLabel"
+        ],
+        "items": [
+            {
+                "type": "Container",
+                "height": "@greeting",
+                "alignItems": "center",
+                "paddingTop": "@greetingPaddingTop",
+                "top": "@greetingTop",
+                "paddingBottom": "",
+                "justifyContent": "center",
+                "items": [
+                    {
+                        "type": "Container",
+                        "alignItems": "center",
+                        "width":"${@viewportProfile == @hubRoundSmall ? '70vw' : '100vw'}",
+                        "items": [
+                            {
+                                "type": "Container",
+                                "items": [
+                                    {
+                                        "type": "Text",
+                                        "text": "${timerLabel}",
+                                        "accessibilityLabel": "${timerLabel}",
+                                        "style": "${@viewportProfile == @hubLandscapeXSmall ? 'textStyleDisplay6' : 'mainText'}",
+                                        "wrap": "wrap",
+                                        "maxLines": 2,
+                                        "width": "@mainTextWidth",
+                                        "textAlign": "center"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+    },
+    "onMount": [{
+        "type": "Sequential",
+        "sequencer": "MountSequencer",
+        "commands": [
+        {
+            "type": "Alert:SetScreenID",
+            "notificationId": "${payload.timerRingingData.notificationId}"
+        }
+        ]
+    },
+    {
+        "when": "${@viewportProfile == @hubLandscapeXSmall}",
+        "type": "Parallel",
+        "sequencer": "EntryAnimationSequencer",
+        "commands": [
+            {
+                "type": "AnimateItem",
+                "description": "Entry animation for buttons to creep from the bottom of the screen",
+                "sequencer": "EntryCTATransformSequencer",
+                "easing": "cubic-bezier(0.42, 0.00, 0.06, 0.99)",
+                "componentId": "callToActionButtonBar",
+                "duration": 666,
+                "value": [
+                    {
+                        "property": "transform",
+                        "from": [
+                            {
+                                "translateY": 170
+                            }
+                        ],
+                        "to": [
+                            {
+                                "translateY": 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "AnimateItem",
+                "description": "Fade in entry animation for the timer label text",
+                "sequencer": "EntryTimerLabelTextSequencer",
+                "easing": "cubic-bezier(0.24, 0.77, 0.92, 0.5)",
+                "componentId": "timerLabelText",
+                "duration": 150,
+                "value": [
+                    {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                    },
+                    {
+                        "property": "transform",
+                        "from": [
+                            {
+                                "scale": "104%"
+                            }
+                        ],
+                        "to": [
+                            {
+                                "scale": "100%"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "AnimateItem",
+                "description": "Entry animation for the scrim/gradient",
+                "sequencer": "EntryBottomGradientSequencer",
+                "componentId": "bottomGradient",
+                "duration": 133,
+                "value": [
+                    {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                    }
+                ]
+            },
+            {
+                "type": "AnimateItem",
+                "description": "Entry animation for buttons to fade-in from the bottom of the screen. The buttons fade in after the transform animation",
+                "sequencer": "EntryCTAOpacitySequencer",
+                "componentId": "callToActionButtonBar",
+                "delay": 166,
+                "duration": 150,
+                "value": [
+                    {
+                        "property": "opacity",
+                        "from": 0,
+                        "to": 1
+                    }
+                ]
+            },
+            {
+                "type": "AnimateItem",
+                "description": "Exit animation for the scrim/gradient",
+                "sequencer": "ExitBottomGradientSequencer",
+                "componentId": "bottomGradient",
+                "delay": 666,
+                "duration": 333,
+                "value": [
+                    {
+                        "property": "opacity",
+                        "from": 1,
+                        "to": 0
+                    }
+                ]
+            }
+        ]
+    }
+    ],
+    "mainTemplate": {
+        "parameters": [
+        "payload"
+        ],
+        "items": [
+        {
+            "type": "Container",
+            "position": "absolute",
+            "height": "100vh",
+            "width": "100vw",
+            "item": [
+            {
+                "type": "Container",
+                "height": "100vh",
+                "items": [
+                {
+                    "type": "AlexaBackground"
+                },
+                {
+                    "when": "${@viewportProfile != @hubLandscapeXSmall}",
+                    "type": "VectorGraphic",
+                    "source": "ft_backgroundVector",
+                    "display": "${payload.timerRingingData.isFreetime ? 'normal' : 'invisible'}",
+                    "width": "100%",
+                    "height": "100%",
+                    "scale": "best-fill",
+                    "position": "absolute"
+                },
+                {
+                    "when": "${@viewportProfile != @hubLandscapeXSmall}",
+                    "type": "VectorGraphic",
+                    "source": "sunrise_backgroundVector",
+                    "display": "${payload.timerRingingData.useSunrise ? 'normal' : 'invisible'}",
+                    "width": "100%",
+                    "height": "100%",
+                    "scale": "best-fill",
+                    "position": "absolute"
+                },
+                {
+                    "type": "Container",
+                    "id": "mainView",
+                    "height": "${(@viewportProfile == @hubRoundSmall || @viewportProfile == @hubLandscapeXSmall) ? '100vh' : '85vh'}",
+                    "justifyContent": "${@viewportProfile == @hubLandscapeXSmall ? 'start': 'center'}",
+                    "opacity": 1,
+                    "items": [
+                    {
+                        "type": "Container",
+                        "id": "weatherView",
+                        "direction": "row",
+                        "display": "invisible",
+                        "when": "${@viewportProfile != @hubRoundSmall  && @viewportProfile != @hubLandscapeXSmall}",
+                        "justifyContent": "${@viewportOrientation == @viewportOrientationLandscape ? 'start' : 'center'}",
+                        "alignItems": "center",
+                        "paddingBottom": "@midMargin",
+                        "paddingLeft": "@weatherLeftPadding",
+                        "paddingTop": "@weatherTopPadding",
+                        "items": [
+                        {
+                            "type": "Container",
+                            "id": "weatherIconBox",
+                            "height": "@weatherIconSize",
+                            "width": "@weatherIconSize",
+                            "display": "invisible",
+                            "items": [{
+                                    "type": "AlexaIcon",
+                                    "id": "weatherIcon",
+                                    "display": "none",
+                                    "iconColor": "@colorWhite",
+                                    "iconSize": "@weatherIconSize",
+                                    "paddingRight": "@weatherSeparator",
+                                    "iconName": "icon_placeholder"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Text",
+                            "id": "temperatureText",
+                            "text": "",
+                            "accessibilityLabel": "",
+                            "style": "Bold"
+                        }
+                        ]
+                    },
+                    {
+                        "type": "mainText",
+                        "id": "timerLabelText",
+                        "timerLabel": "${payload.timerRingingData.timerLabel}"
+                    },
+                    {
+                        "type": "Container",
+                        "top": "3vh",
+                        "when":"${@viewportProfile != @hubRoundSmall && @viewportProfile != @hubLandscapeXSmall}",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "alignSelf": "center",
+                        "direction": "${@viewportOrientation == @viewportOrientationLandscape ? 'row' : 'column'}",
+                        "bind": [
+                            {
+                              "name": "buttonSize",
+                              "value": "${{'hub-landscape-small': 'medium', 'hub-landscape-medium': 'medium'}[@viewportProfile] ?? 'large'}"
+                            }
+                          ],
+                        "items": [
+                        {
+                            "when": "${payload.timerRingingData.isSnoozeSupported}",
+                            "type": "AlexaButton",
+                            "buttonStyle": "secondary",
+                            "buttonText": "${payload.timerRingingData.snooze}",
+                            "primaryAction": {
+                                "type": "snoozeTimer"
+                            },
+                            "width": "@buttonWidth",
+                            "buttonSize": "${buttonSize}",
+                            "accessibilityLabel": "${payload.accessibilityLabels.tapToAddFiveMinutes}"
+                        },
+                        {
+                            "type": "AlexaButton",
+                            "buttonText": "${payload.timerRingingData.dismiss}",
+                            "primaryAction": {
+                                "type": "dismissTimer"
+                            },
+                            "width": "@buttonWidth",
+                            "buttonSize": "${buttonSize}",
+                            "spacing": "3vw",
+                            "accessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}"
+                        }
+                    ]
+                    },
+                    {
+                        "type": "Container",
+                        "when":"${@viewportProfile == @hubRoundSmall}",
+                        "alignItems": "center",
+                        "justifyContent": "center",
+                        "direction": "column",
+                        "height": "50vh",
+                        "items": [
+                        {
+                            "type": "VectorGraphic",
+                            "source": "snoozeButtonBackgroundVector",
+                            "width": "100%",
+                            "height": "50%",
+                            "scale": "best-fill",
+                            "position": "absolute",
+                            "top":0
+                        },
+                        {
+                            "onPress": {
+                                "type": "snoozeTimer"
+                            },
+                            "height": "50%",
+                            "item": {
+                                "item": {
+                                    "textAlign": "center",
+                                    "textAlignVertical": "center",
+                                    "text": "${payload.timerRingingData.snooze}",
+                                    "fontStyle": "italic",
+                                    "fontFamily": "@fontFamilyRomanSerif",
+                                    "type": "Text",
+                                    "width": "100%",
+                                    "height": "100%",
+                                    "display":"${payload.timerPreRingingData.isSnoozeSupported ? 'normal' : 'invisible'}"
+                                },
+                                "type": "Frame",
+                                "width": "100vw",
+                                "height": "100%"
+                            },
+                            "type": "TouchWrapper",
+                            "accessibilityLabel": "${payload.accessibilityLabels.tapToAddFiveMinutes}"
+                        },
+                        {
+                            "onPress": {
+                                "type": "dismissTimer"
+                            },
+                            "height": "50%",
+                            "item": {
+                                "backgroundColor": "",
+                                "item": {
+                                    "textAlign": "center",
+                                    "textAlignVertical": "start",
+                                    "paddingTop": "25",
+                                    "text": "${payload.timerRingingData.dismiss}",
+                                    "fontStyle": "italic",
+                                    "fontFamily": "@fontFamilyRomanSerif",
+                                    "type": "Text",
+                                    "width": "100%",
+                                    "height": "100%"
+                                },
+                                "type": "Frame",
+                                "width": "100vw",
+                                "height": "100%"
+                            },
+                            "type": "TouchWrapper",
+                            "accessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}"
+                        }
+                    ]
+                    },
+                    {
+                      "type": "Container",
+                      "when": "${@viewportProfile == @hubLandscapeXSmall}",
+                      "id": "callToActionButtonBar",
+                      "alignItems": "center",
+                      "width": "@buttonContainerWidth",
+                      "height": "@buttonContainerHeight",
+                      "position": "absolute",
+                      "bottom": 0,
+                      "items": [
+                        {
+                            "type": "AlexaIconButton",
+                            "id": "icon_cancel",
+                            "vectorSource": "@dismissIconVector",
+                            "primaryAction": {
+                            "type": "dismissTimer"
+                            },
+                            "accessibilityLabel": "${payload.accessibilityLabels.tapToDismiss}"
+                        }
+                      ]
+                    }
+                    ]
+                },
+                {
+                    "when": "${@viewportProfile != @hubRoundSmall && @viewportProfile != @hubLandscapeXSmall}",
+                        "type": "AlexaFooter",
+                        "position": "absolute",
+                        "bottom": "0",
+                        "id": "mainViewHint",
+                        "display": "invisible",
+                        "hintText": ""
+                },
+                {
+                    "when": "${@viewportProfile == @hubLandscapeXSmall}",
+                    "type": "VectorGraphic",
+                    "id": "bottomGradient",
+                    "source": "bottom_gradient",
+                    "position": "absolute",
+                    "bottom": 0,
+                    "scale": "fill"
+                }
+                ]
+            }
+            ]
+        }
+        ]
+    },
+    "commands": {
+        "dismissTimer": {
+        "command": {
+            "type": "Parallel",
+            "commands": [
+            {
+                "type": "Alert:Dismiss",
+                "notificationId": "${payload.timerRingingData.notificationId}"
+            }
+            ]
+        }
+        },
+        "snoozeTimer": {
+        "when":"${payload.timerPreRingingData.isSnoozeSupported}",
+        "command": {
+            "type": "Sequential",
+            "commands": [
+            {
+                "type": "Alert:Snooze",
+                "notificationId": "${payload.timerRingingData.notificationId}"
+            }
+            ]
+        }
+        }
+    }
+}

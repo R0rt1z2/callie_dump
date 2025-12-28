@@ -1,0 +1,48 @@
+[Unit]
+Description=Chatterbox
+After=minerva.service systemd-journald.service service-registrar.service
+Wants=minerva.service systemd-journald.service service-registrar.service
+PartOf=service-registrar.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/chatterbox-rs --metric
+
+User=log
+Group=log
+SmackProcessLabel=System
+SupplementaryGroups=aipc systemd-journal
+
+#AIPC Binder
+DeviceAllow=/dev/binder rw
+BindPaths=-/dev/binder
+ReadWritePaths=-/dev/binder
+
+IOSchedulingClass=idle
+IOSchedulingPriority=7
+
+ReadWritePaths=-/var/log/journal -/run/log/journal
+ReadWritePaths=/var/lib/data/ace/aipc
+
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+SystemCallFilter=@system-service
+
+# Fortifying the service
+# PrivateNetwork=true        # Exposed due to VTrace.
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelLogs=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallErrorNumber=EPERM
+
+[Install]
+Alias=chatterbox.service

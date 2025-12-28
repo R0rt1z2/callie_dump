@@ -1,0 +1,3 @@
+/usr/bin/shred
+/usr/bin/shred.coreutils 100
+/bin/toybox 60

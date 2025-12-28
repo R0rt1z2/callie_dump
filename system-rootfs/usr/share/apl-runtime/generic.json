@@ -1,0 +1,8 @@
+{
+  "alexaPresentationCapabilityAgent": {
+    // The minimum state reporting interval in milliseconds for the AlexaPresentation CA
+    // "minStateReportIntervalMs": 600,
+    // The interval between checks for context changes
+    // "stateReportCheckIntervalMs": 2000
+  }
+}

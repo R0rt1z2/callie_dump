@@ -1,0 +1,58 @@
+{
+    "Alexa": "Alexa",
+    "Amazon": "Amazon",
+    "Computer": "Computer",
+    "Echo": "Echo",
+    "Ziggy": "Ziggy",
+    "HINT_OPTIONS_TIMER_TRIGGERED": {
+        "TIMER_TRIGGERED_1": "Prova a dire: \"{wakeword}, aggiungi 5 minuti al mio timer\"",
+        "TIMER_TRIGGERED_2": "Prova a dire: \"{wakeword}, interrompi\""
+    },
+    "HINT_OPTIONS_ALARM_TRIGGERED": {
+        "ALARM_TRIGGERED_1": "Prova a dire: \"{wakeword}, interrompi\""
+    },
+    "HINT_OPTIONS_REMINDER_TRIGGERED": {
+        "REMINDER_TRIGGERED_1": "Prova a dire: \"{wakeword}, ricordamelo di nuovo tra 30 minuti\"",
+        "REMINDER_TRIGGERED_2": "Prova a dire: \"{wakeword}, interrompi\"",
+        "REMINDER_TRIGGERED_3": "Prova a dire: \"{wakeword}, posponi per mezz'ora\""
+    },
+    "HINT_OPTIONS_REMINDER_FOLLOW_UP": {
+        "REMINDER_FOLLOW_UP_1": "Prova a dire: \"{wakeword}, ho fatto con questo promemoria\""
+    },
+    "HINT_DEFAULT": "Prova a dire: \"{wakeword}, interrompi\"",
+    "afternoon": "Buon pomeriggio!",
+    "alarm_ringing_text": "Sono le ore {time}",
+    "am": "AM",
+    "dismiss": "Ignora",
+    "stop": "Interrompi",
+    "snooze": "Posticipa",
+    "evening": "Buonasera!",
+    "morning": "Buongiorno!",
+    "named_timer_ringing_text": "Il tuo timer {timerName} è terminato",
+    "pm": "PM",
+    "regular_timer_ringing_text": "Il tuo timer è terminato",
+    "reminder_ringing_time": "Alle {time}",
+    "reminder_ringing_title": "Promemoria",
+    "snooze_alarm_text": "Sveglia posticipata<br>fino alle ore ",
+    "alarm_list_title": "Sveglie",
+    "alarm_list_no_alarm": "Non ci sono sveglie impostate",
+    "alarm_next_day_of_week": "Prossima sveglia: {dayOfWeek}",
+    "alarm_details_list_string": "Mostra sveglie",
+    "tap_to_cancel_string": "Tocca per annullare questa sveglia",
+    "tap_to_view_all_alarms_string":"Tocca per vedere un elenco di tutte le sveglie",
+    "cancel_alarm_string": "Elimina sveglia",
+    "cancel_string": "Annulla",
+    "alarm_canceled_text": "Sveglia annullata",
+    "timer_list_title": "Timer",
+    "timer_list_no_timer": "Non ci sono timer impostati.",
+    "timer_hour_label": "ore",
+    "timer_minute_label": "min",
+    "timer_second_label": "sec",
+    "Monday": "Lunedì",
+    "Tuesday": "Martedì",
+    "Wednesday": "Mercoledì",
+    "Thursday": "Giovedì",
+    "Friday": "Venerdì",
+    "Saturday": "Sabato",
+    "Sunday": "Domenica"
+}

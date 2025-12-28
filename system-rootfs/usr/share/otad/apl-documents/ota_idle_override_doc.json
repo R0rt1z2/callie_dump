@@ -1,0 +1,149 @@
+{
+  "type": "APL",
+  "version": "1.4",
+  "settings": {},
+  "theme": "dark",
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "version": "1.2.0",
+      "source": "file:///usr/share/otad/apl-documents/alexa-layouts.json"
+    }
+  ],
+  "resources": [],
+  "styles": {
+    "alexaTouchForwardContainedDarkThemeButton": {
+      "values": [
+        {
+          "backgroundColor": "rgba(0,0,0,70%)",
+          "fontSize": "15dp"
+        },
+        {
+          "when": "${state.pressed}",
+          "color": "black",
+          "backgroundColor": "rgba(${@colorComponent}, .3)"
+        }
+      ]
+    }
+  },
+  "graphics": {},
+  "commands": {},
+  "layouts": {},
+  "mainTemplate": {
+    "parameters": [
+      "payload"
+    ],
+    "item": [
+      {
+        "type": "Frame",
+        "height": "100%",
+        "width": "100%",
+        "backgroundColor": "black",
+        "items": [
+          {
+            "type": "Container",
+            "height": "76%",
+            "width": "85%",
+            "paddingTop": "24vh",
+            "paddingLeft": "15vw",
+            "bind": [
+              {
+                "name": "remainingDuration",
+                "value": "${payload.duration}"
+              }
+            ],
+            "handleTick": [
+              {
+                "type": "Sequential",
+                "when": "${remainingDuration > 0}",
+                "minimumDelay": 1000,
+                "commands": [
+                  {
+                    "type": "SetValue",
+                    "property": "remainingDuration",
+                    "value": "${remainingDuration - 1}"
+                  }
+                ]
+              }
+            ],
+            "items": [
+              {
+                "type": "Container",
+                "height": "100%",
+                "width": "100%",
+                "items": [
+                  {
+                    "type": "AlexaBackground",
+                    "backgroundColor": "grey"
+                  },
+                  {
+                    "type": "Text",
+                    "paddingLeft": "4vh",
+                    "paddingTop": "4vh",
+                    "fontSize": "21dp",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "text": "${payload.title}"
+                  },
+                  {
+                    "type": "Text",
+                    "paddingLeft": "4vh",
+                    "paddingTop": "1vh",
+                    "fontSize": "20dp",
+                    "fontWeight": "400",
+                    "textAlign": "left",
+                    "text": "${payload.description}"
+                  },
+                  {
+                    "type": "Container",
+                    "direction": "row",
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "spacing": "20",
+                    "width": "100%",
+                    "items": [
+                      {
+                        "type": "AlexaButton",
+                        "id": "InstallButton",
+                        "buttonText": "${payload.install_button_text}",
+                        "buttonStyle": "contained",
+                        "touchForward": true,
+                        "primaryAction": {
+                          "type": "SendEvent",
+                          "arguments": [
+                            "INSTALL"
+                          ]
+                        }
+                      },
+                      {
+                        "type": "AlexaButton",
+                        "id": "DelayButton",
+                        "buttonText": "${payload.delay_button_text}",
+                        "buttonStyle": "contained",
+                        "touchForward": true,
+                        "primaryAction": {
+                          "type": "SendEvent",
+                          "arguments": [
+                            "DELAY"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Text",
+                    "fontSize": "15dp",
+                    "spacing": "20",
+                    "fontWeight": "400",
+                    "textAlign": "center",
+                    "text": "${payload.footer_start} ${remainingDuration} ${payload.footer_end}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+[Unit]
+Wants=service-registrar.service powermodeserver.service
+After=kvs_util.service eventmgr.service powermodeserver.service
+PartOf=service-registrar.service
+
+[Service]
+User=location
+Group=location
+SupplementaryGroups=kvstore dialout aipc
+CapabilityBoundingSet=none
+RestrictNamespaces=true
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+ReadWritePaths=-/dev/socket -/dev/log -/dev/ttyACM0 -/dev/binder
+BindPaths=-/dev/socket -/dev/log -/dev/binder
+DeviceAllow=/dev/binder rw
+
+ExecStartPre=+/bin/mkdir -p /var/lib/location-service
+ExecStartPre=+/bin/chown -R location:location /var/lib/location-service
+ExecStartPre=+/bin/chmod 770 /var/lib/location-service
+
+ExecStart=/usr/bin/location-service
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+Alias=ace_location.service
+
+[X-Kepler]
+OffersService=com.amazon.location.service

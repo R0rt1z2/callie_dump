@@ -1,0 +1,133 @@
+{
+    "type": "APL",
+    "version": "1.4",
+    "theme": "dark",
+    "settings": {
+        "Back": {
+            "backstackId": "topic"
+        }
+    },
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "version": "1.2.0"
+        },
+        {
+            "name": "csapp-styles",
+            "version": "1.0.0",
+            "source": "file:///usr/share/csapp/assets/apl-docs/packages/csapp-styles.json"
+        }
+    ],
+    "extensions": [
+        {
+            "name": "Back",
+            "uri": "aplext:backstack:10"
+        }
+    ],
+    "resources": [],
+    "onMount": [],
+    "graphics": {},
+    "layouts": {},
+    "mainTemplate": {
+        "parameters": [
+            "localizedStrings"
+        ],
+        "item": [
+            {
+                "type": "Container",
+                "height": "100vh",
+                "items": [
+                    {
+                        "type": "AlexaBackground",
+                        "backgroundColor": "black"
+                    },
+                    {
+                        "type": "Container",
+                        "height": "100vh",
+                        "width": "100vw",
+                        "items": [
+                            {
+                                "type": "AlexaHeader",
+                                "headerTitle": "${localizedStrings.asking_alexa_for_help}",
+                                "headerDivider": false,
+                                "headerBackButton": true,
+                                "headerBackButtonCommand": {
+                                    "type": "Back:GoBack"
+                                }
+                            },
+                            {
+                                "type": "ScrollView",
+                                "grow": 1,
+                                "items": [
+                                    {
+                                        "type": "Container",
+                                        "alignItems": "stretch",
+                                        "direction": "column",
+                                        "width": "100vw",
+                                        "height": "auto",
+                                        "paddingLeft": "@marginHorizontal",
+                                        "paddingRight": "@marginHorizontal",
+                                        "paddingBottom": "48dp",
+                                        "items": [
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.howto_ask_alexa_help}",
+                                                "style": "sectionHeader"
+                                            },
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.howto_call_help}",
+                                                "style": "textHint"
+                                            },
+
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.howto_add_contacts_help}",
+                                                "style": "textHint"
+                                            },
+
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.howto_calendar_help}",
+                                                "style": "textHint"
+                                            },
+
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.howto_bluetooth_help}",
+                                                "style": "textHint"
+                                            },
+
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.howto_wakeword_help}",
+                                                "style": "textHint"
+                                            },
+
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.howto_download_alexa_app_help}",
+                                                "style": "textHint"
+                                            },
+
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.howto_control_music_help}",
+                                                "style": "textHint"
+                                            },
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.howto_change_location_help}",
+                                                "style": "textHint"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description="Trigger amzn update verifier"
+
+[Path]
+PathModified=/run/misc-ready
+Unit=amzn-update-verifier.service
+
+[Install]
+WantedBy=sysinit.target

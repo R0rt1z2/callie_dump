@@ -1,0 +1,100 @@
+#
+# Copyright 2021-2025 Amazon.com, Inc. or its affiliates. All rights reserved.
+#
+# AMAZON PROPRIETARY/CONFIDENTIAL
+#
+# You may not use this file except in compliance with the terms and conditions
+# set forth in the accompanying LICENSE.TXT file.
+#
+# THESE MATERIALS ARE PROVIDED ON AN "AS IS" BASIS. AMAZON SPECIFICALLY
+# DISCLAIMS, WITH RESPECT TO THESE MATERIALS, ALL WARRANTIES, EXPRESS,
+# IMPLIED, OR STATUTORY, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+#
+
+[Unit]
+Description=Device Config Service
+Wants=service-registrar.service
+PartOf=service-registrar.service
+After=kvs_util.service secure_kvs.service
+
+# APP_FWK_REMOVE_IF_DEBUG_START
+# This section will be removed by copy-systemd-service-files.sh
+# in debug builds.
+
+OnFailure=failure-manager@%N.service
+# APP_FWK_REMOVE_IF_DEBUG_END
+
+[Service]
+# Execution type: exec
+Type=notify
+
+# Generate an ACR on startup timeout
+TimeoutStartFailureMode=abort
+
+# Restart the service always.
+Restart=always
+
+User=devconfigmgr
+Group=devconfigmgr
+
+SupplementaryGroups=aipc kvstore reserved_disk
+
+ReadWritePaths=/var/lib/data/ace/aipc/ /var/lib/data/ace/kvstorage
+
+# Make logging paths visible, since PrivateDevices=yes
+# /dev/socket for SS
+# /dev/log for SS and SIM
+# /run/systemd/journal/socket for sd_journal
+ReadWritePaths=-/dev/socket -/dev/log -/run/systemd/journal/socket
+
+# Make logging paths visible, since PrivateDevices=yes
+BindPaths=-/dev/socket -/dev/log -/run/systemd/journal/socket
+
+# Binder configs
+ReadWritePaths=-/dev/binder
+BindPaths=-/dev/binder
+DeviceAllow=/dev/binder rw
+
+PrivateDevices=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectSystem=strict
+
+# Add allowed list of syscalls
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+SmackProcessLabel=System
+
+### Fortify the service ###
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+ProtectKernelLogs=true
+PrivateTmp=true
+ProtectClock=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+ProtectKernelTunables=true
+CapabilityBoundingSet=none
+AmbientCapabilities=
+NoNewPrivileges=true
+RemoveIPC=yes
+
+# AIPC binder
+DeviceAllow=/dev/binder rw
+BindPaths=-/dev/binder
+ReadWritePaths=-/dev/binder
+
+# Executable path
+ExecStart=/usr/bin/devconfigmgrd
+
+EnvironmentFile=-/etc/app-framework/config.env
+
+[Install]
+# Boot target to start this executable
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.device-config.service

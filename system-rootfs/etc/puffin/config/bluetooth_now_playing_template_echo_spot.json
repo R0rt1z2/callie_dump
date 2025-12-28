@@ -1,0 +1,105 @@
+{
+  "type": "APL",
+  "version": "1.9",
+  "onConfigChange": {
+    "type": "Reinflate"
+  },
+  "environment": {
+    "allowOpenURL": true
+  },
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "version": "1.7.0"
+    },
+    {
+      "name": "alexa-viewport-profiles",
+      "version": "1.4.0"
+    },
+    {
+      "name": "alexa-music-layouts",
+      "version": "1.2.0",
+      "source": "https://prod.apl-music-multimodal.com/packages/layouts/now-playing-layouts/1.2.0/document.json"
+    }
+  ],
+  "extensions": [
+    {
+      "name": "AudioPlayer",
+      "uri": "aplext:audioplayer:10"
+    },
+    {
+      "name": "DataStore",
+      "uri": "alexaext:datastore:10"
+    }
+  ],
+  "theme": "dark",
+  "mainTemplate": {
+    "parameters": [
+      "nowPlayingData",
+      "nowPlayingConfig"
+    ],
+    "items": [
+      {
+        "type": "Container",
+        "id": "BluetoothNowPlayingScreenMainDocument",
+        "bind": [
+          {
+            "name": "playerActivityStatus",
+            "value": "${playerStatus.playerActivity}"
+          }
+        ],
+        "items": [
+          {
+            "type": "AlexaMusicNowPlayingScreenExtraSmall",
+            "nowPlayingData": "${nowPlayingData[0]}",
+            "nowPlayingConfig": "${nowPlayingConfig}",
+            "transportControlPreviousAction": {
+              "type": "AudioPlayer:Previous"
+            },
+            "transportControlNextAction": {
+              "type": "AudioPlayer:Next"
+            },
+            "transportControlPlayAction": {
+              "type": "AudioPlayer:Play"
+            },
+            "transportControlPauseAction": {
+              "type": "AudioPlayer:Pause"
+            },
+            "playerActivityStatus": "${playerActivityStatus}"
+          }
+        ]
+      }
+    ]
+  },
+  "AudioPlayer:OnPlayerActivityUpdated": [
+    {
+      "type": "SetValue",
+      "componentId": "BluetoothNowPlayingScreenMainDocument",
+      "property": "playerActivityStatus",
+      "value": "${playerStatus.playerActivity}"
+    }
+  ],
+  "settings": {
+    "AudioPlayer": {
+      "playbackStateName": "playerStatus"
+    },
+    "DataStore": {
+      "dataBindings": [
+        {
+          "region": "com.amazon.mm.settings_settings",
+          "namespace": "settings.ecs",
+          "key": "night_time_active_json",
+          "dataBindingName": "nightTimeActive",
+          "initialize": "onRegister"
+        },
+        {
+          "region": "com.amazon.mm.settings_settings",
+          "namespace": "settings.audioplayer.presentation",
+          "key": "music-visualizer",
+          "dataBindingName": "musicVisualizerEnablement",
+          "initialize": "onRegister"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+    "note": "Resources for Inputd Dialogs",
+    "dir": "ltr",
+    "resources": {
+        "log-upload-start-title": {
+            "note": "Title for the log upload start toast",
+            "value": "Մատյանների վերբեռնումը սկսվել է"
+        },
+        "log-upload-start-body": {
+            "note": "Body text for the log upload start toast",
+            "value": "Ձեր մատյանները վերբեռնվում են սերվեր «{tag}» թեգով։"
+        },
+        "log-upload-end-title": {
+            "note": "Title for the log upload end toast",
+            "value": "Մատյանների վերբեռնումն ավարտվել է"
+        },
+        "log-upload-end-body": {
+            "note": "Body text for the log upload success end toast",
+            "value": "Մատյանների վերբեռնումն ավարտված է։"
+        },
+        "log-upload-end-fail-body": {
+            "note": "Body text for the log upload failed end toast",
+            "value": "Մատյանների վերբեռնումը ձախողվեց։"
+        }
+    }
+}

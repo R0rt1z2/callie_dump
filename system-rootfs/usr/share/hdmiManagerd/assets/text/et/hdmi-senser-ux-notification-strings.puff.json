@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "Toetuseta HDMI-jaotur"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "Sinu Fire TV on ühendatud toetuseta HDMI-jaoturiga. See võib mõjutada jõudlust."
+        }
+    }
+}

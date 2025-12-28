@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Niski poziom baterii"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Baterie w pilocie są bardzo słabe. Wymień je jak najszybciej. Aby uzyskać jak najlepszą jakość, użyj wymiennych baterii alkalicznych."
+        },
+        "remote_connected_title": {
+            "value": "Połączono pilota"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} ma połączenie z: {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Rozłączono pilota"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} nie ma teraz połączenia"
+        },
+        "firetv_remote": {
+            "value": "Pilot Amazon Fire TV"
+        },
+        "firetv_controller": {
+            "value": "Kontroler do gier Amazon Fire"
+        },
+        "headset_connected_title": {
+            "value": "Połączono słuchawki"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} przesyła teraz dźwięk na urządzenie {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Rozłączono słuchawki"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} nie ma teraz połączenia"
+        },
+        "device_connected_title": {
+            "value": "Połączono urządzenie"
+        },
+        "device_connected_message": {
+            "value": "{device_name} ma teraz połączenie"
+        },
+        "device_disconnected_title": {
+            "value": "Rozłączono urządzenie"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} nie ma teraz połączenia"
+        },
+        "device_connection_failed_title": {
+            "value": "Utracono połączenie"
+        },
+        "device_connection_failed": {
+            "value": "Utracono połączenie z urządzeniem {device_name}. Sprawdź, czy jest w zasięgu i czy jest włączone, a następnie spróbuj połączyć ponownie."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Parowanie pilota Bluetooth"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Aby użyć przycisku mikrofonu na pilocie, ukończ konfigurację w ustawieniach"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Połączono kontroler"
+        },
+        "controller_disconnected_title": {
+            "value": "Rozłączono kontroler"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} ma teraz połączenie przez Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} nie ma teraz połączenia przez Bluetooth"
+        }
+    }
+}

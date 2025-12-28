@@ -1,0 +1,68 @@
+[Unit]
+Description=Start UCC
+After=dbus.socket lifecycle-manager.service usrmgr.service
+Wants=dbus.socket service-registrar.service
+PartOf=service-registrar.service
+
+[Service]
+ExecStartPre=-+/bin/mkdir -p /var/lib/data/ucc
+ExecStartPre=-+/bin/chown -R :aipc /var/lib/data/ucc
+ExecStartPre=-+/bin/chmod 770 /var/lib/data/ucc
+ExecStartPre=-+/usr/bin/chsmack -r -a System /var/lib/data/ucc
+DynamicUser=yes
+Group=aipc
+SupplementaryGroups=input graphic
+ReadWritePaths=/var/lib/data/ace/aipc/ -/var/lib/data/ucc
+ExecStart=/usr/bin/ucc
+Restart=always
+SmackProcessLabel=System
+
+#AIPC Binder
+DeviceAllow=/dev/binder rw
+BindPaths=-/dev/binder
+ReadWritePaths=-/dev/binder
+
+#Graphics
+DeviceAllow=/dev/ion rw
+BindPaths=-/dev/ion
+ReadWritePaths=-/dev/ion
+
+DeviceAllow=/dev/dri/renderD128 rw
+BindPaths=-/dev/dri/renderD128
+ReadWritePaths=-/dev/dri/renderD128
+
+DeviceAllow=/dev/dri/card0 rw
+BindPaths=-/dev/dri/card0
+ReadWritePaths=-/dev/dri/card0
+
+DeviceAllow=/dev/hgsl rw
+BindPaths=-/dev/hgsl
+ReadWritePaths=-/dev/hgsl
+
+DeviceAllow=/dev/hab rw
+BindPaths=-/dev/hab
+ReadWritePaths=-/dev/hab
+
+# Fortifying the service
+# PrivateNetwork=true        # Exposed due to VTrace.
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.kepler.ucc.client
+OffersService=com.amazon.kepler.ucc.publisher

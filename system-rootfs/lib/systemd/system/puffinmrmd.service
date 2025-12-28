@@ -1,0 +1,31 @@
+[Unit]
+Description=MRM Service for Puffin
+Conflicts=shutdown.target
+Wants=PuffinApp.service service-registrar.service
+After=PuffinApp.service dbus.socket
+PartOf=service-registrar.service
+
+[Service]
+ExecStartPre=+/usr/bin/setup-puffinmrmd.sh
+ExecStartPre=-/usr/bin/amzn_xo_tool
+ExecStart=/usr/bin/puffinmrmd /etc/puffin/config/AlexaClientSDKConfig.json /etc/puffin/config/KeplerAlexaClientSDKConfig.json
+Restart=always
+SmackProcessLabel=System
+SupplementaryGroups=aipc kvstore
+User=system
+Group=system
+
+CapabilityBoundingSet=CAP_SYS_NICE
+AmbientCapabilities=CAP_SYS_NICE
+
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+
+[Install]
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.puffinmrmd.frameprotocol
+OffersService=com.amazon.puffinmrmd.audiotrack
+OffersService=com.amazon.puffinmrmd

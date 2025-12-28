@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+   PROPRIETARY/CONFIDENTIAL.  USE IS SUBJECT TO LICENSE TERMS.
+-->
+<AbsoluteLayout
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     android:gravity ="top"
+     android:layout_width="1920px"
+     android:layout_height="1080px"
+     android:background = "#181818" >
+
+     <ImageView
+         android:id="@+id/thermalservice_img_ic_warning"
+         android:src="@drawable/thermalservice_img_ic_warning"
+         android:layout_width="336px"
+         android:layout_height="336px"
+         android:layout_x="216px"
+         android:layout_y="332px" />
+
+     <TextView
+         android:id="@+id/thermal_warning_device_hot"
+         android:textSize = "46sp"
+         android:fontFamily = "Amazon Ember Display"
+         android:textColor = "#FAFAFA"
+         android:lineSpacingExtra="8dp"
+         android:layout_width="1080px"
+         android:layout_height="90px"
+         android:layout_x="624px"
+         android:layout_y="426px" />
+
+
+     <TextView
+         android:id="@+id/thermal_warning_cool_down"
+         android:textSize = "24sp"
+         android:fontFamily = "Amazon Ember Display"
+         android:textColor = "#FAFAFA"
+         android:lineSpacingExtra="8dp"
+         android:layout_width="1000px"
+         android:layout_height="64px"
+         android:layout_x="624px"
+         android:layout_y="530px" />
+
+</AbsoluteLayout>

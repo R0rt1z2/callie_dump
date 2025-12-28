@@ -1,0 +1,14 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 48,
+    "gender": "Female",
+    "language_codes": [
+        "it-IT"
+    ],
+    "language_model_name": "italian",
+    "lex_addenda_file_path": "it_it_bianca_addenda.lex",
+    "name": "it_it_bianca",
+    "visible_name": "Bianca",
+    "ntts_pitch_dsp_min_f0": 150
+}

@@ -1,0 +1,4 @@
+/bin/stat
+/bin/busybox 50
+/bin/stat.coreutils 100
+/bin/toybox 60

@@ -1,0 +1,10 @@
+[Unit]
+Description=Network Data Usage - Limit
+Wants=netdatausage.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/run/netdatausage/data_limit.%i
+ExecStart=/usr/bin/netdatausage.sh ${COMMAND} ${IF_NAME} ${NET_CLS_CLASS_ID} ${PROC}
+
+[Install]

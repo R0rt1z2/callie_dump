@@ -1,0 +1,13 @@
+{
+    "compatible": "hdmi_manager_config",
+    "version": 1,
+    "device_type": ["PLAYBACK"],
+    "osd_name": "Fire TV Stick",
+    "device_cec_version": 5,
+    "cec_raw_message_filter": ["0xFF"],
+    "message_router": {
+                          "broadcast": ["add", "remove", "update", "power_state", "active_source", "audio_status"]
+                      },
+    "auto_wakeup": true,
+    "ignore_cec_setting_for_local_state_update": true
+}

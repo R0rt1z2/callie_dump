@@ -1,0 +1,4 @@
+/usr/bin/mkfifo
+/bin/busybox 50
+/usr/bin/mkfifo.coreutils 100
+/bin/toybox 60

@@ -1,0 +1,56 @@
+[Unit]
+Description=hdmi.manger
+Wants=service-registrar.service inputd.service
+After=service-registrar.service inputd.service
+PartOf=service-registrar.service
+
+[Service]
+
+ExecStart=/usr/bin/hdmiManagerd
+Restart=always
+
+User=system
+Group=system
+SupplementaryGroups=cec
+SupplementaryGroups=aipc
+SupplementaryGroups=video
+SupplementaryGroups=audio
+
+Environment="DEBUG_HDMI_CEC=off"
+
+SmackProcessLabel=System
+
+ReadWritePaths=/var/lib/data/ace/aipc/
+
+ReadWritePaths=/sys/class/cec/
+
+# Required for logging
+ReadWritePaths=-/dev/socket -/dev/log
+BindPaths=-/dev/socket -/dev/log -/dev/binder -/dev/cec0
+
+
+
+### Fortifying the service ###
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictNamespaces=true
+NoNewPrivileges=true
+PrivateDevices=true
+DeviceAllow=/dev/cec0 rw
+DeviceAllow=/dev/binder rw
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelLogs=true
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.hdmicontrol.service

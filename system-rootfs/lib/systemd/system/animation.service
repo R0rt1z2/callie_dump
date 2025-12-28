@@ -1,0 +1,30 @@
+[Unit]
+Description=Animation service
+RequiresMountsFor=/run
+After=dbus.socket audiosystemservice.service home.mount weston@graphic.service
+
+[Service]
+User=graphic
+Group=graphic
+StandardError=journal
+PermissionsStartOnly=true
+IgnoreSIGPIPE=no
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+Type=simple
+RuntimeDirectory=user/graphic
+SystemCallErrorNumber=EPERM
+SupplementaryGroups=tty input video drm render system display aipc package
+Restart=on-failure
+ExecStart=/usr/bin/animationservice
+SmackProcessLabel=System
+ReadWritePaths=/var/lib/data/ace/aipc/
+CPUSchedulingPolicy=rr
+CPUSchedulingPriority=1
+IOSchedulingClass=realtime
+IOSchedulingPriority=0
+Nice=-20
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+{
+  "duration":60,
+  "title":"Software Update Available",
+  "description":"A new software update is available for your device. Select Install Software update to apply the update.",
+  "install_button_text": "INSTALL SOFTWARE UPDATE",
+  "delay_button_text": "REMIND ME LATER",
+  "footer_start":"If you don't choose an option in ",
+  "footer_end":" seconds, the update will be installed automatically."
+}

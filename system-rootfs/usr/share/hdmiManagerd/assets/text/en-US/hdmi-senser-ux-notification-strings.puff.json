@@ -1,0 +1,12 @@
+{
+  "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+  "dir": "ltr",
+  "resources": {
+    "hdmi_senser_overcurrent_title": {
+      "value": "Unsupported HDMI Hub"
+    },
+    "hdmi_senser_overcurrent_subtext": {
+      "value": "Your Fire TV is connected to an unsupported HDMI hub. This may impact performance."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[Unit]
+Description=Kepler deferred services timer
+After=multi-user.target
+
+[Timer]
+Unit=kepler-deferred.target
+
+# As a default, just start the deferred services
+# right away. Individual products should override
+# this value with their desired delay.
+OnActiveSec=0s
+
+[Install]
+WantedBy=multi-user.target

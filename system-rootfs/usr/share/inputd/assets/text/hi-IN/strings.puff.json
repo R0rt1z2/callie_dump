@@ -1,0 +1,26 @@
+{
+    "note": "Resources for Inputd Dialogs",
+    "dir": "ltr",
+    "resources": {
+        "log-upload-start-title": {
+            "note": "Title for the log upload start toast",
+            "value": "लॉग अपलोड शुरू हो गया"
+        },
+        "log-upload-start-body": {
+            "note": "Body text for the log upload start toast",
+            "value": "आपके लॉग, “{tag}” टैग के साथ सर्वर पर अपलोड किए जा रहे हैं."
+        },
+        "log-upload-end-title": {
+            "note": "Title for the log upload end toast",
+            "value": "लॉग अपलोड खत्म हो गया"
+        },
+        "log-upload-end-body": {
+            "note": "Body text for the log upload success end toast",
+            "value": "लॉग अपलोड पूरा हुआ."
+        },
+        "log-upload-end-fail-body": {
+            "note": "Body text for the log upload failed end toast",
+            "value": "लॉग अपलोड नहीं हो सका."
+        }
+    }
+}

@@ -1,0 +1,1 @@
+%net ALL= NOPASSWD: /bin/systemctl start netdatausage_limit*.service

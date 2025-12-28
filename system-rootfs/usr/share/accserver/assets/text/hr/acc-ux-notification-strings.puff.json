@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Slaba baterija"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Baterije u daljinskom upravljaču ubrzo će se isprazniti. Zamijenite ih što prije. Za najbolje rezultate koristite alkalne zamjenske baterije."
+        },
+        "remote_connected_title": {
+            "value": "Daljinski je povezan"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} sada je povezan s vašim hostom {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Daljinski je isključen"
+        },
+        "remote_disconnected_message": {
+            "value": "Prekinuta je veza s uređajem {remote_name}"
+        },
+        "firetv_remote": {
+            "value": "Daljinski za Amazon Fire TV"
+        },
+        "firetv_controller": {
+            "value": "Igraći kontroler za Amazon Fire"
+        },
+        "headset_connected_title": {
+            "value": "Slušalice su povezane"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} sada šalje zvuk na vaš uređaj {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Prekinuta je veza sa slušalicama"
+        },
+        "headset_disconnected_message": {
+            "value": "Prekinuta je veza s uređajem {headset_name}"
+        },
+        "device_connected_title": {
+            "value": "Uređaj povezan"
+        },
+        "device_connected_message": {
+            "value": "{device_name} je sada povezan"
+        },
+        "device_disconnected_title": {
+            "value": "Prekinuta je veza s uređajem"
+        },
+        "device_disconnected_message": {
+            "value": "Prekinuta je veza s uređajem {device_name}"
+        },
+        "device_connection_failed_title": {
+            "value": "Izgubljena veza"
+        },
+        "device_connection_failed": {
+            "value": "Izgubljena je veza s uređajem {device_name}. Provjerite je li u dometu te je li uključen, a zatim pokušajte ponovno."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Uparivanje daljinskog Bluetootha"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Da biste na daljinskom upravljaču koristili gumb za glasovni pristup, dovršite postavljanje u postavkama"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Povezan je kontroler"
+        },
+        "controller_disconnected_title": {
+            "value": "Prekinuta je veza s kontrolerom"
+        },
+        "controller_connected_message": {
+            "value": "Uređaj {controller_name} sada je povezan putem Bluetootha"
+        },
+        "controller_disconnected_message": {
+            "value": "Za uređaj {controller_name} sada je prekinuta veza s Bluetoothom"
+        }
+    }
+}

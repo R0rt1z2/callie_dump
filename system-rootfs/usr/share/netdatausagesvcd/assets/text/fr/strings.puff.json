@@ -1,0 +1,12 @@
+{
+    "note": "String resources for Network Data Usage Reaching Limit UI Notifications",
+    "dir": "ltr",
+    "resources": {
+        "network_data_usage_reaching_limit_title": {
+            "value": "Dépassement de la limite de {} % de données"
+        },
+        "network_data_usage_reaching_limit_description": {
+            "value": "{} Go ont été utilisés sur la limite de {} Go de données"
+        }
+    }
+}

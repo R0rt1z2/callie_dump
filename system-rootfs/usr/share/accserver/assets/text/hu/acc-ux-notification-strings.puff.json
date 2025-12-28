@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Alacsony töltöttségi szint"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "A távirányító elemei lemerülőben vannak. Mielőbb cserélje ki őket. A legjobb eredmény érdekében alkáli elemet használjon."
+        },
+        "remote_connected_title": {
+            "value": "Távirányító csatlakoztatva"
+        },
+        "remote_connected_message": {
+            "value": "Egy {remote_name} van csatlakoztatva a következőhöz: {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Távirányító leválasztva"
+        },
+        "remote_disconnected_message": {
+            "value": "A(z) {remote_name} le van választva"
+        },
+        "firetv_remote": {
+            "value": "Amazon Fire TV távirányítással"
+        },
+        "firetv_controller": {
+            "value": "Amazon Fire-játékvezérlő"
+        },
+        "headset_connected_title": {
+            "value": "Headset csatlakoztatva"
+        },
+        "headset_connected_message": {
+            "value": "A(z) {host_name} most hangot küld a következőre: {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Headset leválasztva"
+        },
+        "headset_disconnected_message": {
+            "value": "A(z) {headset_name} le van választva"
+        },
+        "device_connected_title": {
+            "value": "Eszköz csatlakoztatva"
+        },
+        "device_connected_message": {
+            "value": "A(z) {device_name} csatlakoztatva van"
+        },
+        "device_disconnected_title": {
+            "value": "Eszköz leválasztva"
+        },
+        "device_disconnected_message": {
+            "value": "A(z) {device_name} le van választva"
+        },
+        "device_connection_failed_title": {
+            "value": "A kapcsolat megszakadt"
+        },
+        "device_connection_failed": {
+            "value": "Megszakadt a kapcsolat a(z) {device_name} eszközzel. Ellenőrizze, hogy hatótávolságon belül van-e és be van-e kapcsolva, majd próbálkozzon újra."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Távirányító párosítása – Bluetooth"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "A távirányító hanggombjának használatához végezze el a beállítást a Beállításoknál"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Vezérlő csatlakoztatva"
+        },
+        "controller_disconnected_title": {
+            "value": "Vezérlő leválasztva"
+        },
+        "controller_connected_message": {
+            "value": "A(z) {controller_name} Bluetooth-kapcsolaton keresztül csatlakozik"
+        },
+        "controller_disconnected_message": {
+            "value": "A(z) {controller_name} le van választva a Bluetooth-kapcsolatról"
+        }
+    }
+}

@@ -1,0 +1,6 @@
+enable amzn-vdad.service
+enable amzn-vdad-dev-mode.service
+enable amzn-vdad-reboot.service
+enable amzn-vdad-reboot.path
+enable amzn-vdad-watcher.service
+enable amzn-vdad-watcher.path

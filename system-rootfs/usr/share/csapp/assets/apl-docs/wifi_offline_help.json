@@ -1,0 +1,151 @@
+{
+    "type": "APL",
+    "version": "1.4",
+    "theme": "dark",
+    "settings": {
+        "Back": {
+            "backstackId": "topic"
+        }
+    },
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "version": "1.2.0"
+        },
+        {
+            "name": "csapp-styles",
+            "version": "1.0.0",
+            "source": "file:///usr/share/csapp/assets/apl-docs/packages/csapp-styles.json"
+        }
+    ],
+    "extensions": [
+        {
+            "name": "Back",
+            "uri": "aplext:backstack:10"
+        }
+    ],
+    "resources": [],
+    "onMount": [],
+    "graphics": {},
+    "layouts": {},
+    "mainTemplate": {
+        "parameters": [
+            "localizedStrings"
+        ],
+        "item": [
+            {
+                "type": "Container",
+                "height": "100vh",
+                "items": [
+                    {
+                        "type": "AlexaBackground",
+                        "backgroundColor": "black"
+                    },
+                    {
+                        "type": "Container",
+                        "height": "100vh",
+                        "width": "100vw",
+                        "items": [
+                            {
+                                "type": "AlexaHeader",
+                                "headerTitle": "${localizedStrings.cant_connect_to_wifi}",
+                                "headerDivider": false,
+                                "headerBackButton": true,
+                                "headerBackButtonCommand": {
+                                    "type": "Back:GoBack"
+                                }
+                            },
+                            {
+                                "type": "ScrollView",
+                                "grow": 1,
+                                "items": [
+                                    {
+                                        "type": "Container",
+                                        "alignItems": "stretch",
+                                        "direction": "column",
+                                        "width": "100vw",
+                                        "height": "auto",
+                                        "paddingLeft": "@marginHorizontal",
+                                        "paddingRight": "@marginHorizontal",
+                                        "paddingBottom": "48dp",
+                                        "items": [
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.try_this_first_header}",
+                                                "style": "sectionHeader"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.verify_other_device_connections}"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.reenter_password}"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.update_router_firmware}"
+                                            },
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.reduce_wifi_congestion_header}",
+                                                "style": "sectionHeader"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.move_closer_to_router}"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.check_interference}"
+                                            },
+                                            {
+                                                "type": "bulletItem",
+                                                "text": "${localizedStrings.free_up_bandwidth}"
+                                            },
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.restart_device_header}",
+                                                "style": "sectionHeader"
+                                            },
+                                            {
+                                                "type": "orderedListItem",
+                                                "ordinal": "1",
+                                                "text": "${localizedStrings.turn_off_router}"
+                                            },
+                                            {
+                                                "type": "orderedListItem",
+                                                "ordinal": "2",
+                                                "text": "${localizedStrings.turn_on_model}"
+                                            },
+                                            {
+                                                "type": "orderedListItem",
+                                                "ordinal": "3",
+                                                "text": "${localizedStrings.turn_on_router}"
+                                            },
+                                            {
+                                                "type": "orderedListItem",
+                                                "ordinal": "4",
+                                                "text": "${localizedStrings.unplug_power_for_3secs}"
+                                            },
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.reconnect_after_restart}",
+                                                "style": "sectionUnderText"
+                                            },
+                                            {
+                                                "type": "Text",
+                                                "text": "${localizedStrings.contact_isp_or_admin2}",
+                                                "style": "sectionUnderText"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

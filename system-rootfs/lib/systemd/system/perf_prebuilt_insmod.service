@@ -1,0 +1,13 @@
+[Unit]
+Description=perf_prebuilt_insmod
+After=data-ubi-mnt.service multi-user.target
+
+[Service]
+User=system
+Group=system
+AmbientCapabilities=CAP_SYS_MODULE CAP_SYS_BOOT CAP_SYS_ADMIN
+Type=simple
+ExecStart=/bin/sh /etc/perf_prebuilt_insmod.sh
+
+[Install]
+WantedBy=multi-user.target

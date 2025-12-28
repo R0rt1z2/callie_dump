@@ -1,0 +1,26 @@
+{
+    "note": "Resources for Inputd Dialogs",
+    "dir": "ltr",
+    "resources": {
+        "log-upload-start-title": {
+            "note": "Title for the log upload start toast",
+            "value": "Η μεταφόρτωση αρχείων καταγραφής ξεκίνησε"
+        },
+        "log-upload-start-body": {
+            "note": "Body text for the log upload start toast",
+            "value": "Τα αρχεία καταγραφής μεταφορτώνονται στον διακομιστή με την ετικέτα «{tag}»."
+        },
+        "log-upload-end-title": {
+            "note": "Title for the log upload end toast",
+            "value": "Η μεταφόρτωση αρχείων καταγραφής τελείωσε"
+        },
+        "log-upload-end-body": {
+            "note": "Body text for the log upload success end toast",
+            "value": "Η μεταφόρτωση αρχείων καταγραφής ολοκληρώθηκε."
+        },
+        "log-upload-end-fail-body": {
+            "note": "Body text for the log upload failed end toast",
+            "value": "Η μεταφόρτωση αρχείων καταγραφής απέτυχε."
+        }
+    }
+}

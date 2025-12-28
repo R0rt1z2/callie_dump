@@ -1,0 +1,10 @@
+{
+    "artifactType": "earcon",
+    "artifactKey": "speech",
+    "filters":
+    {
+        "locale": ["it-IT"]
+    },
+    "unpack": true,
+    "resourceId": "earconspeech_it-IT_preinstall"
+}

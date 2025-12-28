@@ -1,0 +1,58 @@
+{
+    "Alexa": "Alexa",
+    "Amazon": "Amazon",
+    "Computer": "Ordenador",
+    "Echo": "Echo",
+    "Ziggy": "Ziggy",
+    "HINT_OPTIONS_TIMER_TRIGGERED": {
+        "TIMER_TRIGGERED_1": "Di: \"{wakeword}, añade 5 minutos al temporizador\"",
+        "TIMER_TRIGGERED_2": "Di: \"{wakeword}, para\""
+    },
+    "HINT_OPTIONS_ALARM_TRIGGERED": {
+        "ALARM_TRIGGERED_1": "Di: \"{wakeword}, para\""
+    },
+    "HINT_OPTIONS_REMINDER_TRIGGERED": {
+        "REMINDER_TRIGGERED_1": "Di: \"{wakeword}, vuelve a recordármelo dentro de 30 minutos\"",
+        "REMINDER_TRIGGERED_2": "Di: \"{wakeword}, para\"",
+        "REMINDER_TRIGGERED_3": "Di: \"{wakeword}, posponlo media hora\""
+    },
+    "HINT_OPTIONS_REMINDER_FOLLOW_UP": {
+        "REMINDER_FOLLOW_UP_1": "Di: \"{wakeword}, he completado este recordatorio\""
+    },
+    "HINT_DEFAULT": "Di: \"{wakeword}, para\"",
+    "afternoon": "¡Buenas tardes!",
+    "alarm_ringing_text": "Hora: {time}",
+    "am": "a. m.",
+    "dismiss": "Descartar",
+    "stop": "Detener",
+    "snooze": "Posponer",
+    "evening": "¡Buenas tardes!",
+    "morning": "¡Buenos días!",
+    "named_timer_ringing_text": "Temporizador {timerName} finalizado",
+    "pm": "p. m.",
+    "regular_timer_ringing_text": "El temporizador ha finalizado",
+    "reminder_ringing_time": "A la(s) {time}",
+    "reminder_ringing_title": "Recordatorio",
+    "snooze_alarm_text": "Alarma pospuesta<br>hasta ",
+    "alarm_list_title": "Alarmas",
+    "alarm_list_no_alarm": "No hay ninguna alarma configurada",
+    "alarm_next_day_of_week": "Siguiente alarma, {dayOfWeek}",
+    "alarm_details_list_string": "Mostrar alarmas",
+    "tap_to_cancel_string": "Pulsa aquí para cancelar esta alarma",
+    "tap_to_view_all_alarms_string":"Pulsa aquí para ver una lista de todas las alarmas",
+    "cancel_alarm_string": "Cancelar alarma",
+    "cancel_string": "Cancelar",
+    "alarm_canceled_text": "Alarma cancelada",
+    "timer_list_title": "Temporizadores",
+    "timer_list_no_timer": "No hay ningún temporizador configurado.",
+    "timer_hour_label": "h",
+    "timer_minute_label": "min",
+    "timer_second_label": "s",
+    "Monday": "Lunes",
+    "Tuesday": "Martes",
+    "Wednesday": "Miércoles",
+    "Thursday": "Jueves",
+    "Friday": "Viernes",
+    "Saturday": "Sábado",
+    "Sunday": "Domingo"
+}

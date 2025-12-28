@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "Concentrador HDMI incompatible"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "El Fire TV está conectado a un concentrador HDMI incompatible. Es posible que el rendimiento se vea afectado."
+        }
+    }
+}

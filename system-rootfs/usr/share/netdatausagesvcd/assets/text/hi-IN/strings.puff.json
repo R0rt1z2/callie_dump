@@ -1,0 +1,12 @@
+{
+    "note": "String resources for Network Data Usage Reaching Limit UI Notifications",
+    "dir": "ltr",
+    "resources": {
+        "network_data_usage_reaching_limit_title": {
+            "value": "{}% डेटा खर्च की सीमा पार हो चुकी है"
+        },
+        "network_data_usage_reaching_limit_description": {
+            "value": "आपने अपने डेटा खर्च में मिले {}GB में से {}GB का इस्तेमाल कर लिया है"
+        }
+    }
+}

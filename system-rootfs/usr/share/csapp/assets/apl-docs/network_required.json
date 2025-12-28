@@ -1,0 +1,385 @@
+{
+  "type": "APL",
+  "version": "1.4",
+  "theme": "dark",
+  "settings": {
+    "Back": {
+      "backstackId": "topic"
+    }
+  },
+  "import": [
+    {
+      "name": "csapp-styles",
+      "version": "1.0.0",
+      "source": "file:///usr/share/csapp/assets/apl-docs/packages/csapp-styles.json"
+    }
+  ],
+  "styles": {
+    "baseText": {
+      "values": {
+        "fontSize": "16dp",
+        "color": "#C2C2C2"
+      }
+    },
+    "subText": {
+      "values": {
+        "fontSize": "16dp",
+        "color": "#C2C2C2"
+      }
+    },
+    "sectionHeader": {
+      "extends": "baseText",
+      "values": {
+        "fontSize": "36dp",
+        "paddingTop": "16dp",
+        "paddingBottom": "24dp"
+      }
+    }
+  },
+  "extensions": [
+    {
+      "name": "Back",
+      "uri": "aplext:backstack:10"
+    }
+  ],
+  "resources": [],
+  "onMount": [],
+  "graphics": {},
+  "layouts": {},
+  "mainTemplate": {
+    "parameters": [
+      "localizedStrings"
+    ],
+    "item": [
+      {
+        "type": "Container",
+        "height": "100vh",
+        "items": [
+              {
+                "type": "Container",
+                "direction": "row",
+                "height": "100vh",
+                "width": "100vw",
+                "grow": 1,
+                "items": [
+                  {
+                    "type": "Container",
+                    "width": "47%",
+                    "paddingLeft": "40dp",
+                    "paddingRight": "20dp",
+                    "items": [
+                      {
+                        "type": "Text",
+                        "style": "sectionHeader",
+                        "text": "${localizedStrings.no_network_header}"
+                      },
+                      {
+                        "type": "Container",
+                        "id": "accessibility_related_links"
+                      },
+                      {
+                        "type": "ScrollView",
+                        "grow": 1,
+                        "paddingRight": "20dp",
+                        "paddingBottom": "10dp",
+                        "items": [
+                          {
+                            "type": "Container",
+                            "paddingRight": "40dp",
+			    "items": [
+                              {
+                                "type": "Text",
+                                "id": "landing_wifi_steps",
+                                "text": "${localizedStrings.landing_wifi_tv_steps}",
+                                "style": "baseText"
+                              },
+                              {
+                                "type": "orderedListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step1}",
+                                "paddingTop": "16dp",
+                                "ordinal": "1"
+                              },
+                              {
+                                "type": "orderedListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step2}",
+                                "paddingTop": "8dp",
+                                "ordinal": "2"
+                              },
+                              {
+                                "type": "orderedSubListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step2a}",
+                                "paddingTop": "8dp",
+                                "ordinal": "a"
+                              },
+                              {
+                                "type": "orderedSubListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step2b}",
+                                "paddingTop": "8dp",
+                                "ordinal": "b"
+                              },
+                              {
+                                "type": "orderedSubListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step2c}",
+                                "paddingTop": "8dp",
+                                "ordinal": "c"
+                              },
+                              {
+                                "type": "orderedListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step3}",
+                                "paddingTop": "8dp",
+                                "ordinal": "3"
+                              },
+                              {
+                                "type": "orderedListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step4}",
+                                "paddingTop": "8dp",
+                                "ordinal": "4"
+                              },
+                              {
+                                "type": "orderedSubListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step4a}",
+                                "paddingTop": "8dp",
+                                "ordinal": "a"
+                              },
+                              {
+                                "type": "orderedSubListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step4b}",
+                                "paddingTop": "8dp",
+                                "ordinal": "b"
+                              },
+                              {
+                                "type": "orderedSubListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step4c}",
+                                "paddingTop": "8dp",
+                                "ordinal": "c"
+                              },
+                              {
+                                "type": "orderedSubListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step4d}",
+                                "paddingTop": "8dp",
+                                "ordinal": "d"
+                              },
+                              {
+                                "type": "orderedListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step5}",
+                                "paddingTop": "8dp",
+                                "ordinal": "5"
+                              },
+                              {
+                                "type": "orderedSubListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step5a}",
+                                "paddingTop": "8dp",
+                                "ordinal": "a"
+                              },
+                              {
+                                "type": "orderedSubListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step5b}",
+                                "paddingTop": "8dp",
+                                "ordinal": "b"
+                              },
+                              {
+                                "type": "orderedSubListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step5c}",
+                                "paddingTop": "8dp",
+                                "ordinal": "c"
+                              },
+                              {
+                                "type": "orderedListItem",
+                                "text": "${localizedStrings.landing_wifi_tv_step6}",
+                                "paddingTop": "8dp",
+                                "ordinal": "6"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Container",
+                        "direction": "row",
+                        "alignItems": "start",
+                        "spacing": "16dp",
+                        "paddingBottom": "16dp",
+                        "items": [
+                          {
+                            "type": "Container",
+                            "width": "60%",
+                            "items": [
+                              {
+                                "type": "Text",
+                                "style": "baseText",
+                                "paddingTop": "20dp",
+                                "text": "${localizedStrings.cantilever_help_article_view_on_phone}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Container",
+                            "width": "40%",
+                            "spacing": "4dp",
+                            "alignItems": "center",
+                            "items": [
+                              {
+                                "type": "Image",
+                                "width": "100%",
+                                "height": "100dp",
+                                "scale": "best-fit",
+                                "source": "${localizedStrings.offlinePage_qr_code_image}"
+                              },
+                              {
+                                "type": "Text",
+                                "style": "subText",
+                                "fontSize": "12dp",
+                                "textAlign": "center",
+                                "text": "${localizedStrings.offlinePage_url}"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Container",
+                    "when": "${localizedStrings.messageUs_url}",
+                    "width": "6%",
+                    "justifyContent": "center",
+                    "alignItems": "center",
+                    "items": [
+                      {
+                        "type": "Frame",
+                        "width": "1dp",
+                        "height": "110dp",
+                        "backgroundColor": "#979797"
+                      },
+                      {
+                        "type": "Text",
+                        "text": "${localizedStrings.offline_alternative_marker}",
+                        "style": "sectionHeader",
+                        "textAlign": "center"
+                      },
+                      {
+                        "type": "Frame",
+                        "width": "1dp",
+                        "height": "110dp",
+                        "backgroundColor": "#979797"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Container",
+                    "width": "47%",
+                    "paddingLeft": "20dp",
+                    "paddingRight": "40dp",
+                    "items": [
+                      {
+                        "type": "Text",
+                        "when": "${localizedStrings.messageUs_url}",
+                        "style": "sectionHeader",
+                        "text": "${localizedStrings.get_more_help_header}"
+                      },
+                      {
+                        "type": "Container",
+                        "when": "${localizedStrings.messageUs_url}",
+                        "direction": "row",
+                        "alignItems": "center",
+                        "spacing": "20dp",
+                        "paddingBottom": "20dp",
+                        "items": [
+                          {
+                            "type": "Container",
+                            "width": "70%",
+                            "items": [
+                              {
+                                "type": "Text",
+                                "style": "baseText",
+                                "fontSize": "14dp",
+                                "text": "${localizedStrings.full_help_content}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Container",
+                            "width": "30%",
+                            "spacing": "4dp",
+                            "alignItems": "center",
+                            "items": [
+                              {
+                                "type": "Image",
+                                "width": "100%",
+                                "height": "100dp",
+                                "scale": "best-fit",
+                                "source": "${localizedStrings.messageUs_qr_code_image}"
+                              },
+                              {
+                                "type": "Text",
+                                "style": "subText",
+                                "fontSize": "12dp",
+                                "textAlign": "center",
+                                "text": "${localizedStrings.messageUs_url}"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Frame",
+                        "when": "${localizedStrings.forum_url}",
+                        "when": "${localizedStrings.messageUs_url}",
+                        "height": "1dp",
+                        "backgroundColor": "#979797",
+                        "width": "100%",
+                        "margin": "16dp"
+                      },
+                      {
+                        "type": "Container",
+                        "when": "${localizedStrings.forum_url}",
+                        "direction": "row",
+                        "alignItems": "center",
+                        "spacing": "20dp",
+                        "paddingBottom": "16dp",
+                        "items": [
+                          {
+                            "type": "Container",
+                            "width": "70%",
+                            "items": [
+                              {
+                                "type": "Text",
+                                "style": "baseText",
+                                "fontSize": "14dp",
+                                "text": "${localizedStrings.ask_community_content}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Container",
+                            "width": "30%",
+                            "spacing": "4dp",
+                            "alignItems": "center",
+                            "items": [
+                              {
+                                "type": "Image",
+                                "width": "100%",
+                                "height": "100dp",
+                                "scale": "best-fit",
+                                "source": "${localizedStrings.forum_qr_code_image}"
+                              },
+                              {
+                                "type": "Text",
+                                "style": "subText",
+                                "fontSize": "12dp",
+                                "textAlign": "center",
+                                "text": "${localizedStrings.forum_url}"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+      }
+    ]
+  }
+}

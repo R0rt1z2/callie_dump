@@ -1,0 +1,16 @@
+{
+ "x" : "100",
+ "y" : "200",
+ "width" : "860",
+ "height" : "380",
+ "enable_resize" : "0",
+ "enable_hide" : "0",
+ "enable_javascript" : "1",
+ "enable_dev_tools" : "1",
+ "useragent" : "default",
+ "mixed_content_mode" : "1",
+ "set_media_gesture" : "1",
+ "enable_jsbridge" : "0",
+ "remove_jsfunc" : "0",
+ "cantilever_theme": "knight_dark"
+}

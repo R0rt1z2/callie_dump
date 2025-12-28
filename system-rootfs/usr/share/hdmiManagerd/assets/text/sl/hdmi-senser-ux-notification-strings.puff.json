@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "Nepodprto zvezdišče HDMI"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "Naprava Fire TV je povezana z nepodprtim zvezdiščem HDMI. To lahko vpliva na učinkovitost delovanja."
+        }
+    }
+}

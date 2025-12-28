@@ -1,0 +1,5 @@
+ACTION=="add", SUBSYSTEM=="graphics", KERNEL=="fb0", OWNER="graphic", GROUP="graphic", MODE="0660", TAG+="systemd"
+ACTION=="add", SUBSYSTEM=="drm", KERNEL=="card0", OWNER="graphic", GROUP="graphic", MODE="0660", TAG+="systemd"
+ACTION=="add", KERNEL=="card[0-1]*", NAME="dri/%k", OWNER="graphic", GROUP="graphic", MODE="0660"
+ACTION=="add", KERNEL=="tty0", SUBSYSTEM=="tty", OWNER="tty", GROUP="tty", MODE="0660", TAG+="systemd"
+ACTION=="add", KERNEL=="tty*", SUBSYSTEM=="tty", OWNER="tty", GROUP="tty", MODE="0660"

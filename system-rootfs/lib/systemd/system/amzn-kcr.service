@@ -1,0 +1,32 @@
+[Unit]
+Description=Amazon kernel crash report
+ConditionDirectoryNotEmpty=/var/lib/systemd/pstore
+After=systemd-pstore.service multi-user.target
+Conflicts=shutdown.target
+
+[Service]
+DynamicUser=yes
+Type=oneshot
+ReadWritePaths=-/var/log
+ExecStart=/usr/bin/amzn-kcr.sh
+SupplementaryGroups=log
+
+# Fortifying the service
+SmackProcessLabel=System
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,4 @@
+/bin/hostname
+/bin/busybox 50
+/bin/hostname.coreutils 10
+/bin/toybox 60

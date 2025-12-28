@@ -1,0 +1,48 @@
+{
+  "model_name": "Callie",
+  "cycles_to_bytes": 1,
+  "pmu_devices": [
+    {
+      "path": "/sys/devices/mtk_emi_0",
+      "display_name": "EMI",
+      "pmu_events": [
+        {
+          "event": "total_rw_bytes",
+          "name": "Total",
+          "convert_to_mb": true,
+          "max_value": 10000
+        },
+        {
+          "event": "chan_1_rw_bytes",
+          "name": "CPU Cluster",
+          "convert_to_mb": true,
+          "max_value": 5000
+        },
+        {
+          "event": "chan_2_rw_bytes",
+          "name": "MULTIMEDIA",
+          "convert_to_mb": true,
+          "max_value": 5000
+        },
+        {
+          "event": "chan_3_rw_bytes",
+          "name": "INFRA",
+          "convert_to_mb": true,
+          "max_value": 5000
+        },
+        {
+          "event": "chan_4_rw_bytes",
+          "name": "MCUSYS/DFD",
+          "convert_to_mb": true,
+          "max_value": 5000
+        },
+        {
+          "event": "chan_5_rw_bytes",
+          "name": "GPU",
+          "convert_to_mb": true,
+          "max_value": 5000
+        }
+      ]
+    }
+  ]
+}

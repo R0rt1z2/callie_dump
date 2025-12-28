@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "HDMI हब सपोर्टेड नहीं है"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "आपका Fire TV अनसपोर्टेड HDMI हब से कनेक्ट है. इस वजह से शायद वह ठीक से काम न करे."
+        }
+    }
+}

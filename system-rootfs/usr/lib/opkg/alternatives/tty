@@ -1,0 +1,4 @@
+/usr/bin/tty
+/bin/busybox 50
+/usr/bin/tty.coreutils 100
+/bin/toybox 60

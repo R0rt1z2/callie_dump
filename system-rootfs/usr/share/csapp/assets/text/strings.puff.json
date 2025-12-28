@@ -1,0 +1,32 @@
+{
+  "note": "en-US resources for CSApp. Automatically generated, do not modify.",
+  "resources": {
+    "landing_wifi_tv_step1": "Restart your Fire TV device: unplug the power adapter, wait 1 minute, and then plug it back in.",
+    "landing_wifi_tv_step2": "Check the network status on your Fire TV device:",
+    "landing_wifi_tv_step2a": "Go to Settings.",
+    "landing_wifi_tv_step2b": "Select Network.",
+    "landing_wifi_tv_step2c": "Find your network name.",
+    "landing_wifi_tv_step2d": "Press Play/Pause on your remote to see your network status and follow the recommended steps.",
+    "landing_wifi_tv_step3": "If you're not connected or don't see your network name, scroll down to Wi-Fi. Then, turn Wi-Fi off and on.",
+    "landing_wifi_tv_step4": "Forget your Wi-Fi network and then try connecting again. To forget your network:",
+    "landing_wifi_tv_step4a": "Go to Settings on your Fire TV device.",
+    "landing_wifi_tv_step4b": "Select Network.",
+    "landing_wifi_tv_step4c": "Press the Menu button and then the Select button on your remote to forget the network.",
+    "landing_wifi_tv_step4d": "Forget your Wi-Fi network and then try connecting again. To forget your network:",
+    "landing_wifi_tv_step5": "Restart your modem and router. If possible, move your Fire TV device and router closer to each other. To restart your home network devices:",
+    "landing_wifi_tv_step5a": "Unplug your modem and router and then wait 1 minute.",
+    "landing_wifi_tv_step5b": "Plug in your modem first and wait for the lights to turn on and for it to connect to the internet (about 1 minute).",
+    "landing_wifi_tv_step5c": "Plug in your router and wait for the lights to turn on and for it to connect to the internet (about 1 minute).",
+    "landing_wifi_tv_step6": "Reset your Fire TV device to factory settings.",
+    "landing_wifi_tv_steps": "Try these troubleshooting steps if you can\u0027t connect to Wi-Fi, your videos are buffering, or you see \"Home is Currently Unavailable.\"\u003cbr\u003eTry to connect to your Wi-Fi network between each step:\u003cbr\u003e\u003cbr\u003e",
+    "no_network_header": "Can\u0027t Connect Your Fire\u0020TV Device to Wi-Fi",
+    "get_more_help_header": "Get More Help",
+    "ask_community_title":"Ask The Community",
+    "cantilever_help_article_view_on_phone": "View Article On My Phone",
+    "full_help_content": "To scan this QR code, aim your mobile device\u0027s camera or QR code reader app at the QR code. You\u0027ll be directed to Digital Services and Device Support.\u003cbr\u003e\u003cbr\u003eIf the QR code isn\u0027t working, you can enter the URL into a browser.",
+    "ask_community_content": "Want to find answers and advice from other Fire TV customers?\u003cbr\u003e\u003cbr\u003eVisit Amazon Forums or scan the QR code using your mobile device\u0027s camera or QR code reader app.\u003cbr\u003e\u003cbr\u003eIf the QR code isn\u0027t working, you can enter the URL into a browser.",
+    "qr_code_description": "QR Code",
+    "cantilever_help_qr_code_modal_close": "Close",
+    "offline_alternative_marker": "or"
+  }
+}

@@ -1,0 +1,14 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 30,
+    "gender": "Female",
+    "language_codes": [
+        "en-IN",
+        "hi-IN"
+    ],
+    "language_model_name": "english",
+    "name": "en_in_kajal",
+    "visible_name": "Kajal",
+    "ntts_pitch_dsp_min_f0": 150
+}

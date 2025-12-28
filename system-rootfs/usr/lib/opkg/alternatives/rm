@@ -1,0 +1,4 @@
+/bin/rm
+/bin/busybox 50
+/bin/rm.coreutils 100
+/bin/toybox 60

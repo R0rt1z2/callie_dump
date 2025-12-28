@@ -1,0 +1,13 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 38,
+    "gender": "Female",
+    "language_codes": [
+        "sv-SE"
+    ],
+    "language_model_name": "swedish",
+    "name": "sv_se_elin",
+    "visible_name": "Elin",
+    "ntts_pitch_dsp_min_f0": 150
+}

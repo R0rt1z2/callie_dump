@@ -1,0 +1,32 @@
+[Unit]
+Description=External Storage Manager Service
+After=eventmgr.service
+Wants=eventmgr.service
+Conflicts=shutdown.target
+
+[Service]
+User=exstomgr
+Group=exstomgr
+
+SupplementaryGroups=aipc system
+
+ReadWritePaths=/var/lib/data/ace/aipc
+
+ExecStart=/usr/bin/external_storagemgrd
+Restart=on-failure
+SmackProcessLabel=System
+
+# Fortifying the service
+# PrivateNetwork=true        # Exposed due to VTrace.
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

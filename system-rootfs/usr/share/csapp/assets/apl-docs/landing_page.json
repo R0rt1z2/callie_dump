@@ -1,0 +1,78 @@
+{
+  "type": "APL",
+  "version": "1.4",
+  "theme": "dark",
+  "settings": {
+    "Back": {
+      "backstackId": "top"
+    }
+  },
+  "import": [
+    {
+      "name": "alexa-layouts",
+      "version": "1.2.0"
+    }
+  ],
+  "extensions": [
+    {
+      "name": "Back",
+      "uri": "aplext:backstack:10"
+    }
+  ],
+  "resources": [],
+  "styles": {},
+  "onMount": [],
+  "graphics": {},
+  "layouts": {},
+  "commands": {
+    "openTopic": {
+      "parameters": [
+        "topic"
+      ],
+      "command": [
+        {
+          "when": "${topic.document != null}",
+          "type": "SendEvent",
+          "arguments": [
+            "openDocument",
+            "${topic.document}"
+          ]
+        },
+        {
+          "when": "${topic.workflow != null}",
+          "type": "SendEvent",
+          "arguments": [
+            "launchCantileverWorkflow",
+            "${topic.workflow}"
+          ]
+        }
+      ]
+    }
+  },
+  "mainTemplate": {
+    "parameters": [
+      "listItems",
+      "appTitle"
+    ],
+    "items": [
+      {
+        "type": "AlexaTextList",
+        "hideOrdinal": true,
+        "headerBackButton": true,
+        "touchForward": true,
+        "backgroundColor": "black",
+        "listItems": "${listItems}",
+        "headerTitle": "${appTitle}",
+        "width": "100%",
+        "height": "100%",
+        "id": "topicList",
+        "primaryAction": [
+          {
+            "type": "openTopic",
+            "topic": "${listItems[ordinal-1]}"
+          }
+        ]
+      }
+    ]
+  }
+}

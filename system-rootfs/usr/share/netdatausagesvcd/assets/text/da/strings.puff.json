@@ -1,0 +1,12 @@
+{
+    "note": "String resources for Network Data Usage Reaching Limit UI Notifications",
+    "dir": "ltr",
+    "resources": {
+        "network_data_usage_reaching_limit_title": {
+            "value": "{} % af datagrænsen er overskredet"
+        },
+        "network_data_usage_reaching_limit_description": {
+            "value": "Du har brugt {}GB af dit dataloft på {}GB"
+        }
+    }
+}

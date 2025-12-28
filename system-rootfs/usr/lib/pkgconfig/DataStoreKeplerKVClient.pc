@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include
+ 
+Name: DataStoreKeplerKVClient-1.0.0
+Description: DataStore Kepler Client 1.0
+URL: https://code.amazon.com/packages/SarasDataStoreService
+Version: 1.0.0
+Libs: -L${libdir} -lDataStoreKeplerKVClient
+Cflags: -I${includedir}

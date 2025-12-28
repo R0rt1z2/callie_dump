@@ -1,0 +1,32 @@
+{
+  "note": "de resources for CSApp. Automatically generated, do not modify.",
+  "resources": {
+    "landing_wifi_tv_step1": "Starte das Fire\u00a0TV-Ger\u00e4t neu: Ziehe das Netzteil ab, warte 1\u00a0Minute und schlie\u00dfe es dann wieder an.",
+    "landing_wifi_tv_step2": "\u00dcberpr\u00fcfe den Netzwerkstatus auf dem Fire\u00a0TV-Ger\u00e4t:",
+    "landing_wifi_tv_step2a": "Gehe zu Einstellungen.",
+    "landing_wifi_tv_step2b": "W\u00e4hle Netzwerk aus.",
+    "landing_wifi_tv_step2c": "Suche deinen Netzwerknamen.",
+    "landing_wifi_tv_step2d": "Dr\u00fccke Wiedergabe/Pause auf der Fernbedienung, um dir den Netzwerkstatus anzeigen zu lassen. F\u00fchre dann die empfohlenen Schritte aus.",
+    "landing_wifi_tv_step3": "Wenn du nicht verbunden bist oder der Name deines Netzwerks nicht aufgef\u00fchrt ist, scrolle nach unten zu WLAN. Schalte dann das WLAN aus und wieder ein.",
+    "landing_wifi_tv_step4": "Verwirf das WLAN-Netzwerk und versuche dann erneut, eine Verbindung herzustellen. So verwirfst du ein Netzwerk:",
+    "landing_wifi_tv_step4a": "Gehe auf dem Fire TV-Ger\u00e4t zu Einstellungen.",
+    "landing_wifi_tv_step4b": "W\u00e4hle Netzwerk aus.",
+    "landing_wifi_tv_step4c": "Dr\u00fccke auf der Fernbedienung die Men\u00fc-Taste und dann die Auswahl-Taste, um das Netzwerk zu verwerfen.",
+    "landing_wifi_tv_step4d": "Verwirf das WLAN-Netzwerk und versuche dann erneut, eine Verbindung herzustellen. So verwirfst du ein Netzwerk:",
+    "landing_wifi_tv_step5": "Starte dein Modem und deinen Router neu. Stelle das Fire TV-Ger\u00e4t und den Router nach M\u00f6glichkeit n\u00e4her zusammen. So startest du deine Heimnetzwerkger\u00e4te neu:",
+    "landing_wifi_tv_step5a": "Trenne das Modem und den Router vom Stromnetz und warte 1\u00a0Minute.",
+    "landing_wifi_tv_step5b": "Schlie\u00dfe zuerst das Modem an und warte, bis die Lampen aufleuchten und das Ger\u00e4t mit dem Internet verbunden ist (dies dauert etwa 1\u00a0Minute).",
+    "landing_wifi_tv_step5c": "Schlie\u00dfe den Router an und warte, bis die Lampen aufleuchten und das Ger\u00e4t mit dem Internet verbunden ist (dies dauert etwa 1\u00a0Minute).",
+    "landing_wifi_tv_step6": "Setze das Fire TV-Ger\u00e4t auf die Werkseinstellungen zur\u00fcck.",
+    "landing_wifi_tv_steps": "F\u00fchren Sie die folgenden Schritte zur Fehlerbehebung aus, wenn Sie keine WLAN-Verbindungen herstellen k\u00f6nnen, Ihre Videos gepuffert werden oder die Meldung \u201eHome momentan nicht verf\u00fcgbar\u201c angezeigt wird.\u003cbr\u003eVersuchen Sie nach jedem Schritt, eine Verbindung zu Ihrem WLAN-Netzwerk herzustellen:\u003cbr\u003e\u003cbr\u003e",
+    "no_network_header": "Das Fire TV-Ger\u00e4t kann nicht mit dem WLAN verbunden werden",
+    "get_more_help_header": "Erhalte weitere Unterst\u00fctzung",
+    "ask_community_title": "Frage die Community",
+    "ask_community_content": "Du m\u00f6chtest Antworten und Ratschl\u00e4ge von anderen Fire\u0020TV-Kunden erhalten?\u003cbr\u003e\u003cbr\u003eBesuche die Amazon-Foren oder scanne den QR-Code mit der Kamera deines Mobilger\u00e4ts oder der QR-Code-Reader-App.\u003cbr\u003e\u003cbr\u003eWenn der QR-Code nicht funktioniert, kannst du die URL in einen Browser eingeben.",
+    "cantilever_help_article_view_on_phone": "Artikel auf meinem Smartphone anzeigen",
+    "full_help_content": "Um diesen QR-Code zu scannen, richte die Kamera- oder QR-Codeleser-App Ihres Mobilger\u00e4ts auf den QR-Code aus. Du wirst an Digitale Dienste und den Ger\u00e4tesupport weitergeleitet.\u003cbr\u003e\u003cbr\u003eWenn der QR-Code nicht funktioniert, kannst du auch die URL in den Browser eingeben.",
+    "qr_code_description": "QR-Code",
+    "cantilever_help_qr_code_modal_close": "Schlie\u00dfen",
+    "offline_alternative_marker": "oder"
+  }
+}

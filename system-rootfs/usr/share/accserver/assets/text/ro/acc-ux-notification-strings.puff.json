@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Baterie descărcată"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Nivelul bateriilor telecomenzii este foarte redus. Înlocuiește-le cât mai curând posibil. Pentru cele mai bune rezultate, folosește baterii alcaline de înlocuire."
+        },
+        "remote_connected_title": {
+            "value": "Telecomandă conectată"
+        },
+        "remote_connected_message": {
+            "value": "Este conectată o {remote_name} la {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Telecomandă deconectată"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} este acum deconectată"
+        },
+        "firetv_remote": {
+            "value": "Telecomanda Amazon Fire TV"
+        },
+        "firetv_controller": {
+            "value": "Controler de joc Amazon Fire"
+        },
+        "headset_connected_title": {
+            "value": "Căști conectate"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} trimite în prezent conținut audio către {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Căști deconectate"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} este acum deconectat"
+        },
+        "device_connected_title": {
+            "value": "Dispozitiv conectat"
+        },
+        "device_connected_message": {
+            "value": "{device_name} este acum conectat"
+        },
+        "device_disconnected_title": {
+            "value": "Dispozitiv deconectat"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} este acum deconectat"
+        },
+        "device_connection_failed_title": {
+            "value": "Conexiune pierdută"
+        },
+        "device_connection_failed": {
+            "value": "Conexiunea la {device_name} a fost pierdută. Verifică se află în raza de acțiune și este pornit, apoi încearcă din nou."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Asocierea unei telecomenzi Bluetooth"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Pentru a utiliza butonul vocal de pe telecomandă, finalizează configurarea în setări"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Controler conectat"
+        },
+        "controller_disconnected_title": {
+            "value": "Controler deconectat"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} este acum conectat prin Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} este acum deconectat de la Bluetooth"
+        }
+    }
+}

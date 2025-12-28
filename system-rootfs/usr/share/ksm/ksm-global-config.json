@@ -1,0 +1,25 @@
+{
+    "featureFlags": {
+        "enableKva": true,
+        "enableKva_comment": "Enables KVA Category Scanning",
+        "enableUICOnDeviceEndpoint": false,
+        "enableUICOnDeviceEndpoint_comment": "Enables UIC On Device Endpoint"
+    },
+    "tuningParams ": {
+        "uccUpdateStarvationLimitInMs": 5000,
+        "uccUpdateStarvationLimitInMs_comment": "Determines starvation limit in UCC"
+    },
+    "appCustomization": [
+        {
+            "appId": "8dkqoe894",
+            "disabledCapabilities": [
+                "Capability1",
+                "Capability2"
+            ],
+            "example_comment": "This appId and list of disabled capabilities is just a demonstration."
+        }
+    ],
+    "timeouts": {
+        "lmpF3TVHeartbeatIntervalMin": 30
+    }
+}

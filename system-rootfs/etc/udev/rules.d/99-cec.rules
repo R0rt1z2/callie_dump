@@ -1,0 +1,1 @@
+KERNEL=="cec0", SECLABEL{smack}="System", OWNER="cec", GROUP="cec"

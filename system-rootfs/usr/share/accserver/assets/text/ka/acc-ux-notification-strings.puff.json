@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "ელემენტები დამჯდარია"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "პულტის ელემენტების მუხტის დონე ძალიან დაბალია. გამოცვალეთ ისინი, როგორც კი შეძლებთ. საუკეთესო შედეგის მისაღებად გამოიყენეთ სათადარიგო ტუტე ელემენტები."
+        },
+        "remote_connected_title": {
+            "value": "პულტი დაკავშირებულია"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} და თქვენი {host_name} ერთმანეთთან დაკავშირებულია."
+        },
+        "remote_disconnected_title": {
+            "value": "პულტი დაკავშირებული არ არის"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} დაკავშირებული აღარ არის"
+        },
+        "firetv_remote": {
+            "value": "Amazon Fire TV-ის დისტანციური მართვის პულტი"
+        },
+        "firetv_controller": {
+            "value": "Amazon Fire-ის სათამაშო კონტროლერი"
+        },
+        "headset_connected_title": {
+            "value": "ყურსასმენები დაკავშირებულია"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} ახლა აუდიოს შემდეგ ყუსასმენებზე აგზავნის: {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "ყურსასმენები დაკავშირებული არ არის"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} დაკავშირებული აღარ არის"
+        },
+        "device_connected_title": {
+            "value": "მოწყობილობა დაკავშირებულია"
+        },
+        "device_connected_message": {
+            "value": "{device_name} ახლა დაკავშირებულია"
+        },
+        "device_disconnected_title": {
+            "value": "მოწყობილობა დაკავშირებული არ არის"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} დაკავშირებული აღარ არის"
+        },
+        "device_connection_failed_title": {
+            "value": "კავშირი გაწყდა"
+        },
+        "device_connection_failed": {
+            "value": "მოწყობილობასთან ({device_name}) კავშირი გაწყდა. დარწმუნდით, რომ იგი დიაპაზონის ფარგლებშია და ჩართულია, შემდეგ სცადეთ ხელახლა."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "პულტის დაწყვილება Bluetooth-ით"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "პულტზე მიკროფონის ღილაკის გამოსაყენებლად დაასრულეთ კონფიგურირება პარამეტრებში."
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "კონტროლერი დაკავშირებულია"
+        },
+        "controller_disconnected_title": {
+            "value": "კონტროლერი დაკავშირებული არ არის"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} ახლა დაკავშირებულია Bluetooth-ით"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} Bluetooth-თან დაკავშირებული აღარ არის"
+        }
+    }
+}

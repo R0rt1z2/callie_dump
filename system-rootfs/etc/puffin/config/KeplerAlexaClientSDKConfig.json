@@ -1,0 +1,357 @@
+{
+    "alertsCapabilityAgent": {
+        "databaseFilePath": "/var/lib/data/puffin/data/resources/alerts.db",
+        "stopReminderOnAudioRenderingComplete": false
+    },
+    "acsdkSecurity": {
+        "shareableCapabilities": [
+            {
+                "capability": {
+                    "namespace": "AmznAppStore"
+                },
+                "applications": [
+                    "com.amazon.appstorevegatv"
+                ]
+            }
+        ]
+    },
+    "bluetooth": {
+        "databaseFilePath": "/var/lib/data/puffin/data/resources/bluetoothDatabase.db",
+        "adapterPrefix": "Fire TV"
+    },
+    "certifiedSender": {
+        "databaseFilePath": "/var/lib/data/puffin/data/resources/certifiedSender.db"
+    },
+    "capabilitiesDelegate": {
+        "databaseFilePath": "/var/lib/data/puffin/data/resources/capabilitiesDelegate.db"
+    },
+    "deviceSettings": {
+        "databaseFilePath": "/var/lib/data/puffin/data/resources/deviceSettingsDatabase.db",
+        "defaultWakeWordConfirmation": "TONE",
+        "defaultSpeechConfirmation": "TONE"
+    },
+    "miscDatabase": {
+        "databaseFilePath": "/var/lib/data/puffin/data/resources/miscDatabase.db"
+    },
+    "mrm": {
+        "writableSettingsDirectory": "/var/lib/data/puffinmrmd/data/",
+        "drmStorageDirectory": "/var/lib/data/puffinmrmd/data/drm"
+    },
+    "notifications": {
+        "databaseFilePath": "/var/lib/data/puffin/data/resources/notifications.db"
+    },
+    "userPerceivedFatalsCapabilityAgent" : {
+        "databaseFilePath": "/var/lib/data/puffin/data/resources/user_perceived_fatals.db"
+    },
+    "discovery": {
+        "databaseFilePath": "/var/lib/data/puffin/data/resources/discovery.db"
+    },
+    "context": {
+        "databaseFilePath": "/var/lib/data/puffin/data/resources/context.db"
+    },
+    "puffinApp": {
+        "displayCardsSupported": false
+    },
+    "legacyFlags": {
+        "AXON_SUPPORT": true,
+        "SUPPORTS_TTS_SPEECHMARKS": true,
+        "SUPPORTS_CALIBRATION_FREE_SPEAKER_PAIRING": true,
+        "SUPPORTS_DIRECTIVE_STREAMING_ON_EVENT_CHANNEL": true,
+        "SUPPORTS_PFM_CHANGED": true,
+        "SUPPORTS_DATAMART_NAMESPACE": "A2E0SNTXJVT7WK"
+    },
+    "locales": {
+        "localesWWTranscriptionBasePath": "/usr/share/PuffinApp/"
+    },
+    "applicationMappings": {
+        "amzn1.alexa-ask-target.shortcut.33122": "orpheus://com.amazon.smplighthouse.launcher.main",
+        "amzn1.alexa-ask-target.shortcut.07395": "os://home?nav=l_settings",
+        "amzn1.alexa-ask-target.app.72095": "orpheus://com.amazon.coldbrew.main",
+        "B07VCB6CRK": "orpheus://com.amazon.coldbrew.main",
+        "amzn1.alexa-ask-target.app.83709": "orpheus://com.amazon.cloud9.main",
+        "amzn1.alexa-ask-target.app.12345": "orpheus://com.amazon.kepler.react.appdemos.video",
+        "amzn1.alexa-ask-target.app.70045": "orpheus://com.amazon.youtube.main"
+    },
+    "catalogConfiguration": {
+        "catalogs": [
+            {
+                "sourceId": "APP_STORE_PROMOTION_EVENT_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "APP_STORE_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "CSAPP_HELP_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "EQUIPMENT_CONTROL_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "INPUT_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "LIVE_TV_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "MUSIC_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "NEWS_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "NOTIFICATION_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "PARENTAL_CONTROL_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "PHOTOS_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "SYSTEM_APPSTORE_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "SYSTEM_FIND_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "SYSTEM_GAME_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "SYSTEM_HOME_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "SYSTEM_MEDIA_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "SYSTEM_SETTING_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "SYSTEM_TEXT_SEARCH_VERSION_1",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            },
+            {
+                "sourceId": "AMAZON_APP_STORE",
+                "launchPayloadTypes": [ "URI_CUSTOM_SCHEME" ]
+            }
+        ]
+    },
+    "softwareUpdate": {
+        "databaseFilePath": "/var/lib/data/puffin/data/resources/software_update_history.db"
+    },
+    "externalMediaPlayer": {
+        "agentString": "FTVV8G4X2YL",
+        "players": {
+            "Spotify:ESDK": {
+                "displayName": "Fire TV Stick 4K Select",
+                "modelName": "Fire_TV_Stick_4K_Select",
+                "productId": 121
+            }
+        }
+    },
+    "presentationOrchestratorState": {
+        "windowInstances": [
+            {
+                "id": "FireTvAriaFullScreen_0",
+                "templateId": "FireTvAriaFullScreen",
+                "sizeConfigurationId": "FireTvAriaFullScreenSize",
+                "interactionMode": "TvModeWithVideoWithDialog",
+                "supportedInterfaces": ["Alexa.Presentation.APL"],
+                "zOrderIndex": 0
+            },
+            {
+                "id": "FireTvAriaPartialScreen_0",
+                "templateId": "FireTvAriaPartialScreen",
+                "sizeConfigurationId": "FireTvAriaPartialScreenSize",
+                "interactionMode": "TvModeWithoutVideoWithDialog",
+                "supportedInterfaces": ["Alexa.Presentation.APL"],
+                "displayType": "PARTIAL",
+                "position": "BOTTOM",
+                "zOrderIndex": 1
+            }
+        ],
+        "defaultWindowId": "FireTvAriaFullScreen_0"
+    },
+    "settingsConfiguration": {
+        "settingsContext": [
+            {
+                "settingsName": "TimeFormat",
+                "DCSGroup": "configuration",
+                "DCSKey": "hour-clock-system",
+                "initMode": "DCS",
+                "listenMode": ["DCS"]
+            },
+            {
+                "settingsName": "DoNotDisturb",
+                "DCSGroup": "preference",
+                "DCSKey": "do-not-disturb",
+                "initMode": "DCS",
+                "listenMode": ["DCS"]
+            },
+            {
+                "settingsName": "TimeZone",
+                "DCSGroup": "configuration",
+                "DCSKey": "time-zone",
+                "initMode": "DCS",
+                "listenMode": ["SM","DCS"]
+            },
+            {
+                "settingsName": "Locale",
+                "DCSGroup": "puffin-app",
+                "DCSKey": "locales",
+                "initMode": "",
+                "listenMode": ["SM","DCS"]
+            }
+        ]
+    },
+    "visualCharacteristics": [
+        {
+            "type": "AlexaInterface",
+            "interface": "Alexa.InteractionMode",
+            "version": "1.1",
+            "configurations": {
+                "interactionModes": [
+                    {
+                        "id": "TvModeWithoutVideoWithDialog",
+                        "uiMode": "TV",
+                        "interactionDistance": {
+                            "unit": "CENTIMETERS",
+                            "value": 300
+                        },
+                        "touch": "UNSUPPORTED",
+                        "keyboard": "UNSUPPORTED",
+                        "video": "UNSUPPORTED",
+                        "dialog": "SUPPORTED"
+                    },
+                    {
+                        "id": "TvModeWithVideoWithDialog",
+                        "uiMode": "TV",
+                        "interactionDistance": {
+                            "unit": "CENTIMETERS",
+                            "value": 300
+                        },
+                        "touch": "UNSUPPORTED",
+                        "keyboard": "SUPPORTED",
+                        "video": "SUPPORTED",
+                        "dialog": "SUPPORTED"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "AlexaInterface",
+            "interface": "Alexa.Display.Window",
+            "version": "1.0",
+            "configurations": {
+                "templates": [
+                    {
+                        "id": "FireTvAriaFullScreen",
+                        "type": "STANDARD",
+                        "configuration": {
+                            "sizes": [
+                                {
+                                    "type": "DISCRETE",
+                                    "id": "FireTvAriaFullScreenSize",
+                                    "value": {
+                                        "unit": "PIXEL",
+                                        "value": {
+                                            "width": 1920,
+                                            "height": 1080
+                                        }
+                                    }
+                                }
+                            ],
+                            "interactionModes": [
+                                "TvModeWithVideoWithDialog"
+                            ]
+                        }
+                    },
+                    {
+                        "id": "FireTvAriaPartialScreen",
+                        "type": "OVERLAY",
+                        "configuration": {
+                            "sizes": [
+                                {
+                                    "type": "DISCRETE",
+                                    "id": "FireTvAriaPartialScreenSize",
+                                    "value": {
+                                        "unit": "PIXEL",
+                                        "value": {
+                                            "width": 1920,
+                                            "height": 400
+                                        }
+                                    }
+                                }
+                            ],
+                            "interactionModes": [
+                                "TvModeWithoutVideoWithDialog"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "type": "AlexaInterface",
+            "interface": "Alexa.Display",
+            "version": "1.0",
+            "configurations": {
+                "display": {
+                    "type": "PIXEL",
+                    "touch": [
+                        "UNSUPPORTED"
+                    ],
+                    "shape": "RECTANGLE",
+                    "dimensions": {
+                        "resolution": {
+                            "unit": "PIXEL",
+                            "value": {
+                                "width": 1920,
+                                "height": 1080
+                            }
+                        },
+                        "physicalSize": {
+                            "unit": "INCHES",
+                            "value": {
+                                "width": 48,
+                                "height": 27
+                            }
+                        },
+                        "pixelDensity": {
+                            "unit": "DPI",
+                            "value": 320
+                        },
+                        "densityIndependentResolution": {
+                            "unit": "DP",
+                            "value": {
+                                "width": 960,
+                                "height": 540
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "alexaPersonalityCA": {
+        "AssetsConfig": "/etc/puffin/config/assets-info.json",
+        "exclude_personalities": []
+    }
+}
+

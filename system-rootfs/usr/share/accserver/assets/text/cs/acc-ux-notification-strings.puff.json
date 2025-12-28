@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Slabá baterie"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Baterie v dálkovém ovládání jsou téměř vybité. Neprodleně je vyměňte. Nejlepších výsledků dosáhnete při použití alkalických náhradních baterií."
+        },
+        "remote_connected_title": {
+            "value": "Dálkové ovládání připojeno"
+        },
+        "remote_connected_message": {
+            "value": "Dálkové ovládání {remote_name} je připojeno k zařízení {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Dálkové ovládání odpojeno"
+        },
+        "remote_disconnected_message": {
+            "value": "Dálkové ovládání {remote_name} je nyní odpojeno"
+        },
+        "firetv_remote": {
+            "value": "Dálkové ovládání Amazon Fire TV"
+        },
+        "firetv_controller": {
+            "value": "Herní ovladač Amazon Fire"
+        },
+        "headset_connected_title": {
+            "value": "Náhlavní souprava připojena"
+        },
+        "headset_connected_message": {
+            "value": "Zařízení {host_name} nyní odesílá zvuk do náhlavní soupravy {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Náhlavní souprava odpojena"
+        },
+        "headset_disconnected_message": {
+            "value": "Náhlavní souprava {headset_name} je nyní odpojena"
+        },
+        "device_connected_title": {
+            "value": "Zařízení připojeno"
+        },
+        "device_connected_message": {
+            "value": "Zařízení {device_name} je nyní připojeno"
+        },
+        "device_disconnected_title": {
+            "value": "Zařízení odpojeno"
+        },
+        "device_disconnected_message": {
+            "value": "Zařízení {device_name} je nyní odpojeno"
+        },
+        "device_connection_failed_title": {
+            "value": "Připojení přerušeno"
+        },
+        "device_connection_failed": {
+            "value": "Připojení k zařízení {device_name} bylo přerušeno. Zkontrolujte, zda je zařízení v dosahu a je zapnuté, a zkuste to znovu."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Spárování dálkového ovládání Bluetooth"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Chcete-li použít hlasové tlačítko na dálkovém ovládání, dokončete proces nastavení v části Nastavení"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Ovladač byl připojen"
+        },
+        "controller_disconnected_title": {
+            "value": "Ovladač byl odpojen"
+        },
+        "controller_connected_message": {
+            "value": "Ovladač {controller_name} je nyní připojen přes Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "Ovladač {controller_name} je nyní odpojen od Bluetooth"
+        }
+    }
+}

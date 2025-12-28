@@ -1,0 +1,47 @@
+#!/bin/sh
+# utility to toggle between vdad and adbd service
+set -e
+
+if [ ! -d "/var" ] || [ !  -w "/var" ]; then
+    echo "/var does not exist or is not writable"
+    exit 1
+fi
+
+TOGGLE_VDA_DIR="/var/toggle-vda"
+TOGGLE_VDA_FILE="$TOGGLE_VDA_DIR/enable-adb"
+ADBD_FILE="/usr/bin/adbd"
+
+if [ "$1" = "disable" ]; then
+    if [ ! -f "$ADBD_FILE" ]; then
+        echo "$ADBD_FILE not found, cannot disable vdad"
+        exit 1
+    fi
+
+    if [ ! -d "$TOGGLE_VDA_DIR" ]; then
+        echo "creating $TOGGLE_VDA_DIR directory"
+        mkdir -p "$TOGGLE_VDA_DIR"
+    fi
+
+    echo "VDA disabled" > "$TOGGLE_VDA_FILE"
+    if [ -f "$TOGGLE_VDA_FILE" ]; then
+        echo "vdad disabled"
+    else
+        echo "vdad disable failed"
+	exit 1
+    fi
+elif [ "$1" = "enable" ]; then
+    rm -f "$TOGGLE_VDA_FILE"
+    if [ ! -f "$TOGGLE_VDA_FILE" ]; then
+        echo "vdad enabled"
+    else
+        echo "$TOGGLE_VDA_FILE still exists"
+        echo "vdad enable failed"
+        exit 1
+    fi
+else
+    echo "Invalid argument"
+    echo "Usage: toggle-vda  enable/disable"
+    exit 1
+fi
+
+echo "Reboot for change to take effect" 

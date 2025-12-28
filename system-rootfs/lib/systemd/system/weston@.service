@@ -1,0 +1,38 @@
+[Unit]
+Description=Weston Wayland Compositor
+RequiresMountsFor=/run
+Conflicts=plymouth-quit.service
+After=systemd-user-sessions.service plymouth-quit-wait.service systemd-tmpfiles-setup.service dev-dri-card0.device dev-tty0.device
+Requires=systemd-tmpfiles-setup.service dev-dri-card0.device dev-tty0.device
+OnFailure=failure-manager@%N.service
+
+[Service]
+User=graphic
+Group=graphic
+PAMName=login
+EnvironmentFile=-/etc/default/weston
+StandardError=journal
+PermissionsStartOnly=true
+IgnoreSIGPIPE=no
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+Restart=always
+RestartSec=200ms
+Type=simple
+RuntimeDirectory=user/graphic
+StateDirectory=weston
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# weston-launch uses setuid/setguid
+CapabilityBoundingSet=CAP_SETGID
+CapabilityBoundingSet=CAP_SETUID
+SupplementaryGroups=tty input weston-launch video drm render dialout system display aipc disk
+SmackProcessLabel=System::Open
+CPUSchedulingPolicy=fifo
+CPUSchedulingPriority=20
+
+ExecStart=/usr/bin/weston-start -v -e -- $OPTARGS
+
+[Install]
+WantedBy=multi-user.target

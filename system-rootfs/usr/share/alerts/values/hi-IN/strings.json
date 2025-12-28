@@ -1,0 +1,58 @@
+{
+    "Alexa": "Alexa",
+    "Amazon": "Amazon",
+    "Computer": "कंप्यूटर",
+    "Echo": "Echo",
+    "Ziggy": "Ziggy",
+    "HINT_OPTIONS_TIMER_TRIGGERED": {
+        "TIMER_TRIGGERED_1": "ये कहें, \"{wakeword}, मेरे टाइमर में 5 मिनट जोड़ो\"",
+        "TIMER_TRIGGERED_2": "ये कहें, \"{wakeword}, रुको\""
+    },
+    "HINT_OPTIONS_ALARM_TRIGGERED": {
+        "ALARM_TRIGGERED_1": "ये कहें, \"{wakeword}, रुको\""
+    },
+    "HINT_OPTIONS_REMINDER_TRIGGERED": {
+        "REMINDER_TRIGGERED_1": "ये कहें, \"{wakeword}, 30 मिनट में मुझे दोबारा याद दिलाना\"",
+        "REMINDER_TRIGGERED_2": "ये कहें, \"{wakeword}, रुको\"",
+        "REMINDER_TRIGGERED_3": "ये कहें, \"{wakeword}, आधे घंटे के लिए स्नूज़ करो\""
+    },
+    "HINT_OPTIONS_REMINDER_FOLLOW_UP": {
+        "REMINDER_FOLLOW_UP_1": "ये कहें, \"{wakeword}, अब मुझे इस रिमाइंडर की ज़रूरत नहीं है\""
+    },
+    "HINT_DEFAULT": "ये कहें, \"{wakeword}, रुको\"",
+    "afternoon": "गुड आफ़्टरनून!",
+    "alarm_ringing_text": "{time} बज गए",
+    "am": "AM",
+    "dismiss": "खारिज करें",
+    "stop": "रोकें",
+    "snooze": "स्नूज़ करें",
+    "evening": "गुड ईवनिंग!",
+    "morning": "गुड मॉर्निंग!",
+    "named_timer_ringing_text": "आपका {timerName} टाइमर पूरा हो गया है",
+    "pm": "PM",
+    "regular_timer_ringing_text": "आपका टाइमर पूरा हो गया है",
+    "reminder_ringing_time": "{time} पर",
+    "reminder_ringing_title": "रिमाइंडर",
+    "snooze_alarm_text": "अलार्म को इस समय तक के लिए<br>स्नूज़ किया गया: ",
+    "alarm_list_title": "अलार्म",
+    "alarm_list_no_alarm": "कोई भी अलार्म सेट नहीं है",
+    "alarm_next_day_of_week": "अगला अलार्म, {dayOfWeek}",
+    "alarm_details_list_string": "अलार्म दिखाएं",
+    "tap_to_cancel_string": "इस अलार्म को कैंसल करने के लिए टैप करें",
+    "tap_to_view_all_alarms_string":"सभी अलार्म की लिस्ट देखने के लिए टैप करें",
+    "cancel_alarm_string": "अलार्म कैंसल करें",
+    "cancel_string": "कैंसल करें",
+    "alarm_canceled_text": "अलार्म कैंसल कर दिया गया",
+    "timer_list_title": "टाइमर",
+    "timer_list_no_timer": "कोई टाइमर सेट नहीं है.",
+    "timer_hour_label": "घंटा",
+    "timer_minute_label": "मिनट",
+    "timer_second_label": "सेकेंड",
+    "Monday": "सोमवार",
+    "Tuesday": "मंगलवार",
+    "Wednesday": "बुधवार",
+    "Thursday": "गुरुवार",
+    "Friday": "शुक्रवार",
+    "Saturday": "शनिवार",
+    "Sunday": "रविवार"
+}

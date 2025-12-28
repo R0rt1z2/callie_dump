@@ -1,0 +1,13 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 35,
+    "gender": "Female",
+    "language_codes": [
+        "ja-JP"
+    ],
+    "language_model_name": "japanese",
+    "name": "ja_jp_tomoko",
+    "visible_name": "Tomoko",
+    "ntts_pitch_dsp_min_f0": 150
+}

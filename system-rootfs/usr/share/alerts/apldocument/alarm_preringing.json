@@ -1,0 +1,114 @@
+{
+    "type": "APL",
+    "version": "1.7",
+    "settings": {
+        "supportsResizing": true
+    },
+    "theme": "dark",
+    "import": [],
+    "resources": [],
+    "styles": {},
+    "extensions": [
+        {
+            "name": "Alert",
+            "uri": "aplext:alert:10"
+        }
+    ],
+    "onMount": [],
+    "graphics": {
+        "backgroundVector": {
+            "type": "AVG",
+            "version": "1.2",
+            "height": 100,
+            "width": 100,
+            "scaleTypeWidth": "fill",
+            "scaleTypeHeight": "fill",
+            "resources": {
+                "gradients": {
+                    "yellowGradient": {
+                        "inputRange": [0.1,0.366,0.633,0.9],
+                        "colorRange": [
+                            "#4B374B",
+                            "#7A5653",
+                            "#9B7255",
+                            "#CC9548"
+                        ],
+                        "type": "linear",
+                        "x1": 0,
+                        "x2": 1,
+                        "y1": 0,
+                        "y2": 1
+                    }
+                }
+            },
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+                    "fill": "@yellowGradient",
+                    "fillTransform": "fill",
+                    "fillOpacity": "1"
+                }
+            ]
+        }
+    },
+    "commands": {},
+    "layouts": {},
+    "mainTemplate": {
+        "parameters": [
+            "payload"
+        ],
+        "items": [
+            {
+                "type": "TouchWrapper",
+                "item": {
+                    "type": "Container",
+                    "width": "100%",
+                    "height": "100%",
+                    "opacity": 1,
+                    "item": [
+                        {
+                            "type": "VectorGraphic",
+                            "source": "backgroundVector",
+                            "width": "100%",
+                            "height": "100%",
+                            "scale": "best-fill"
+                        },
+                        {
+                            "type": "Text",
+                            "bind": [
+                                {
+                                    "name": "h",
+                                    "value": "${Time.hours(localTime)}"
+                                }
+                            ],
+                            "text": "<b>${Time.format('h:mm', localTime)}<b>",
+                            "width": "100%",
+                            "height": "100%",
+                            "position": "absolute",
+                            "textAlignVertical": "center",
+                            "textAlign": "center",
+                            "fontSize": "30vw"
+                        }
+                    ],
+                    "onMount": [
+                        {
+                            "type": "AnimateItem",
+                            "duration": "${payload.sunriseData.fadeInDuration}",
+                            "value": {
+                                "property": "opacity",
+                                "from": 0,
+                                "to": 1
+                            }
+                        }
+                    ]
+                },
+                "onPress": [
+                    {
+                        "type": "Finish"
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 35,
+    "gender": "Female",
+    "language_codes": [
+        "en-IE"
+    ],
+    "language_model_name": "english",
+    "name": "en_ie_niamh",
+    "visible_name": "Niamh",
+    "ntts_pitch_dsp_min_f0": 150
+}

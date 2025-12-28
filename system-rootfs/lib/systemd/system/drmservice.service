@@ -1,0 +1,48 @@
+[Unit]
+Description=Digital Rights Mgmt Service
+Wants=dbus.socket pkgmgr.service service-registrar.service
+After=sound.target dbus.socket pkgmgr.service service-registrar.service
+DefaultDependencies=no
+Conflicts=shutdown.target
+PartOf=service-registrar.service
+
+[Service]
+Type=simple
+User=drm
+Group=drm
+ExecStart=/usr/bin/drmserver
+Restart=on-failure
+SmackProcessLabel=System
+SupplementaryGroups=aipc net system tee graphic
+ReadWritePaths=/var/lib/data/ace/aipc/
+ReadWritePaths=/var/lib/data/drmserver/
+StandardOutput=journal+console
+StandardError=journal+console
+
+AmbientCapabilities=CAP_IPC_LOCK
+CapabilityBoundingSet=CAP_IPC_LOCK
+
+### Fortifying the service ###
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+NoNewPrivileges=true
+PrivateTmp=true
+# ProtectClock=true
+ProtectKernelLogs=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+SystemCallErrorNumber=EPERM
+RestrictNamespaces=true
+ProtectControlGroups=true
+
+# Enable watchdog
+WatchdogSec=30
+
+[Install]
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.drm.crypto
+OffersService=com.amazon.drm.key

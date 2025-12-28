@@ -1,0 +1,5 @@
+/usr/bin/uptime
+/bin/busybox 50
+/usr/bin/uptime.coreutils 10
+/bin/toybox 60
+/usr/bin/uptime.procps 200

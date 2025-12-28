@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Mababang Baterya"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Napakababa ng mga baterya ng iyong remote. Mangyaring palitan ang mga ito sa lalong madaling panahon. Para sa pinakamahusay na mga resulta, gumamit ng mga bateryang pamalit na alkaline."
+        },
+        "remote_connected_title": {
+            "value": "Nakakonekta ang Remote"
+        },
+        "remote_connected_message": {
+            "value": "Nakakonekta ang {remote_name} sa iyong {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Nadiskonekta ang Remote"
+        },
+        "remote_disconnected_message": {
+            "value": "Nakadiskonekta na ngayon ang {remote_name}"
+        },
+        "firetv_remote": {
+            "value": "Amazon Fire TV Remote"
+        },
+        "firetv_controller": {
+            "value": "Amazon Fire Game Controller"
+        },
+        "headset_connected_title": {
+            "value": "Nakakonekta ang Headset"
+        },
+        "headset_connected_message": {
+            "value": "Nagpapadala na ngayon ang {host_name} ng audio sa iyong {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Nadiskonekta ang Headset"
+        },
+        "headset_disconnected_message": {
+            "value": "Nakadiskonekta na ngayon ang {headset_name}"
+        },
+        "device_connected_title": {
+            "value": "Nakakonekta ang Device"
+        },
+        "device_connected_message": {
+            "value": "Nakakonekta na ngayon ang {device_name}"
+        },
+        "device_disconnected_title": {
+            "value": "Nadiskonekta ang Device"
+        },
+        "device_disconnected_message": {
+            "value": "Nakadiskonekta na ngayon ang {device_name}"
+        },
+        "device_connection_failed_title": {
+            "value": "Nawala ang Koneksyon"
+        },
+        "device_connection_failed": {
+            "value": "Nawala ang koneksyon sa {device_name}. Pakitiyak na nasa saklaw ito at naka-on, pagkatapos ay subukan ulit."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Ipares ang Remote Bluetooth"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Para magamit ang voice button sa iyong remote, kumpletuhin ang pag-setup sa mga setting"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Nakakonekta ang Controller"
+        },
+        "controller_disconnected_title": {
+            "value": "Nadiskonekta ang Controller"
+        },
+        "controller_connected_message": {
+            "value": "Nakakonekta na ngayon ang {controller_name} sa Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "Nadiskonekta na ngayon ang {controller_name} sa Bluetooth"
+        }
+    }
+}

@@ -1,0 +1,37 @@
+[Unit]
+Description=Launch MediaBufferService service for MediaTransform
+Conflicts=shutdown.target
+After=device-config-manager.service service-registrar.service
+Wants=device-config-manager.service service-registrar.service
+PartOf=service-registrar.service
+
+[Service]
+Type=simple
+User=media
+Group=media
+SupplementaryGroups=graphic aipc
+SmackProcessLabel=System
+Restart=always
+ExecStart=/usr/bin/MediaBufferServer
+CPUSchedulingPolicy=fifo
+
+CapabilityBoundingSet=none
+PrivateNetwork=true
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+LockPersonality=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target
+
+[X-Kepler]
+OffersService=com.amazon.mediabuffer.service

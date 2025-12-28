@@ -1,0 +1,32 @@
+{
+  "note": "pt-BR resources for CSApp. Automatically generated, do not modify.",
+  "resources": {
+    "landing_wifi_tv_step1": "Reinicie o dispositivo Fire TV: desconecte o adaptador de tomada, aguarde um minuto e ligue-o novamente.",
+    "landing_wifi_tv_step2": "Verifique o status da rede no dispositivo Fire TV:",
+    "landing_wifi_tv_step2a": "Acesse as Configura\u00e7\u00f5es.",
+    "landing_wifi_tv_step2b": "Selecione Rede.",
+    "landing_wifi_tv_step2c": "Encontre o nome da sua rede.",
+    "landing_wifi_tv_step2d": "Pressione Reproduzir/pausar no controle remoto para ver o status da rede e siga os passos recomendados.",
+    "landing_wifi_tv_step3": "Se voc\u00ea n\u00e3o conseguiu se conectar ou n\u00e3o vir o nome da sua rede, role para baixo at\u00e9 Wi-Fi. Em seguida, desligue e ligue o Wi-Fi.",
+    "landing_wifi_tv_step4": "Esque\u00e7a sua rede Wi-Fi e tente se conectar novamente. Para esquecer sua rede:",
+    "landing_wifi_tv_step4a": "Acesse Configura\u00e7\u00f5es no dispositivo Fire TV.",
+    "landing_wifi_tv_step4b": "Selecione Rede.",
+    "landing_wifi_tv_step4c": "Pressione o bot\u00e3o Menu e, depois, Selecionar no controle remoto para esquecer a rede.",
+    "landing_wifi_tv_step4d": "Esque\u00e7a sua rede Wi-Fi e tente se conectar novamente. Para esquecer sua rede:",
+    "landing_wifi_tv_step5": "Reinicie o modem e o roteador. Se poss\u00edvel, mova o roteador e o dispositivo Fire TV para mais perto um do outro. Reinicie os dispositivos da rede dom\u00e9stica:",
+    "landing_wifi_tv_step5a": "Desconecte o modem e o roteador e aguarde um minuto.",
+    "landing_wifi_tv_step5b": "Conecte o modem primeiro e aguarde as luzes se acenderem e ele se conectar \u00e0 Internet (em torno de um minuto).",
+    "landing_wifi_tv_step5c": "Conecte o roteador e aguarde as luzes se acenderem e ele se conectar \u00e0 internet (em torno de um minuto).",
+    "landing_wifi_tv_step6": "Redefina o dispositivo Fire TV para as configura\u00e7\u00f5es de f\u00e1brica.",
+    "landing_wifi_tv_steps": "Tente seguir estes passos de solu\u00e7\u00e3o de problemas se n\u00e3o conseguir conectar-se a uma rede Wi-Fi, se os v\u00eddeos estiverem travando ou se vir a mensagem \u201cA tela inicial est\u00e1 indispon\u00edvel no momento\u201d. Tente conectar-se \u00e0 rede Wi-Fi entre cada etapa:",
+    "no_network_header": "N\u00e3o \u00e9 poss\u00edvel conectar o dispositivo Fire TV \u00e0 rede Wi-Fi",
+    "get_more_help_header": "Obtenha mais ajuda",
+    "ask_community_title": "Perguntar \u00e0 comunidade",
+    "cantilever_help_article_view_on_phone": "Ver o artigo no meu telefone",
+    "full_help_content": "Para escanear esse c\u00f3digo QR, aponte o aplicativo de leitor de c\u00f3digo QR ou a c\u00e2mera do seu dispositivo m\u00f3vel para o c\u00f3digo QR. Voc\u00ea ser\u00e1 direcionado para o suporte a servi\u00e7os digitais e dispositivos.\u003cbr\u003e\u003cbr\u003eSe o c\u00f3digo QR n\u00e3o funcionar, voc\u00ea pode inserir o URL em um navegador.",
+    "ask_community_content": "Quer pesquisar respostas e conselhos de outros clientes da Fire\u0020TV?\u003cbr\u003e\u003cbr\u003eVisite os f\u00f3runs da Amazon ou digitalize o c\u00f3digo QR usando a c\u00e2mera do dispositivo m\u00f3vel ou o app leitor de c\u00f3digo QR.\u003cbr\u003e\u003cbr\u003eSe o c\u00f3digo QR n\u00e3o estiver funcionando, voc\u00ea poder\u00e1 inserir o URL em um navegador.",
+    "qr_code_description": "QR\u0020Code",
+    "cantilever_help_qr_code_modal_close": "Fechar",
+    "offline_alternative_marker": "ou"
+  }
+}

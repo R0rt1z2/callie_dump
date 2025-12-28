@@ -1,0 +1,996 @@
+{
+    "type": "APL",
+    "version": "2023.3",
+    "extensions": [
+        {
+            "name": "Alert",
+            "uri": "aplext:alert:10"
+        }
+    ],
+    "settings": {
+        "supportsResizing": true
+    },
+    "onConfigChange": [
+        {
+          "when": "${environment.colorTheme != event.colorTheme}",
+          "type": "Reinflate"
+        }
+    ],
+    "description": "Newton's Cradle and Countdown animation played 10s before idle timer ring",
+    "import": [
+        {
+            "name": "alexa-layouts",
+            "source": "file:///usr/share/alerts/apldocument/packages/alexa-layouts.json",
+            "version": "1.8.0-eifjcbfcricnvrkrhlgjgenukunicfjckifgllhclecv"
+        },
+        {
+            "when": "${viewport.width > viewport.height && viewport.width >= 0 && viewport.width < 600 && viewport.height >= 0 && viewport.height < 600 && viewport.mode == 'hub'}",
+            "name": "alexa-color-theme-style",
+            "version": "1.0.0",
+            "source": "file://usr/share/apl-runtime/assets/color-theme/color-theme-1.0.0.json"
+        }
+    ],
+    "resources": [
+      {
+        "dimensions": {
+          "circularBarStroke": 8,
+          "countdownContainerSize": "208dp",
+          "circularCountdownWidth": "208dp",
+          "circularCountdownHeight": "208dp",
+          "circularCountdownTop": "2dp",
+          "circularCountdownLeft": "56dp",
+          "countdownTextHeight": "128dp",
+          "countdownTextTop": "36dp",
+          "countdownTextBottom": "73dp",
+          "bottomGradientHeight": "32",
+          "cancelButtonPaddingLeft": "244dp",
+          "cancelButtonPaddingTop": "152dp"
+        },
+        "numbers": {
+          "circleRadius": 100
+        },
+        "string": {
+          "cancelIconVector": "M19.071 17.657L13.414 12L19.071 6.34301C19.461 5.95301 19.461 5.31901 19.071 4.92901C18.681 4.53901 18.047 4.53901 17.657 4.92901L12 10.586L6.34301 4.92901C5.95301 4.53901 5.31901 4.53901 4.92901 4.92901C4.53901 5.31901 4.53901 5.95301 4.92901 6.34301L10.586 12L4.92901 17.657C4.53801 18.048 4.53901 18.681 4.92901 19.071C5.31901 19.461 5.95201 19.462 6.34301 19.071L12 13.414L17.657 19.071C18.047 19.461 18.681 19.461 19.071 19.071C19.461 18.681 19.462 18.047 19.071 17.657Z M0 0h0.0001v0.0001H0z"
+        },
+        "booleans": {
+          "isFullScreen": "${(@viewportOrientation != @viewportOrientationPortrait || 100vw >= 480) && @viewportProfile != @hubLandscapeXSmall}",
+          "isPartialScreen": "${@viewportOrientation == @viewportOrientationPortrait && 100vw < 480 && @viewportProfile != @hubLandscapeXSmall}",
+          "isHubLandscapeXSmall": "${@viewportProfile == @hubLandscapeXSmall}"
+        }
+      }
+    ],
+    "styles": {
+        "countdownText": {
+          "values": [
+            {
+              "fontSize": "106dp",
+              "color": "#FFFFFF",
+              "fontWeight": "400",
+              "fontFamily": "amazon-ember"
+            }
+          ]
+        }
+    },
+    "graphics": {
+        "backgroundVector": {
+            "type": "AVG",
+            "version": "1.2",
+            "height": 100,
+            "width": 100,
+            "scaleTypeWidth": "stretch",
+            "scaleTypeHeight": "stretch",
+            "resources": {
+                "gradients": {
+                    "greenGradient": {
+                        "inputRange": [
+                            0,
+                            1
+                        ],
+                        "colorRange": [
+                            "#458682",
+                            "#214159"
+                        ],
+                        "type": "radial",
+                        "units": "boundingBox",
+                        "centerX": 1.2,
+                        "centerY": 1.7,
+                        "radius": 2
+                    }
+                }
+            },
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+                    "fill": "@greenGradient",
+                    "fillTransform": "scale(0.5)",
+                    "fillOpacity": "${elapsedTime/600}"
+                }
+            ]
+        },
+        "ft_backgroundVector": {
+            "type": "AVG",
+            "version": "1.2",
+            "height": 100,
+            "width": 100,
+            "scaleTypeWidth": "stretch",
+            "scaleTypeHeight": "stretch",
+            "resources": {
+                "gradients": {
+                    "grayGradient": {
+                        "inputRange": [
+                            0,
+                            1
+                        ],
+                        "colorRange": [
+                            "#34b9e0",
+                            "#0467b8"
+                        ],
+                        "type": "radial",
+                        "units": "boundingBox",
+                        "centerX": 1,
+                        "centerY": 0,
+                        "radius": 2
+                    }
+                }
+            },
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+                    "fill": "@grayGradient",
+                    "fillTransform": "scale(0.5)",
+                    "fillOpacity": "${elapsedTime/600}"
+                }
+            ]
+        },
+        "black_backgroundVector": {
+            "type": "AVG",
+            "version": "1.2",
+            "height": 100,
+            "width": 100,
+            "scaleTypeWidth": "stretch",
+            "scaleTypeHeight": "stretch",
+            "resources": {
+              "gradients": {
+                "blackGradient": {
+                  "inputRange": [
+                    0,
+                    1
+                  ],
+                  "colorRange": [
+                    "#000000",
+                    "#000000"
+                  ],
+                  "type": "radial",
+                  "units": "boundingBox"
+                }
+              }
+            },
+            "items": [
+              {
+                "type": "path",
+                "pathData": "M0,0 L${width},0 L${width},${height} L0,${height}",
+                "fill": "@blackGradient"
+              }
+            ]
+        },
+        "bottom_gradient": {
+            "type": "AVG",
+            "version": "1.2",
+            "width": "${viewport.width}",
+            "height": "@bottomGradientHeight",
+            "items": [
+                {
+                    "type": "path",
+                    "pathData": "M0 0h${width}v${height}H0z",
+                    "fill": {
+                        "type": "linear",
+                        "colorRange": [
+                            "rgba(0,0,0,0)",
+                            "rgba(0,0,0,1)"
+                        ],
+                        "x1": 160,
+                        "x2": 160,
+                        "y1": 0,
+                        "y2": 31,
+                        "inputRange": [
+                            0,
+                            1
+                        ],
+                        "units": "userSpace"
+                    }
+                }
+            ]
+        },
+        "newton": {
+            "type": "AVG",
+            "version": "1.0",
+            "parameters": [
+                "time",
+                "swing",
+                "leftSwing",
+                "rightSwing",
+                "ballCount",
+                "secondsRemaining",
+                "circlePath",
+                "ballTextFormatting"
+            ],
+            "width": 110,
+            "height": 50,
+            "items": [
+                {
+                    "type": "group",
+                    "opacity": "${ballCount >= 4 ? swing/60  + 0.75: 0}",
+                    "description": "ball",
+                    "translateY": 30,
+                    "translateX": 20,
+                    "items": {
+                        "type": "group",
+                        "rotation": "${leftSwing}",
+                        "pivotX": 5,
+                        "pivotY": -140,
+                        "items": [
+                            {
+                                "type": "path",
+                                "id": "ball1",
+                                "pathData": "${circlePath}",
+                                "fill": "white"
+                            },
+                            {
+                                "type": "text",
+                                "text": "${secondsRemaining % 2 == 0 ? (secondsRemaining >= 10 ? secondsRemaining : \"0\" + secondsRemaining) : \"\"}",
+                                "opacity": 1,
+                                "fill": "${ballTextFormatting.fill}",
+                                "fontSize": "${ballTextFormatting.fontSize}",
+                                "x": "${ballTextFormatting.x}",
+                                "y": "${ballTextFormatting.y}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "type": "group",
+                    "description": "ball",
+                    "opacity": "${ballCount >= 2 ? swing/(ballCount == 2 ? 60 : 120)  + 0.75: 0}",
+                    "translateY": 30,
+                    "translateX": 34,
+                    "items": {
+                        "type": "group",
+                        "rotation": "${ballCount == 2 ? swing : 0}",
+                        "pivotX": 5,
+                        "pivotY": -140,
+                        "items": [
+                            {
+                                "type": "path",
+                                "pathData":"${circlePath}",
+                                "fill": "white"
+                            },
+                            {
+                                "type": "text",
+                                "text": "${secondsRemaining % 2 == 0 && secondsRemaining < 4 ? (secondsRemaining >= 10 ? secondsRemaining : \"0\" + secondsRemaining) : \"\"}",
+                                "opacity": 1,
+                                "fill": "${ballTextFormatting.fill}",
+                                "fontSize": "${ballTextFormatting.fontSize}",
+                                "x": "${ballTextFormatting.x}",
+                                "y": "${ballTextFormatting.y}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "type": "group",
+                    "description": "ball",
+                    "opacity": "${ballCount >= 0 ? (ballCount <= 1 ? 1 : 0.75): 0}",
+                    "translateY": 30,
+                    "translateX": 48,
+                    "items": {
+                        "type": "group",
+                        "rotation": "${ballCount < 2 ? swing : 0}",
+                        "pivotX": 5,
+                        "pivotY": -140,
+                        "items": [
+                            {
+                                "type": "path",
+                                "pathData": "${circlePath}",
+                                "fill": "white"
+                            },
+                            {
+                                "type": "text",
+                                "text": "${secondsRemaining < 2 ? \"0\" + secondsRemaining : \"\"}",
+                                "opacity": 1,
+                                "fill": "${ballTextFormatting.fill}",
+                                "fontSize": "${ballTextFormatting.fontSize}",
+                                "x": "${ballTextFormatting.x}",
+                                "y": "${ballTextFormatting.y}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "type": "group",
+                    "description": "ball",
+                    "id": "ball",
+                    "opacity": "${ballCount >= 3 ? -swing/(ballCount == 3 ? 60 : 120)  + 0.75: 0}",
+                    "translateY": 30,
+                    "translateX": 62,
+                    "items": {
+                        "type": "group",
+                        "rotation": "${ballCount == 3 ? rightSwing : 0}",
+                        "pivotX": 5,
+                        "pivotY": -140,
+                        "items": [
+                            {
+                                "type": "path",
+                                "pathData": "${circlePath}",
+                                "fill": "white"
+                            },
+                            {
+                                "type": "text",
+                                "text": "${secondsRemaining % 2 != 0 && secondsRemaining < 4 ? (secondsRemaining >= 10 ? secondsRemaining : \"0\" + secondsRemaining) : \"\"}",
+                                "opacity": 1,
+                                "fill": "${ballTextFormatting.fill}",
+                                "fontSize": "${ballTextFormatting.fontSize}",
+                                "x": "${ballTextFormatting.x}",
+                                "y": "${ballTextFormatting.y}"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "type": "group",
+                    "description": "ball",
+                    "opacity": "${ballCount >= 5 ? -swing/60  + 0.75: 0}",
+                    "translateY": 30,
+                    "translateX": 76,
+                    "items": {
+                        "type": "group",
+                        "rotation": "${ballCount >= 5 ? rightSwing : 0}",
+                        "pivotX": 5,
+                        "pivotY": -140,
+                        "items": [
+                            {
+                                "type": "path",
+                                "pathData": "${circlePath}",
+                                "fill": "white"
+                            },
+                            {
+                                "type": "text",
+                                "text": "${secondsRemaining % 2 != 0 ? (secondsRemaining >= 10 ? secondsRemaining : \"0\" + secondsRemaining) : \"\"}",
+                                "opacity": 1,
+                                "fill": "${ballTextFormatting.fill}",
+                                "fontSize": "${ballTextFormatting.fontSize}",
+                                "x": "${ballTextFormatting.x}",
+                                "y": "${ballTextFormatting.y}"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "circularCountdown": {
+            "type": "AVG",
+            "version": "1.1",
+            "parameters": [
+              {
+                "name": "progressValue",
+                "type": "number"
+              },
+              {
+                "name": "totalValue",
+                "type": "number"
+              },
+              "progressFillColor",
+              "trackFillColor"
+            ],
+            "width": "@countdownContainerSize",
+            "height": "@countdownContainerSize",
+            "items": [
+              {
+                "type": "group",
+                "translateY": "${@countdownContainerSize/2}",
+                "translateX": "${@countdownContainerSize/2}",
+                "bind": [
+                  {
+                    "name": "progressValueAngle",
+                    "value": "${(progressValue/totalValue) * 360 * (Math.PI/180)}"
+                  }
+                ],
+                "items": [
+                  {
+                    "description": "Circular track bar",
+                    "type": "path",
+                    "pathData": "M0,-${@circleRadius} A${@circleRadius},${@circleRadius},0,1,1,${@circleRadius * Math.sin((2*Math.PI) - 0.0001)},${-@circleRadius * Math.cos((2*Math.PI) - 0.0001)}",
+                    "stroke": "${trackFillColor}",
+                    "strokeWidth": "@circularBarStroke",
+                    "strokeLineCap": "round"
+                  },
+                  {
+                    "description": "Radial progress fill",
+                    "type": "path",
+                    "pathData": "M0,-${@circleRadius} A${@circleRadius},${@circleRadius},0,${progressValueAngle >= Math.PI ? 1 : 0},1,${@circleRadius * Math.sin(progressValueAngle)},${-@circleRadius * Math.cos(progressValueAngle)}",
+                    "stroke": "${progressFillColor}",
+                    "strokeWidth": "@circularBarStroke",
+                    "strokeOpacity": "${progressValue <= 0 ? 0 : 1}",
+                    "strokeLineCap": "round"
+                  }
+                ]
+              }
+            ]
+        }
+    },
+    "mainTemplate": {
+        "parameters": [
+            "payload"
+        ],
+        "items": [
+        {
+            "type":"Container",
+            "id":"newtons_cradle_container",
+            "when":"@isFullScreen",
+            "items":{
+                "type": "TouchWrapper",
+                "bind": [
+                    {
+                        "name": "TouchYInitial",
+                        "value": 0,
+                        "type": "number"
+                    },
+                    {
+                        "name": "TouchYFinal",
+                        "value": 0,
+                        "type": "number"
+                    }
+                ],
+                "item": {
+                    "type": "Container",
+                    "width": "100%",
+                    "height": "100%",
+                    "bind": [
+                        {
+                            "name": "StartTime",
+                            "value": 0
+                        },
+                        {
+                            "name": "BallTime",
+                            "value": "${(localTime - StartTime) % 12000}"
+                        },
+                        {
+                            "name": "BallCount",
+                            "value": "${Math.round(10.5 - BallTime / 1000)}"
+                        },
+                        {
+                            "name": "SecondsRemaining",
+                            "value": "${Math.floor((10000-BallTime)/1000)+1}"
+                        },
+                        {
+                            "name": "SwingAngle",
+                            "value": "${5.0 * Math.sin(0.001 * Math.PI * BallTime)}"
+                        }
+                    ],
+                    "onMount": {
+                        "type": "SetValue",
+                        "property": "StartTime",
+                        "value": "${localTime}"
+                    },
+                    "items": [
+                        {
+                            "type": "VectorGraphic",
+                            "source": "backgroundVector",
+                            "width": "100%",
+                            "height": "100%",
+                            "scale": "best-fill",
+                            "position": "absolute"
+                        },
+                        {
+                            "type": "AlexaHeader",
+                            "id": "cradleHeader",
+                            "headerTitle": "${payload.timerPreRingingData.newtonHeaderText}"
+                        },
+                        {
+                            "type": "VectorGraphic",
+                            "width": "100%",
+                            "grow": 3,
+                            "align": "center",
+                            "source": "newton",
+                            "scale": "best-fit",
+                            "time": "${BallTime}",
+                            "ballCount": "${Math.min(5,BallCount)}",
+                            "secondsRemaining": "${SecondsRemaining}",
+                            "swing": "${SwingAngle}",
+                            "leftSwing": "${Math.max(0,SwingAngle)}",
+                            "rightSwing": "${Math.min(0,SwingAngle)}",
+                            "circlePath": "M 0 -7 a 7 7 90 1 1 14 0 a 7 7 90 1 1 -14 0",
+                            "ballTextFormatting": {
+                                "fill": "#121921",
+                                "fontSize": 6,
+                                "x": "3.5",
+                                "y": "-5"
+                            }
+                        }
+                    ]
+                },
+                "onDown": [
+                    {
+                        "type": "SetValue",
+                        "property": "TouchYInitial",
+                        "value": "${event.component.y}"
+                    }
+                ],
+                "onUp": [
+                    {
+                        "type": "SetValue",
+                        "property": "TouchYFinal",
+                        "value": "${event.component.y}"
+                    }
+                ],
+                "onPress": [
+                    {
+                        "type": "cancelTimer"
+                    }
+                ]
+            }
+        },
+        {
+            "type":"Container",
+            "id":"tara_container",
+            "when":"@isPartialScreen",
+            "items": [
+                {
+                    "type": "Container",
+                    "id": "ringingView",
+                    "display": "${payload.timerPreRingingData.isRinging ? 'normal' : 'invisible'}",
+                    "width": "100%",
+                    "height": "100%",
+                    "position": "absolute",
+                    "alignItems": "center",
+                    "direction": "column",
+                    "justifyContent": "start",
+                    "items": [
+                        {
+                            "type": "VectorGraphic",
+                            "source": "backgroundVector",
+                            "width": "100%",
+                            "height": "100%",
+                            "scale": "best-fill",
+                            "position": "absolute"
+                        },
+                        {
+                            "type": "Container",
+                            "height": "10%"
+                        },
+                        {
+                            "type": "Container",
+                            "height": "35%",
+                            "width": "75%",
+                            "justifyContent": "center",
+                            "item": {
+                                "type": "Text",
+                                "position": "relative",
+                                "alignSelf": "center",
+                                "text": "${payload.timerPreRingingData.alertRingingText}",
+                                "textAlignVertical": "center",
+                                "textAlign": "center",
+                                "color": "#FAFAFA",
+                                "fontSize": "40dp",
+                                "fontStyle": "normal",
+                                "fontFamily": "Amazon Ember Display",
+                                "maxLines": 3
+                            }
+                        },
+                        {
+                            "type": "Container",
+                            "width": "100%",
+                            "height": "35%",
+                            "justifyContent": "center",
+                            "item": {
+                                "type": "Text",
+                                "width": "100%",
+                                "position": "relative",
+                                "alignSelf": "start",
+                                "text": "00:00",
+                                "textAlignVertical": "center",
+                                "textAlign": "center",
+                                "color": "#FAFAFA",
+                                "fontSize": "64dp",
+                                "fontFamily": "Amazon Ember Display"
+                            },
+                            "alignItems": "center",
+                            "alignSelf": "center",
+                            "position": "relative",
+                            "direction": "row"
+                        }
+                    ]
+                },
+                {
+                    "type": "Container",
+                    "id": "preringingView",
+                    "display": "${payload.timerPreRingingData.isRinging ? 'invisible' : 'normal'}",
+                    "width": "100%",
+                    "height": "100%",
+                    "position": "absolute",
+                    "alignItems": "center",
+                    "direction": "column",
+                    "justifyContent": "start",
+                    "items": [
+                        {
+                            "type": "VectorGraphic",
+                            "source": "backgroundVector",
+                            "width": "100%",
+                            "height": "100%",
+                            "scale": "best-fill",
+                            "position": "absolute"
+                        },
+                        {
+                            "type": "Container",
+                            "height": "10%"
+                        },
+                        {
+                            "type": "Container",
+                            "height": "35%",
+                            "width": "75%",
+                            "justifyContent": "center",
+                            "item": {
+                                "type": "Text",
+                                "position": "relative",
+                                "alignSelf": "center",
+                                "grow": 1,
+                                "text": "${payload.timerPreRingingData.alertPreRingingText}",
+                                "textAlignVertical": "center",
+                                "textAlign": "center",
+                                "color": "#FAFAFA",
+                                "fontSize": "40dp",
+                                "fontStyle": "normal",
+                                "fontFamily": "Amazon Ember Display",
+                                "maxLines": 3
+                            }
+                        },
+                        {
+                            "type": "Container",
+                            "width": "100%",
+                            "height": "35%",
+                            "justifyContent": "center",
+                            "item": {
+                                "type": "Text",
+                                "width": "100%",
+                                "position": "relative",
+                                "alignSelf": "start",
+                                "text": "${Time.format('mm:ss', payload.timerPreRingingData.triggerTime >= utcTime ? payload.timerPreRingingData.triggerTime - utcTime : 0)}",
+                                "textAlignVertical": "center",
+                                "textAlign": "center",
+                                "color": "#FAFAFA",
+                                "fontSize": "64dp",
+                                "fontFamily": "Amazon Ember Display"
+                            },
+                            "alignItems": "center",
+                            "alignSelf": "center",
+                            "position": "relative",
+                            "direction": "row"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+          "when": "@isHubLandscapeXSmall",
+          "type": "Container",
+          "id": "countdownContainer",
+          "width": "100%",
+          "height": "100%",
+          "alignItems": "center",
+          "bind": [
+            {
+              "name": "Time",
+              "type": "number",
+              "value": "${elapsedTime}"
+            },
+            {
+              "name": "TotalCountdownValueInMs",
+              "type": "integer",
+              "value": 10000
+            },
+            {
+              "name": "CountdownFillValue",
+              "type": "integer",
+              "value": "${Time > TotalCountdownValueInMs ? 0 : TotalCountdownValueInMs - Time}"
+            },
+            {
+              "name": "CountdownValue",
+              "type": "integer",
+              "value": "${Time > TotalCountdownValueInMs ? 0 : (TotalCountdownValueInMs - Time)/1000}"
+            }
+          ],
+          "onMount": [
+            {
+              "type": "Parallel",
+              "description": "Entry animations for pre-ringing screen",
+              "commands": [
+                {
+                  "type": "AnimateItem",
+                  "sequencer": "EntryCountdownTrackTransformSequencer",
+                  "description": "Fade in entry animation for countdown track and text",
+                  "easing": "cubic-bezier(0.24, 0.77, 0.92, 0.5)",
+                  "componentId": "countdownContainer",
+                  "duration": 150,
+                  "value": [
+                    {
+                      "property": "opacity",
+                      "from": 0,
+                      "to": 1
+                    },
+                    {
+                      "property": "transform",
+                      "from": [
+                        {
+                          "scale": "104%"
+                        }
+                      ],
+                      "to": [
+                        {
+                          "scale": "100%"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "${payload.timerPreRingingData.isNetworkConnected}",
+                  "type": "AnimateItem",
+                  "description": "Exit animation for the scrim/gradient",
+                  "sequencer": "ExitBottomGradientSequencer",
+                  "componentId": "bottomGradient",
+                  "delay": 666,
+                  "duration": 133,
+                  "value": [
+                    {
+                      "property": "opacity",
+                      "from": 1,
+                      "to": 0
+                    }
+                  ]
+                },
+                {
+                  "when": "${payload.timerPreRingingData.isNetworkConnected}",
+                  "type": "AnimateItem",
+                  "description": "Entry animation for cancel button to creep from the bottom of the screen",
+                  "sequencer": "EntryCancelButtonTransformSequencer",
+                  "easing": "cubic-bezier(0.42, 0.00, 0.06, 0.99)",
+                  "componentId": "cancelButton",
+                  "delay": 666,
+                  "duration": 2666,
+                  "value": [
+                    {
+                      "property": "transform",
+                      "from": [
+                        {
+                          "translateY": 170
+                        }
+                      ],
+                      "to": [
+                        {
+                          "translateY": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "${payload.timerPreRingingData.isNetworkConnected}",
+                  "type": "AnimateItem",
+                  "description": "Entry animation for cancel button to fade-in from the bottom of the screen. The buttons fade in after the transform animation",
+                  "sequencer": "EntryCancelButtonOpacitySequencer",
+                  "componentId": "cancelButton",
+                  "delay": 166,
+                  "duration": 150,
+                  "value": [
+                    {
+                      "property": "opacity",
+                      "from": 0,
+                      "to": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Parallel",
+              "description": "Handle exit of countdown duration text",
+              "delay": 10433,
+              "commands": [
+                {
+                  "type": "AnimateItem",
+                  "sequencer": "ExitCountdownTextSequencer",
+                  "description": "Fade out exit animation for countdown text",
+                  "easing": "cubic-bezier(0.42, 0.00, 0.83, 1.56)",
+                  "componentId": "countdownDurationText",
+                  "duration": 666,
+                  "value": [
+                    {
+                      "property": "opacity",
+                      "from": 1,
+                      "to": 0
+                    },
+                    {
+                      "property": "transform",
+                      "from": [
+                        {
+                          "scale": "100%"
+                        }
+                      ],
+                      "to": [
+                        {
+                          "scale": "5%"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "AnimateItem",
+                  "sequencer": "ExitCircularCountdownTrackSequencer",
+                  "description": "Fade out exit animation for countdown container",
+                  "easing": "cubic-bezier(0.42, 0.00, 0.83, 1.56)",
+                  "componentId": "circularCountdownTrack",
+                  "duration": 666,
+                  "value": [
+                    {
+                      "property": "opacity",
+                      "from": 1,
+                      "to": 0
+                    },
+                    {
+                      "property": "transform",
+                      "from": [
+                        {
+                          "scale": "100%"
+                        }
+                      ],
+                      "to": [
+                        {
+                          "scale": "25%"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "${payload.timerPreRingingData.isNetworkConnected}",
+                  "type": "AnimateItem",
+                  "description": "Exit animation for cancel button to go down from the screen",
+                  "sequencer": "ExitCancelButtonTransformSequencer",
+                  "easing": "cubic-bezier(0.42, 0.00, 0.06, 0.99)",
+                  "componentId": "cancelButton",
+                  "duration": 666,
+                  "value": [
+                    {
+                      "property": "transform",
+                      "from": [
+                        {
+                          "translateY": 0
+                        }
+                      ],
+                      "to": [
+                        {
+                          "translateY": 170
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "${payload.timerPreRingingData.isNetworkConnected}",
+                  "type": "AnimateItem",
+                  "description": "Exit animation for cancel button to fade-in to the bottom of the screen",
+                  "sequencer": "ExitCancelButtonOpacitySequencer",
+                  "componentId": "cancelButton",
+                  "duration": 666,
+                  "value": [
+                    {
+                      "property": "opacity",
+                      "from": 1,
+                      "to": 0
+                    }
+                  ]
+                },
+                {
+                  "when": "${payload.timerPreRingingData.isNetworkConnected}",
+                  "type": "AnimateItem",
+                  "description": "Entry animation for the scrim/gradient",
+                  "sequencer": "EntryBottomGradientSequencer",
+                  "componentId": "bottomGradient",
+                  "duration": 133,
+                  "value": [
+                    {
+                      "property": "opacity",
+                      "from": 0,
+                      "to": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "type": "VectorGraphic",
+              "source": "black_backgroundVector",
+              "width": "100%",
+              "height": "100%",
+              "scale": "best-fill",
+              "position": "absolute"
+            },
+            {
+              "type": "Container",
+              "position": "absolute",
+              "width": "@circularCountdownWidth",
+              "height": "@circularCountdownHeight",
+              "top": "@circularCountdownTop",
+              "left": "@circularCountdownLeft",
+              "alignItems": "center",
+              "items": [
+                {
+                    "type": "VectorGraphic",
+                    "id": "circularCountdownTrack",
+                    "source": "circularCountdown",
+                    "progressValue": "${CountdownFillValue}",
+                    "totalValue": "${TotalCountdownValueInMs}",
+                    "progressFillColor": "@colorPrimary",
+                    "trackFillColor": "@colorSecondary"
+                },
+                {
+                    "type": "Text",
+                    "position": "absolute",
+                    "description": "Text component to display the countdown duration (time remaining)",
+                    "id": "countdownDurationText",
+                    "textAlignVertical": "center",
+                    "height": "@countdownTextHeight",
+                    "style": "countdownText",
+                    "text": "${CountdownValue}",
+                    "top": "@countdownTextTop",
+                    "bottom": "@countdownTextBottom"
+                }
+              ]
+            },
+            {
+                "when": "${payload.timerPreRingingData.isNetworkConnected}",
+                "type": "AlexaIconButton",
+                "id": "cancelButton",
+                "position": "absolute",
+                "left": "@cancelButtonPaddingLeft",
+                "top": "@cancelButtonPaddingTop",
+                "vectorSource": "@cancelIconVector",
+                "buttonStyle": "contained",
+                "primaryAction": {
+                    "type": "cancelTimer"
+                }
+            },
+            {
+                "when": "${payload.timerPreRingingData.isNetworkConnected}",
+                "type": "VectorGraphic",
+                "id": "bottomGradient",
+                "source": "bottom_gradient",
+                "position": "absolute",
+                "bottom": 0,
+                "scale": "fill"
+            }
+          ]
+        }
+      ]
+    },
+    "commands": {
+        "cancelTimer": {
+            "command": {
+                "type": "Sequential",
+                "commands": [
+                    {
+                        "type": "Alert:Cancel",
+                        "notificationId": "${payload.timerPreRingingData.notificationId}"
+                    },
+                    {
+                        "type": "Finish"
+                    }
+                ]
+            }
+        }
+    }
+}

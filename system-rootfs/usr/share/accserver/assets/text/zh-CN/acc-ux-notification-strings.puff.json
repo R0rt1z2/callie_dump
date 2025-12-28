@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "电量低"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "您的遥控器电池电量极低。请尽快更换电池。为获得最佳效果，更换时请使用碱性电池。"
+        },
+        "remote_connected_title": {
+            "value": "遥控器已连接"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} 已连接到您的 {host_name}。"
+        },
+        "remote_disconnected_title": {
+            "value": "遥控器已断开连接"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} 现已断开连接"
+        },
+        "firetv_remote": {
+            "value": "亚马逊 Fire TV 遥控器"
+        },
+        "firetv_controller": {
+            "value": "亚马逊 Fire 游戏控制器"
+        },
+        "headset_connected_title": {
+            "value": "耳机已连接"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} 正在向您的 {headset_name} 发送音频。"
+        },
+        "headset_disconnected_title": {
+            "value": "耳机已断开连接"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} 现已断开连接"
+        },
+        "device_connected_title": {
+            "value": "设备已连接"
+        },
+        "device_connected_message": {
+            "value": "{device_name} 现已连接"
+        },
+        "device_disconnected_title": {
+            "value": "设备已断开连接"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} 现已断开连接"
+        },
+        "device_connection_failed_title": {
+            "value": "连接中断"
+        },
+        "device_connection_failed": {
+            "value": "与 {device_name} 的连接已断开。请检查其是否已开启且处于覆盖范围内，然后重试。"
+        },
+        "lost_remote_cancelled_title": {
+            "value": "配对遥控器蓝牙"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "要使用遥控器上的麦克风，请在设置中完成设置"
+        },
+        "host_name_fire_tv": {
+            "value": "亚马逊 Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "控制器已连接"
+        },
+        "controller_disconnected_title": {
+            "value": "控制器已断开连接"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} 现已通过蓝牙连接"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} 现已断开蓝牙连接"
+        }
+    }
+}

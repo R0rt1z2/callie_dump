@@ -1,0 +1,57 @@
+[Unit]
+Description=Shipmode service
+Conflicts=netsvc.service
+After=netsvc.service bluetooth.service acc.service secure_kvs.service device-config-manager.service
+Wants=bluetooth.service acc.service secure_kvs.service device-config-manager.service
+
+[Service]
+Type=oneshot
+Restart=no
+Group=shipmode
+UMask=0117
+ExecStartPre=+/bin/sh -c 'if [ -e /sys/class/block/mmcblk0boot0/force_ro ]; then /bin/chgrp disk /sys/class/block/mmcblk0boot0/force_ro; fi'
+ExecStartPre=+/bin/sh -c 'if [ -e /sys/class/block/mmcblk0boot0/force_ro ]; then /bin/chmod g+rw /sys/class/block/mmcblk0boot0/force_ro; fi'
+ExecStartPre=+/bin/sh -c 'if [ -e /sys/block/mmcblk0boot0/force_ro ]; then /usr/bin/chsmack -a "System" /sys/block/mmcblk0boot0/force_ro; fi'
+ExecStartPre=+/bin/sh -c 'if [ -e /sys/class/block/mmcblk0boot1/force_ro ]; then /bin/chgrp disk /sys/class/block/mmcblk0boot1/force_ro; fi'
+ExecStartPre=+/bin/sh -c 'if [ -e /sys/class/block/mmcblk0boot1/force_ro ]; then /bin/chmod g+rw /sys/class/block/mmcblk0boot1/force_ro; fi'
+ExecStartPre=+/bin/sh -c 'if [ -e /sys/block/mmcblk0boot1/force_ro ]; then /usr/bin/chsmack -a "System" /sys/block/mmcblk0boot1/force_ro; fi'
+ExecStart=/usr/bin/shipmode_service
+SupplementaryGroups=disk aipc kvstore bt wifi system
+ReadWritePaths=/run/shipmode
+
+# Fortifying the service
+CapabilityBoundingSet=none
+NoNewPrivileges=true
+ProtectClock=true
+
+# Allow /dev/binder so that IPC could work
+DeviceAllow=/dev/binder rw
+BindPaths=-/dev/binder
+ReadWritePaths=-/dev/binder
+
+# Allow access to /dev/mmcblk0boot0 and /dev/mmcblk0boot1 for idme access
+# on emmc based devices
+DeviceAllow=/dev/mmcblk0boot0 rw
+BindPaths=-/dev/mmcblk0boot0
+ReadWritePaths=-/dev/mmcblk0boot0
+DeviceAllow=/dev/mmcblk0boot1 rw
+BindPaths=-/dev/mmcblk0boot1
+ReadWritePaths=-/dev/mmcblk0boot1
+
+# Allow access to /dev/ubi0_4 for idme access on nand based devices
+DeviceAllow=/dev/ubi0_4 rw
+BindPaths=-/dev/ubi0_4
+ReadWritePaths=-/dev/ubi0_4
+
+ProtectKernelLogs=true
+ProtectKernelModules=true
+PrivateTmp=true
+ProtectControlGroups=true
+RestrictRealtime=true
+RestrictNamespaces=true
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=true
+
+# Restrict the permitted syscalls to a reasonable set
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM

@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "Ei tuettu HDMI-keskitin"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "Fire TV on liitetty HDMI-keskittimeen, jota ei tueta. Tämä voi vaikuttaa suorituskykyyn."
+        }
+    }
+}

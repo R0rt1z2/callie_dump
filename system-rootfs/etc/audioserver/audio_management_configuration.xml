@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<audio_management_configuration version="1.0" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <!-- Enable stub audio HAL for TV product to allow audio stream creation and audio write
+         when no physical endpoint is conencted. This helps prevent app/mediaplayer level crash
+         due to imperfect app/mediaplayer logic(fail to pause stream after HDMI events)
+    -->
+    <enable_stub_audio_hal value="false"/>
+
+    <audio_volume_configuration>
+        <!-- version section contains a tag in the form "major.minor" e.g version="1.0" -->
+
+        <!-- Active volume type update API can be called without specifying a fallback volume type,
+            in that case following default volume type will be updated.
+
+            If not defined, system default is AMAZON_AUDIO_VOLUME_TYPE_MUSIC.
+        -->
+        <default_volume_type type="AMAZON_AUDIO_VOLUME_TYPE_MUSIC"/>
+
+        <!--
+            If the product supports adaptive voice assistant volume i.e. based on signal strength in the
+            Alexa voice command audio, Alexa will automatically determine the volume to applied to ensure
+            that the response is audible to the user. Set the value to 'on' if the feature is supported,
+            and 'off' otherwise.
+        -->
+        <adaptive_voice_assistant_volume value="off"/>
+
+        <!--
+            Field to indicate the device's profile type.
+            Options are "default", "speaker", "tv" or "automotive".
+            If not set, "default" is assumed.
+        -->
+        <profile_type type="tv"/>
+
+        <!--
+            Field to configure whether audioserver should disconnect BT audio playback upon new device
+            connection and always route playback to newly connected device.
+            Options for value are "off" or "on".
+        -->
+        <disconnect_a2dp_on_new_device_connect value="off"/>
+
+        <!--
+            Field to configure what power resource audioserver acquires when initiating regular
+            playback streams. Options for value are "low", "medium", or "high".
+        -->
+        <power_mode_for_playback_streams value="medium"/>
+
+        <!-- Product specific configurable volume groups and curves for each "device:volume type" combo that
+            product supports.
+            Each curve can have any number of steps and it’s own minimum and maximum value
+            in linear (0 - 100 percentage volume) scale.
+
+            Volume Groups:
+            Group helps to combine some volume types such that an update
+            to the group's primary type by N steps also updates group's member volume types by N steps.
+            Please keep number of steps in volume curve same for all the volume types in a group.
+            This helps to achieve one Volume knob for certain Volume types. For example, in the example Main group
+            here, two turns on a knob will update each group member type by 2 steps from their current position.
+
+            Device types can be:
+            AMAZON_AUDIO_DEVICE_SPEAKER
+            AMAZON_AUDIO_DEVICE_WIRED_HEADSET
+            AMAZON_AUDIO_DEVICE_BLUETOOTH_SCO
+            AMAZON_AUDIO_DEVICE_BLUETOOTH_A2DP
+            AMAZON_AUDIO_DEVICE_TERRESTRIAL_RADIO_TUNER
+            AMAZON_AUDIO_DEVICE_TV_TUNER
+            AMAZON_AUDIO_DEVICE_TELEPHONY
+            AMAZON_AUDIO_DEVICE_SATELLITE_RADIO_TUNER
+
+            Primitive volume types are:
+            AMAZON_AUDIO_VOLUME_TYPE_MUSIC,
+            AMAZON_AUDIO_VOLUME_TYPE_TTS,
+            AMAZON_AUDIO_VOLUME_TYPE_VOICE_CALL,
+            AMAZON_AUDIO_VOLUME_TYPE_RING,
+            AMAZON_AUDIO_VOLUME_TYPE_ALARM,
+            AMAZON_AUDIO_VOLUME_TYPE_NOTIFICATION,
+            AMAZON_AUDIO_VOLUME_TYPE_ACCESSIBILITY,
+            AMAZON_AUDIO_VOLUME_TYPE_SYSTEM,
+            AMAZON_AUDIO_VOLUME_TYPE_NAVIGATION
+
+            Rules:
+            If no curves are defined then internal system defaults will be used with default groupings.
+
+            Number of steps in all volume curves are same in a group, if duplicating is needed copy same curve to dupe a curve to another volume type.
+
+            Different devices can have different curves, but keep the volume groupings same for the different devices.
+
+            Avoid having one volume type in two groups.
+
+            Initial value attribute will be used to initialize Volume level for the group at the very first boot up and at factory reset.
+
+            comfort_level_min and comfort_level_max per curve are optional features to set cap the min and max while restoring volumes while still allowing
+            lower or higher volume levels in the curve in extraordinary conditions.
+        -->
+        <volume_curves>
+            <device type="AMAZON_AUDIO_DEVICE_HDMI">
+                <!-- HDMI is fixed full scale volume endpoint, only Music volume type is defined here for relative ducking volume use case -->
+
+                <!-- different devices can have different curves, but keep the volume groupings same for the different devices -->
+                <volume_group name="main" primary="AMAZON_AUDIO_VOLUME_TYPE_MUSIC">
+                    <!-- Since all types play at 100% volume, duck to min step as 7 -->
+                    <curve type="AMAZON_AUDIO_VOLUME_TYPE_MUSIC" steps="0,4,6,9,14,20,24,30,36,38,44,50,52,56,58,60,64,68,74,74,76,78,80,82,84,88,90,92,96,98,100" max_duck_step="13" min_duck_step="7" duck_by_decibel="15" />
+                </volume_group>
+            </device>
+
+            <device type="AMAZON_AUDIO_DEVICE_BLUETOOTH_A2DP">
+                <!-- different devices can have different curves, but keep the volume groupings same for the different devices -->
+                <volume_group name="main" primary="AMAZON_AUDIO_VOLUME_TYPE_MUSIC">
+                    <!-- default initial step for this group, make sure to set within the curve size, indexed from 0 -->
+                    <initial step="12"/>
+                    <!-- number of steps in all volume curves are same in a group, if duplicating needed use same curve and values to dupe a curve to another volume type -->
+                    <curve type="AMAZON_AUDIO_VOLUME_TYPE_MUSIC" steps="0,4,5,7,12,20,28,36,44,52,60,68,76,84,92,100" max_duck_step="12" min_duck_step="3" duck_by_decibel="15" />
+                    <curve type="AMAZON_AUDIO_VOLUME_TYPE_TTS" steps="0,2,4,6,9,14,22,30,38,46,54,62,70,78,86,94"/>
+                    <curve type="AMAZON_AUDIO_VOLUME_TYPE_ACCESSIBILITY" steps="0,13,13,20,31,41,50,53,58,64,71,75,76,78,78,78" />
+                    <curve type="AMAZON_AUDIO_VOLUME_TYPE_NOTIFICATION" steps="0,4,10,19,30,40,49,55,61,67,72,77,81,87,93,100" />
+                    <curve type="AMAZON_AUDIO_VOLUME_TYPE_NAVIGATION" steps="0,4,10,19,30,40,49,55,61,67,72,77,81,87,93,100" />
+                    <curve type="AMAZON_AUDIO_VOLUME_TYPE_VOICE_CALL" steps="0,4,5,8,12,20,28,36,44,52,60,68,76,84,90,94" />
+                    <curve type="AMAZON_AUDIO_VOLUME_TYPE_RING" steps="0,5,12,22,33,44,53,58,66,75,79,83,88,92,96,100" />
+                    <curve type="AMAZON_AUDIO_VOLUME_TYPE_SYSTEM" steps="0,5,12,22,33,44,53,58,66,75,79,83,88,92,96,100" />
+                </volume_group>
+                <volume_group name="alarm" primary="AMAZON_AUDIO_VOLUME_TYPE_ALARM">
+                    <!-- default initial step for this group, make sure to set within the curve size, indexed from 0 -->
+                    <initial step="12"/>
+                    <curve type="AMAZON_AUDIO_VOLUME_TYPE_ALARM" steps="0,2,5,8,16,24,32,40,48,56,62,66,70,76,88,100" />
+                </volume_group>
+            </device>
+        </volume_curves>
+
+    </audio_volume_configuration>
+
+</audio_management_configuration>

@@ -1,0 +1,23 @@
+IVONA_Lexicon
+0debaixo jh|i|-b|a1|j|-sh|u|
+0rapaz h|a|-p|a1|j|s|
+0sufi s|u1|-f|i|
+0inexoráveis i|-n|e|-k|s|o|-r|a1|-v|e|j|s|
+0inextricável i|-n|e|k|-s|t|r|i|-k|a1|-v|eh|w|
+0vivian v|i1|-v|j|an|
+0duncan d|un1|-k|an|
+0barbara b|a1|r|-b|a|-r|a|
+0darwin d|a1|-r|v|in|
+0possuía p|o|-s|u1|-j|a|
+0ex e|z|
+0haicai h|a|j|-k|a1|j|
+0cineangiocoronariografia s|i1|-n|e|-an1|-zh|j|o|-k|o|-r|o|-n|a1|-r|j|o|-g|r|a|-f|i1|-a|
+0adam a|-d|an1|w|
+0linux l|i|-n|u1|k|s|
+0service s|e1|w|-v|i|-s|i|
+0à a1|-a|
+0chinês sh|i|-n|e1|j|s|
+0dez d|e1|j|s|
+0mas m|a1|j|s|
+0hegel h|eh1|-g|e|w|
+0seps s|eh1|-p|i|s|

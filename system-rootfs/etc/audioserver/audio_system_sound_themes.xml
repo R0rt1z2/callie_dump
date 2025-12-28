@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<!--
+Available sound types:
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_BOOT_UP
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_BACK_BUTTON
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_HOME_BUTTON_DOUBLE_TAP
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_HOME_BUTTON_LONG_PRESS
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_HOME_BUTTON
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_MENU_BUTTON
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_LEFT
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_RIGHT
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_UP
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_DOWN
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_MIC_OFF
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_MIC_ON
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_BLUETOOTH_PAIRING
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_BLUETOOTH_PAIRED
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_BLUETOOTH_UNPAIRED
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_ERROR
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_VOLUME_UP
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_VOLUME_DOWN
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_PLAY
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_SELECT
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_CLICK
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_KEYPRESS_SET
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_KEYPRESS_REJECT
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_KEYPRESS_NORMAL
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_NOTIFICATION_STANDARD
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_ALERT_SPORT
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_ALERT_FAVORITE
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_ALERT_TRAFFIC
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_ALERT_WEATHER
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_ALERT_APP
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_CUSTOM_1
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_CUSTOM_2
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_CUSTOM_3
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_CUSTOM_4
+    AMAZON_AUDIO_SYSTEM_SOUND_TYPE_CUSTOM_5
+-->
+
+<!--
+Optional attrribute: can be specified as usage="AMAZON_AUDIO_USAGE_SYSTEM". When specified the audio playback
+will be treated as of specified usage and audio subsystem will enforce applicable routing, volume, and focus policy etc.
+If not specified, the platform will attribute the usage based on the sound type.
+Available usage types:
+    AMAZON_AUDIO_USAGE_SYSTEM
+    AMAZON_AUDIO_USAGE_NOTIFICATION
+-->
+<!-- Vega TV products do not support multiple sound themes and dynamic theme switching. 
+     So only the default theme and below listed sound types are supported -->
+<system_sound_themes>
+    <!-- If default theme is set, only the sound types listed below are supported -->
+    <theme name="default" description="Common set of sound files for all themes">
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_BOOT_UP" file="/etc/audioserver/systemsounds/ftv_state_boot_up_regular.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_BACK_BUTTON" file="/etc/audioserver/systemsounds/ftv_system_nav_back_01.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_HOME_BUTTON_DOUBLE_TAP" file="/etc/audioserver/systemsounds/ftv_system_nav_menu_01.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_HOME_BUTTON_LONG_PRESS" file="/etc/audioserver/systemsounds/ftv_system_nav_menu_01.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_HOME_BUTTON" file="/etc/audioserver/systemsounds/ftv_system_nav_home_01.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_MENU_BUTTON" file="/etc/audioserver/systemsounds/ftv_system_nav_menu_01.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_LEFT" file="/etc/audioserver/systemsounds/ftv_system_nav_directional_01.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_RIGHT" file="/etc/audioserver/systemsounds/ftv_system_nav_directional_01.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_UP" file="/etc/audioserver/systemsounds/ftv_system_nav_directional_01.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_DOWN" file="/etc/audioserver/systemsounds/ftv_system_nav_directional_01.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_ERROR" file="/etc/audioserver/systemsounds/ful_ui_error_generic_2.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_PLAY" file="/etc/audioserver/systemsounds/ftv_system_nav_select_01.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_SELECT" file="/etc/audioserver/systemsounds/ftv_system_nav_select_01.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_MIC_OFF" file="/etc/audioserver/systemsounds/med_ui_endpointing.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_MIC_ON" file="/etc/audioserver/systemsounds/med_ui_wakesound_hybrid.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_BLUETOOTH_PAIRING" file="/etc/audioserver/systemsounds/med_state_remote_pairing_start.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_BLUETOOTH_PAIRED" file="/etc/audioserver/systemsounds/med_state_remote_pairing_success.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_BLUETOOTH_UNPAIRED" file="/etc/audioserver/systemsounds/med_state_remote_unpaired.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_VOLUME_UP" file="/etc/audioserver/systemsounds/ful_utility_500ms_blank.wav"/>
+        <sound type="AMAZON_AUDIO_SYSTEM_SOUND_TYPE_VOLUME_DOWN" file="/etc/audioserver/systemsounds/ful_utility_500ms_blank.wav"/>
+    </theme>
+</system_sound_themes>
+
+<!-- Optional default general settings for system sound behavior -->
+<system_sound_default_settings>
+    <enabledByDefault value="true"/>
+</system_sound_default_settings>

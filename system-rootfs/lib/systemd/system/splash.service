@@ -1,0 +1,26 @@
+[Unit]
+Description=Animation service
+RequiresMountsFor=/run
+After=ace_thermald.service ace_eventmgr.service multi-user.target
+Wants=ace_eventmgr.service service-registrar.service security-manager.service kvs_util.service
+
+[Service]
+User=graphic
+Group=graphic
+StandardError=journal
+PermissionsStartOnly=true
+IgnoreSIGPIPE=no
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+Type=simple
+RuntimeDirectory=user/graphic
+SystemCallErrorNumber=EPERM
+SupplementaryGroups=tty input video drm render system display aipc package
+Restart=on-failure
+ExecStart=/usr/bin/splashservice
+SmackProcessLabel=System
+ReadWritePaths=/var/lib/data/ace/aipc/
+ReadWritePaths=/etc/animation/
+[Install]
+WantedBy=multi-user.target

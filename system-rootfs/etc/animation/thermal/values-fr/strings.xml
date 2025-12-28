@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!--
+   Copyright 2019 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+   PROPRIETARY/CONFIDENTIAL.  USE IS SUBJECT TO LICENSE TERMS.
+-->
+<resources xmlns:ns0="urn:oasis:names:tc:xliff:document:1.2" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+  <string name="thermal_warning_device_hot">Votre appareil est chaud - ne pas toucher.</string>
+  <string name="thermal_warning_cool_down">Veuillez cesser d'utiliser l'appareil pour lui permettre de refroidir.</string>
+</resources>

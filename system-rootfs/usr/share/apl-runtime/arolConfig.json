@@ -1,0 +1,7 @@
+{
+    "partialScreen": {
+        "timeoutInSeconds": 10,
+        "isForcedForShortRunningSkills": false,
+        "shortRunningSkills": []
+    }
+}

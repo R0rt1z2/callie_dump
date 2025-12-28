@@ -1,0 +1,13 @@
+[Unit]
+Description=commit_rollback_versions
+After=amzn-update-verifier.service
+
+[Service]
+DynamicUser=yes
+SupplementaryGroups=tee
+ExecStart=/usr/bin/commit_rollback_versions
+Type=oneshot
+
+[Install]
+Alias=commit_rollback_versions
+WantedBy=multi-user.target

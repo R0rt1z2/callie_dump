@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Χαμηλή μπαταρία"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Η στάθμη των μπαταριών του τηλεχειριστηρίου είναι πολύ χαμηλή. Αντικαταστήστε τις το συντομότερο δυνατό. Για καλύτερα αποτελέσματα, χρησιμοποιήστε αλκαλικές μπαταρίες."
+        },
+        "remote_connected_title": {
+            "value": "Συνδεδεμένο τηλεχειριστήριο"
+        },
+        "remote_connected_message": {
+            "value": "Ένα {remote_name} συνδέθηκε στον {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Αποσυνδεδεμένο τηλεχειριστήριο"
+        },
+        "remote_disconnected_message": {
+            "value": "Το {remote_name} αποσυνδέθηκε"
+        },
+        "firetv_remote": {
+            "value": "Τηλεχειριστήριο Amazon Fire TV"
+        },
+        "firetv_controller": {
+            "value": "Χειριστήριο παιχνιδιού Amazon Fire"
+        },
+        "headset_connected_title": {
+            "value": "Συνδεδεμένα ακουστικά"
+        },
+        "headset_connected_message": {
+            "value": "Ο {host_name} στέλνει ήχο στο {headset_name} τώρα."
+        },
+        "headset_disconnected_title": {
+            "value": "Αποσυνδεδεμένα ακουστικά"
+        },
+        "headset_disconnected_message": {
+            "value": "Τα {headset_name} αποσυνδέθηκαν"
+        },
+        "device_connected_title": {
+            "value": "Αποσυνδεδεμένη συσκευή"
+        },
+        "device_connected_message": {
+            "value": "Το {device_name} συνδέθηκε"
+        },
+        "device_disconnected_title": {
+            "value": "Αποσυνδεδεμένη συσκευή"
+        },
+        "device_disconnected_message": {
+            "value": "Το {device_name} αποσυνδέθηκε"
+        },
+        "device_connection_failed_title": {
+            "value": "Η σύνδεση διακόπηκε"
+        },
+        "device_connection_failed": {
+            "value": "Η σύνδεση με το {device_name} χάθηκε. Βεβαιωθείτε ότι βρίσκεται εντός εμβέλειας και ότι είναι ενεργοποιημένο και δοκιμάστε ξανά."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Ζεύξη Bluetooth τηλεχειριστηρίου"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Για να χρησιμοποιήσετε το κουμπί φωνής στο τηλεχειριστήριο, ολοκληρώστε τη ρύθμιση στις ρυθμίσεις"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Συνδεδεμένο χειριστήριο"
+        },
+        "controller_disconnected_title": {
+            "value": "Αποσυνδεδεμένο χειριστήριο"
+        },
+        "controller_connected_message": {
+            "value": "Το {controller_name} συνδέθηκε μέσω Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "Το {controller_name} αποσυνδέθηκε από το Bluetooth"
+        }
+    }
+}

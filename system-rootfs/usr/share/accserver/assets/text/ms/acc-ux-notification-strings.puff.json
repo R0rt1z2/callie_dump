@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Bateri Lemah"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "Bateri kawalan jauh anda sangat rendah. Sila gantikan mereka dengan segera. Guna bateri pengganti alkali untuk hasil terbaik."
+        },
+        "remote_connected_title": {
+            "value": "Kawalan Jauh Disambungkan"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} disambungkan kepada {host_name} anda."
+        },
+        "remote_disconnected_title": {
+            "value": "Kawalan Jauh Disambungkan"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} kini dinyahsambungkan"
+        },
+        "firetv_remote": {
+            "value": "Amazon Fire TV Remote"
+        },
+        "firetv_controller": {
+            "value": "Pengawal Permainan Amazon Fire"
+        },
+        "headset_connected_title": {
+            "value": "Set Kepala Disambungkan"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} sedang menghantar audio kepada {headset_name} anda sekarang."
+        },
+        "headset_disconnected_title": {
+            "value": "Set Kepala Dinyahsambung"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} kini dinyahsambungkan"
+        },
+        "device_connected_title": {
+            "value": "Peranti Disambungkan"
+        },
+        "device_connected_message": {
+            "value": "{device_name} kini disambungkan"
+        },
+        "device_disconnected_title": {
+            "value": "Peranti Dinyahsambung"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} kini dinyahsambungkan"
+        },
+        "device_connection_failed_title": {
+            "value": "Sambungan Terputus"
+        },
+        "device_connection_failed": {
+            "value": "Sambungan ke {device_name} telah hilang. Sila periksa jika sambungan berada berhampiran dan dihidupkan. Kemudian, cuba sekali lagi."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Pasangkan Bluetooth Kawalan Jauh"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Untuk menggunakan butang suara pada alat kawalan jauh anda, selesaikan persediaan dalam tetapan"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Pengawal Disambungkan"
+        },
+        "controller_disconnected_title": {
+            "value": "Pengawal Dinyahsambung"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} kini Disambungkan melalui Bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} kini Dinyahsambungkan daripada Bluetooth"
+        }
+    }
+}

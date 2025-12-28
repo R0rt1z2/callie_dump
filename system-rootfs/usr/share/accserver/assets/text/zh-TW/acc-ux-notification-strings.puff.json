@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "電量不足"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "您的遙控器電池電量極低。請盡快更換電池。為獲得最佳效果，請使用鹼性替換電池。"
+        },
+        "remote_connected_title": {
+            "value": "遙控器已連接"
+        },
+        "remote_connected_message": {
+            "value": "{remote_name} 正在連線至您的 {host_name}。"
+        },
+        "remote_disconnected_title": {
+            "value": "遙控器已中斷連接"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} 現已中斷連接"
+        },
+        "firetv_remote": {
+            "value": "Amazon Fire TV 遙控器"
+        },
+        "firetv_controller": {
+            "value": "Amazon Fire 遊戲控制器"
+        },
+        "headset_connected_title": {
+            "value": "已連接耳機"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} 正在向您的 {headset_name} 發送音訊。"
+        },
+        "headset_disconnected_title": {
+            "value": "耳機已中斷連接"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} 現已中斷連接"
+        },
+        "device_connected_title": {
+            "value": "裝置已連接"
+        },
+        "device_connected_message": {
+            "value": "{device_name} 現已連接"
+        },
+        "device_disconnected_title": {
+            "value": "裝置已中斷連線"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} 現已中斷連接"
+        },
+        "device_connection_failed_title": {
+            "value": "連線中斷"
+        },
+        "device_connection_failed": {
+            "value": "與 {device_name} 的連線已中斷。請檢查其是否已開啟且處於範圍內，然後再試一次。"
+        },
+        "lost_remote_cancelled_title": {
+            "value": "配對遠端藍牙"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "如要使用遙控器上的語音按鈕，請在設定中完成設置"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "控制器已連線"
+        },
+        "controller_disconnected_title": {
+            "value": "控制器已中斷連線"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} 現已透過藍牙連線"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} 現已中斷藍牙連線"
+        }
+    }
+}

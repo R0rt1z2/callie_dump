@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "Nem támogatott HDMI-elosztó"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "A Fire TV egy nem támogatott HDMI-elosztóhoz van csatlakoztatva. Ez hatással lehet a teljesítményre."
+        }
+    }
+}

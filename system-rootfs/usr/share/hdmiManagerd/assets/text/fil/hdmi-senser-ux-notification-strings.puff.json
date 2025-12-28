@@ -1,0 +1,12 @@
+{
+    "note": "String resources for HDMI SENSER OVERCURRENT Notifications",
+    "dir": "ltr",
+    "resources": {
+        "hdmi_senser_overcurrent_title": {
+            "value": "Hindi suportadong HDMI Hub"
+        },
+        "hdmi_senser_overcurrent_subtext": {
+            "value": "Nakakonekta ang iyong Fire TV sa isang hindi suportadong HDMI hub. Maaaring makaapekto ito sa performance."
+        }
+    }
+}

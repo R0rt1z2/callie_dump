@@ -1,0 +1,4 @@
+/bin/cp
+/bin/busybox 50
+/bin/cp.coreutils 100
+/bin/toybox 200

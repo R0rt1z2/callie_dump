@@ -1,0 +1,31 @@
+{
+  "note": "sv resources for CSApp. Automatically generated, do not modify.",
+  "resources": {
+    "landing_wifi_tv_step1": "Starta om din Fire TV-enhet: koppla ur n\u00e4tadaptern, v\u00e4nta 1 minut och anslut sedan den igen.",
+    "landing_wifi_tv_step2": "Kontrollera n\u00e4tverksstatusen p\u00e5 din Fire TV-enhet:",
+    "landing_wifi_tv_step2a": "G\u00e5 till Inst\u00e4llningar.",
+    "landing_wifi_tv_step2b": "V\u00e4lj n\u00e4tverk.",
+    "landing_wifi_tv_step2c": "Hitta ditt n\u00e4tverksnamn.",
+    "landing_wifi_tv_step2d": "Tryck p\u00e5 Spela/Pausap\u00e5 din fj\u00e4rrkontroll f\u00f6r att se din n\u00e4tverksstatus och f\u00f6lj de rekommenderade stegen.",
+    "landing_wifi_tv_step3": "Om du inte \u00e4r ansluten eller inte ser ditt n\u00e4tverksnamn, scrolla ned tillWifi. Sl\u00e5 sedan av och sl\u00e5 p\u00e5 Wifi.",
+    "landing_wifi_tv_step4": "Gl\u00f6m ditt wifi-n\u00e4tverk och f\u00f6rs\u00f6k sedan ansluta igen. S\u00e5 h\u00e4r gl\u00f6mmer du ditt n\u00e4tverk:",
+    "landing_wifi_tv_step4a": "G\u00e5 till Inst\u00e4llningar p\u00e5 din Fire TV-enhet.",
+    "landing_wifi_tv_step4b": "Izaberite opciju Mre\u017ea.",
+    "landing_wifi_tv_step4c": "tryck p\u00e5Menyknappen och sedan V\u00e4lj knappen p\u00e5 fj\u00e4rrkontrollen f\u00f6r att gl\u00f6mma n\u00e4tverket.",
+    "landing_wifi_tv_step4d": "Gl\u00f6m ditt wifi-n\u00e4tverk och f\u00f6rs\u00f6k sedan ansluta igen. S\u00e5 h\u00e4r gl\u00f6mmer du ditt n\u00e4tverk:",
+    "landing_wifi_tv_step5": "Starta om modemet och routern. Om m\u00f6jligt, flytta din Fire TV-enhet och router n\u00e4rmare varandra. S\u00e5 h\u00e4r startar du om dina hemn\u00e4tverksenheter:",
+    "landing_wifi_tv_step5a": "Koppla ur modemet och routern och v\u00e4nta sedan 1 minut.",
+    "landing_wifi_tv_step5b": "Anslut modemet f\u00f6rst och v\u00e4nta tills lamporna t\u00e4nds och tills det ansluts till internet (cirka 1 minut).",
+    "landing_wifi_tv_step5c": "Koppla in din router och v\u00e4nta p\u00e5 att lamporna t\u00e4nds och att den ansluter till internet (cirka 1 minut).",
+    "landing_wifi_tv_step6": "\u00c5terst\u00e4ll din Fire TV-enhet till fabriksinst\u00e4llningarna.",
+    "landing_wifi_tv_steps": "Prova dessa fels\u00f6kningssteg om du inte kan ansluta till wifi, dina videor buffras, eller s\u00e5 ser du \u201dHem \u00e4r f\u00f6r n\u00e4rvarande inte tillg\u00e4ngligt\u201d. F\u00f6rs\u00f6k att ansluta till ditt wifi-n\u00e4tverk mellan varje steg:",
+    "no_network_header": "Det g\u00e5r inte att ansluta din Fire TV-enhet till wifi",
+    "get_more_help_header": "F\u00e5 mer hj\u00e4lp",
+    "ask_community_title": "Fr\u00e5ga commynityt",
+    "cantilever_help_article_view_on_phone": "Visa artikel p\u00e5 Min telefon",
+    "full_help_content": "Om du vill skanna den h\u00e4r QR-koden riktar du din mobila enhets kamera eller QR-kodl\u00e4sarapp mot QR-koden. Du dirigeras till Digitala tj\u00e4nster och enhetssupport.<br><br>Om QR-koden inte fungerar kan du ange webbadressen i en webbl\u00e4sare.",
+    "ask_community_content": "Vill du hitta svar och r\u00e5d fr\u00e5n andra Fire TV-kunder?<br><br>Bes\u00f6k Amazons forum eller skanna QR-koden med din mobila enhets kamera eller QR-kodl\u00e4sarapp.<br><br>Om QR-koden inte fungerar kan du ange URL:en i en webbl\u00e4sare.",
+    "qr_code_description": "QR-kod",
+    "offline_alternative_marker": "eller"
+  }
+}

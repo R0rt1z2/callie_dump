@@ -1,0 +1,13 @@
+{
+    "hus_unavailable": true,
+    "sample_rate": 24000,
+    "age": 35,
+    "gender": "Female",
+    "language_codes": [
+        "fr-CA"
+    ],
+    "language_model_name": "french",
+    "name": "fr_ca_gabrielle",
+    "visible_name": "Gabrielle",
+    "ntts_pitch_dsp_min_f0": 150
+}

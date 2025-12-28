@@ -1,0 +1,210 @@
+#!/bin/sh
+
+# TODO enable the lines below once we have support for getprop
+# retrieve the product info from Android
+# manufacturer=$(getprop ro.product.manufacturer Android)
+# model=$(getprop ro.product.model Android)
+# serial=$(getprop ro.serialno 0123456789ABCDEF)
+
+#manufacturer="$(cat /system/build.prop | grep -o 'ro.product.manufacturer=.*' | cut -d'=' -f 2)"
+#model="$(cat /system/build.prop | grep -o 'ro.product.model=.*' | cut -d'=' -f 2)"
+# get the device serial number from /proc/cmdline directly(since we have no getprop on
+# GNU/Linux)
+#serialnumber="$(cat /proc/cmdline | sed 's/.*androidboot.serialno=//' | sed 's/ .*//' | tr -d '\n')"
+
+#cat /proc/cmdline | sed 's/.*androidboot.serialno=//' | sed 's/ .*//' | tr -d '\n' > /sys/class/android_usb/android0/iSerial
+#echo -n $manufacturer > /sys/class/android_usb/android0/iManufacturer
+#echo -n $model > /sys/class/android_usb/android0/iProduct
+
+serialnumber="$(cat /proc/device-tree/serial-number | sed 's/ .*//' | tr -d '\n')"
+if [ -z "$serialnumber" ]
+then
+    serialnumber="0123456789ABCDEF"
+fi
+
+# Amazon settings
+manufacturer="Lab126, Inc."
+idVendor="0x1949"
+idProductAdb="0x2138"
+
+if [ "$1" == "adb" ]; then
+	mount -t configfs none /sys/kernel/config
+	mkdir /sys/kernel/config/usb_gadget/g1
+	echo -n $idVendor > /sys/kernel/config/usb_gadget/g1/idVendor
+	echo -n $idProductAdb > /sys/kernel/config/usb_gadget/g1/idProduct
+	mkdir /sys/kernel/config/usb_gadget/g1/strings/0x409
+	if [ "$(cat /sys/kernel/config/usb_gadget/g1/strings/0x409/serialnumber)" == "" ]; then
+		echo -n $serialnumber > /sys/kernel/config/usb_gadget/g1/strings/0x409/serialnumber
+	else
+		echo "=== usb serial number exist, keep it ===" > /dev/kmsg
+	fi
+	echo -n $manufacturer > /sys/kernel/config/usb_gadget/g1/strings/0x409/manufacturer
+	echo -n "Alexa" > /sys/kernel/config/usb_gadget/g1/strings/0x409/product
+
+	mkdir /sys/kernel/config/usb_gadget/g1/configs/c.1
+	mkdir /sys/kernel/config/usb_gadget/g1/configs/c.1/strings/0x409
+	echo -n "Conf 1" > /sys/kernel/config/usb_gadget/g1/configs/c.1/strings/0x409/configuration
+	echo -n 400 > /sys/kernel/config/usb_gadget/g1/configs/c.1/MaxPower
+
+	mkdir /sys/kernel/config/usb_gadget/g1/functions/ffs.adb
+
+	mkdir /dev/usb-ffs
+	chmod 775 /dev/usb-ffs -R
+	/usr/bin/chsmack -a '_' /dev/usb-ffs
+	mkdir /dev/usb-ffs/adb
+	chmod 775 /dev/usb-ffs/adb -R
+
+	mount -o uid=5000,gid=5000,smackfsdef=User::Shell -t functionfs adb /dev/usb-ffs/adb
+	ln -s /sys/kernel/config/usb_gadget/g1/functions/ffs.adb  /sys/kernel/config/usb_gadget/g1/configs/c.1
+        /usr/bin/chsmack -a 'User::Shell' /dev/usb-ffs/adb/ep0
+
+	sleep 1
+elif [ "$1" == "rndis_adb" ];then
+	mount -t configfs none /sys/kernel/config
+	mkdir /sys/kernel/config/usb_gadget/g1
+	echo -n $idVendor > /sys/kernel/config/usb_gadget/g1/idVendor
+	echo -n "0x2139" > /sys/kernel/config/usb_gadget/g1/idProduct
+	mkdir /sys/kernel/config/usb_gadget/g1/strings/0x409
+	if [ "$(cat /sys/kernel/config/usb_gadget/g1/strings/0x409/serialnumber)" == "" ]; then
+		echo -n $serialnumber > /sys/kernel/config/usb_gadget/g1/strings/0x409/serialnumber
+	else
+		echo "=== usb serial number exist, keep it ===" > /dev/kmsg
+	fi
+	echo -n $manufacturer > /sys/kernel/config/usb_gadget/g1/strings/0x409/manufacturer
+	echo -n "rndis_adb" > /sys/kernel/config/usb_gadget/g1/strings/0x409/product
+
+	mkdir /sys/kernel/config/usb_gadget/g1/configs/c.1
+	mkdir /sys/kernel/config/usb_gadget/g1/configs/c.1/strings/0x409
+	echo -n "rndis_adb" > /sys/kernel/config/usb_gadget/g1/configs/c.1/strings/0x409/configuration
+	echo -n 400 > /sys/kernel/config/usb_gadget/g1/configs/c.1/MaxPower
+
+	mkdir /sys/kernel/config/usb_gadget/g1/functions/ffs.adb
+
+	mkdir /dev/usb-ffs
+	chmod 775 /dev/usb-ffs -R
+	/usr/bin/chsmack -a _ /dev/usb-ffs
+	mkdir /dev/usb-ffs/adb
+	chmod 775 /dev/usb-ffs/adb -R
+
+	mount -o uid=5000,gid=5000,smackfsdef=User::Shell -t functionfs adb /dev/usb-ffs/adb
+	/usr/bin/chsmack -a User::Shell /dev/usb-ffs/adb/ep0
+	mkdir /sys/kernel/config/usb_gadget/g1/functions/rndis.gs4
+	ln -s /sys/kernel/config/usb_gadget/g1/functions/rndis.gs4 /sys/kernel/config/usb_gadget/g1/configs/c.1/f1
+	ln -s /sys/kernel/config/usb_gadget/g1/functions/ffs.adb  /sys/kernel/config/usb_gadget/g1/configs/c.1/f2
+
+	sleep 1
+elif [ "$1" == "rndis_adb_acm" ];then
+	mount -t configfs none /sys/kernel/config
+	mkdir /sys/kernel/config/usb_gadget/g1
+	echo -n $idVendor > /sys/kernel/config/usb_gadget/g1/idVendor
+	echo -n $idProductAdb > /sys/kernel/config/usb_gadget/g1/idProduct
+	mkdir /sys/kernel/config/usb_gadget/g1/strings/0x409
+	if [ "$(cat /sys/kernel/config/usb_gadget/g1/strings/0x409/serialnumber)" == "" ]; then
+		echo -n $serialnumber > /sys/kernel/config/usb_gadget/g1/strings/0x409/serialnumber
+	else
+		echo "=== usb serial number exist, keep it ===" > /dev/kmsg
+	fi
+	echo -n $manufacturer > /sys/kernel/config/usb_gadget/g1/strings/0x409/manufacturer
+	echo -n "rndis_adb_acm" > /sys/kernel/config/usb_gadget/g1/strings/0x409/product
+
+	mkdir /sys/kernel/config/usb_gadget/g1/configs/c.1
+	mkdir /sys/kernel/config/usb_gadget/g1/configs/c.1/strings/0x409
+	echo -n "rndis_adb_acm" > /sys/kernel/config/usb_gadget/g1/configs/c.1/strings/0x409/configuration
+	echo -n 400 > /sys/kernel/config/usb_gadget/g1/configs/c.1/MaxPower
+
+	mkdir /sys/kernel/config/usb_gadget/g1/functions/ffs.adb
+
+	mkdir /dev/usb-ffs
+	chmod 775 /dev/usb-ffs -R
+	mkdir /dev/usb-ffs/adb
+	chmod 775 /dev/usb-ffs/adb -R
+
+	mount -o uid=2000,gid=2000 -t functionfs adb /dev/usb-ffs/adb
+	mkdir /sys/kernel/config/usb_gadget/g1/functions/rndis.gs4
+	mkdir /sys/kernel/config/usb_gadget/g1/functions/acm.gs0
+	ln -s /sys/kernel/config/usb_gadget/g1/functions/rndis.gs4 /sys/kernel/config/usb_gadget/g1/configs/c.1/f1
+	ln -s /sys/kernel/config/usb_gadget/g1/functions/ffs.adb /sys/kernel/config/usb_gadget/g1/configs/c.1/f2
+	ln -s /sys/kernel/config/usb_gadget/g1/functions/acm.gs0 /sys/kernel/config/usb_gadget/g1/configs/c.1/f3
+
+	sleep 1
+elif [ "$1" == "uac1_adb" ];then
+	mount -t configfs none /sys/kernel/config
+	mkdir /sys/kernel/config/usb_gadget/g1
+	echo -n $idVendor > /sys/kernel/config/usb_gadget/g1/idVendor
+	echo -n $idProductAdb > /sys/kernel/config/usb_gadget/g1/idProduct
+	mkdir /sys/kernel/config/usb_gadget/g1/strings/0x409
+	if [ "$(cat /sys/kernel/config/usb_gadget/g1/strings/0x409/serialnumber)" == "" ]; then
+		echo -n $serialnumber > /sys/kernel/config/usb_gadget/g1/strings/0x409/serialnumber
+	else
+		echo "=== usb serial number exist, keep it ===" > /dev/kmsg
+	fi
+	echo -n $manufacturer > /sys/kernel/config/usb_gadget/g1/strings/0x409/manufacturer
+	echo -n "uac1_adb" > /sys/kernel/config/usb_gadget/g1/strings/0x409/product
+
+	mkdir /sys/kernel/config/usb_gadget/g1/configs/c.1
+	mkdir /sys/kernel/config/usb_gadget/g1/configs/c.1/strings/0x409
+	echo -n "uac1_adb" > /sys/kernel/config/usb_gadget/g1/configs/c.1/strings/0x409/configuration
+	echo -n 400 > /sys/kernel/config/usb_gadget/g1/configs/c.1/MaxPower
+
+	mkdir /sys/kernel/config/usb_gadget/g1/functions/ffs.adb
+
+	mkdir /dev/usb-ffs
+	chmod 775 /dev/usb-ffs -R
+	mkdir /dev/usb-ffs/adb
+	chmod 775 /dev/usb-ffs/adb -R
+
+	mount -o uid=2000,gid=2000 -t functionfs adb /dev/usb-ffs/adb
+	ln -s /sys/kernel/config/usb_gadget/g1/functions/ffs.adb /sys/kernel/config/usb_gadget/g1/configs/c.1/f1
+	mkdir /sys/kernel/config/usb_gadget/g1/functions/uac1.gs0
+	ln -s /sys/kernel/config/usb_gadget/g1/functions/uac1.gs0 /sys/kernel/config/usb_gadget/g1/configs/c.1/f2
+
+	sleep 1
+elif [ "$1" == "uac2_adb" ];then
+	mount -t configfs none /sys/kernel/config
+	mkdir /sys/kernel/config/usb_gadget/g1
+	echo -n $idVendor > /sys/kernel/config/usb_gadget/g1/idVendor
+	echo -n $idProductAdb > /sys/kernel/config/usb_gadget/g1/idProduct
+	mkdir /sys/kernel/config/usb_gadget/g1/strings/0x409
+	if [ "$(cat /sys/kernel/config/usb_gadget/g1/strings/0x409/serialnumber)" == "" ]; then
+		echo -n $serialnumber > /sys/kernel/config/usb_gadget/g1/strings/0x409/serialnumber
+	else
+		echo "=== usb serial number exist, keep it ===" > /dev/kmsg
+	fi
+	echo -n $manufacturer > /sys/kernel/config/usb_gadget/g1/strings/0x409/manufacturer
+	echo -n "uac2_adb" > /sys/kernel/config/usb_gadget/g1/strings/0x409/product
+
+	mkdir /sys/kernel/config/usb_gadget/g1/configs/c.1
+	mkdir /sys/kernel/config/usb_gadget/g1/configs/c.1/strings/0x409
+	echo -n "uac2_adb" > /sys/kernel/config/usb_gadget/g1/configs/c.1/strings/0x409/configuration
+	echo -n 400 > /sys/kernel/config/usb_gadget/g1/configs/c.1/MaxPower
+
+	mkdir /sys/kernel/config/usb_gadget/g1/functions/ffs.adb
+
+	mkdir /dev/usb-ffs
+	chmod 775 /dev/usb-ffs -R
+	mkdir /dev/usb-ffs/adb
+	chmod 775 /dev/usb-ffs/adb -R
+
+	mount -o uid=2000,gid=2000 -t functionfs adb /dev/usb-ffs/adb
+	ln -s /sys/kernel/config/usb_gadget/g1/functions/ffs.adb /sys/kernel/config/usb_gadget/g1/configs/c.1/f1
+	mkdir /sys/kernel/config/usb_gadget/g1/functions/uac2.gs0
+	ln -s /sys/kernel/config/usb_gadget/g1/functions/uac2.gs0 /sys/kernel/config/usb_gadget/g1/configs/c.1/f2
+
+	sleep 1
+elif [ "$1" == "post" ];then
+	if vdcm get com.amazon.devconf/system/developer/vda_network_mode | grep -q 'enable'; then
+		echo "VDAD network mode enabled"
+	else
+		sleep 1
+		if [ -L /sys/class/udc/11201000.usb ]; then
+			echo "11201000.usb" > /sys/kernel/config/usb_gadget/g1/UDC
+		else
+			echo "USB is non gadget device"
+		fi
+	fi
+elif [ "$1" == "none" ];then
+	sleep 1
+	echo -n "none" > /sys/kernel/config/usb_gadget/g1/UDC
+	rm /sys/kernel/config/usb_gadget/g1/configs/c.1/f*
+fi
+

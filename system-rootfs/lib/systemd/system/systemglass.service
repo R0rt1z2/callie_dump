@@ -1,0 +1,31 @@
+[Unit]
+Description=Run System Glass
+After=multi-user.target
+ConditionPathExists=/tmp/SystemGlassOnDeviceTools/SystemGlass.enable
+
+[Service]
+Type=simple
+ExecStart=+/usr/bin/SystemGlass
+ProtectSystem=full
+ProtectHome=read-only
+DynamicUser=yes
+
+# Fortifying the service
+SmackProcessLabel=System
+CapabilityBoundingSet=none
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=true
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectClock=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+# Setup Bridged
+
+[Unit]
+Description=Firewall Bridged
+
+[Service]
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_MAC_OVERRIDE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW CAP_MAC_OVERRIDE
+SmackProcessLabel=System::Privileged
+
+Type=oneshot
+ExecStart=/usr/bin/firewall.sh start bridged
+ExecStop=/usr/bin/firewall.sh stop bridged
+RemainAfterExit=True
+
+[Install]
+

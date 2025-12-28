@@ -1,0 +1,11 @@
+[Unit]
+Description=Delay 7 seconds for non-critial-services after multi-user.target
+Requires=lifecycle-manager.service
+After=lifecycle-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sleep 7
+
+[Install]
+WantedBy=multi-user.target

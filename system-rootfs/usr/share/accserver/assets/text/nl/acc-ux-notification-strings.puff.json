@@ -1,0 +1,84 @@
+{
+    "note": "String resources for ACC UX Notifications",
+    "dir": "ltr",
+    "resources": {
+        "low_battery_level_toast_title": {
+            "value": "Batterij bijna leeg"
+        },
+        "low_battery_level_toast_subtext": {
+            "value": "De batterijen van je afstandsbediening zijn bijna leeg. Vervang ze zo snel mogelijk. Gebruik alkalinereservebatterijen voor de beste resultaten."
+        },
+        "remote_connected_title": {
+            "value": "Afstandsbediening verbonden"
+        },
+        "remote_connected_message": {
+            "value": "Er is een {remote_name} verbonden met je {host_name}."
+        },
+        "remote_disconnected_title": {
+            "value": "Verbinding met afstandsbediening verbroken"
+        },
+        "remote_disconnected_message": {
+            "value": "{remote_name} is niet meer verbonden"
+        },
+        "firetv_remote": {
+            "value": "Amazon Fire TV-afstandsbediening"
+        },
+        "firetv_controller": {
+            "value": "Amazon Fire-gamecontroller"
+        },
+        "headset_connected_title": {
+            "value": "Headset verbonden"
+        },
+        "headset_connected_message": {
+            "value": "{host_name} stuurt nu audio naar je {headset_name}."
+        },
+        "headset_disconnected_title": {
+            "value": "Headset losgekoppeld"
+        },
+        "headset_disconnected_message": {
+            "value": "{headset_name} is niet meer verbonden"
+        },
+        "device_connected_title": {
+            "value": "Apparaat verbonden"
+        },
+        "device_connected_message": {
+            "value": "{device_name} is nu verbonden"
+        },
+        "device_disconnected_title": {
+            "value": "Apparaatverbinding verbroken"
+        },
+        "device_disconnected_message": {
+            "value": "{device_name} is niet meer verbonden"
+        },
+        "device_connection_failed_title": {
+            "value": "Verbinding verbroken"
+        },
+        "device_connection_failed": {
+            "value": "De verbinding met {device_name} is verbroken. Controleer of het apparaat binnen bereik is en is ingeschakeld. Probeer het daarna opnieuw."
+        },
+        "lost_remote_cancelled_title": {
+            "value": "Afstandsbediening via bluetooth koppelen"
+        },
+        "lost_remote_cancelled_message": {
+            "value": "Voltooi de configuratie via Instellingen om de spraakknop op je afstandsbediening te gebruiken"
+        },
+        "host_name_fire_tv": {
+            "value": "Amazon Fire TV"
+        },
+        "host_name_fire_tv_stick": {
+            "value": "Fire TV Stick"
+        },
+        "controller_connected_title": {
+            "value": "Controller verbonden"
+        },
+        "controller_disconnected_title": {
+            "value": "Controller niet meer verbonden"
+        },
+        "controller_connected_message": {
+            "value": "{controller_name} is nu verbonden via bluetooth"
+        },
+        "controller_disconnected_message": {
+            "value": "{controller_name} is nu niet meer verbonden via bluetooth"
+        }
+    }
+}
