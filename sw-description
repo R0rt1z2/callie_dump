@@ -1,0 +1,207 @@
+software =
+{
+    version = "0.1.0";
+    callie =
+    {
+        hardware-compatibility =
+        [
+            "1.0"
+        ];
+        embedded-script = "\nfunction get_device_image_version_timestamp()\n    local f=io.open('/etc/os-release', r)\n    local s=f:read('*all')\n    f:close()\n    _, _ , version = string.find(s, 'VERSION_NUMBER=\\\"(%d+)\\\"')\n    _, _ , timestamp = string.find(s, 'BUILD_TIMESTAMP=\\\"(%d+)\\\"')\n    return tonumber(version),tonumber(timestamp)\nend\n\nfunction do_version_check(image)\n    device_version, device_timestamp=get_device_image_version_timestamp()\n    image_version=tonumber('1001010050520')\n    image_timestamp=tonumber('1761255099')\n    if image_version > device_version and image_timestamp >= device_timestamp then\n        print('version check done')\n        return true, image\n    else\n        print('version check failed')\n        print(image_version, image_timestamp, device_version, device_timestamp)\n        return false, image\n    end\nend\nfunction do_idme_migration_check(image)\n    local f=io.popen('dd if=/dev/mmcblk0boot1 bs=1 skip=1M count=8 2>dev/null')\n    local s = f:read('*all')\n    f:close()\n    if string.find(s, 'beefdeed') then\n        print('IDME migration check done')\n        return true, image\n    else\n        print('IDME migration check failed')\n        print('Please update the device to the version with IDME migration first!')\n        return false, image\n    end\nend\n";
+        stable =
+        {
+            copyA =
+            {
+                scripts =
+                (
+                    {
+                        filename = "version_check.sh";
+                        type = "preinstall";
+                        hook = "do_version_check";
+                        sha256 = "5d2383d4b6aa154780afc8bd39767c2588ce5b6e7d6434559f970c0c3fd5eccd";
+                    },
+                    {
+                        filename = "verify.sh";
+                        type = "preinstall";
+                        data = "bba8a11a2db6695f8d6ac85d8080aa9f59fa6732dc645e161a28eac46a5ceba4 4096 1134235648 /dev/block/platform/system_a";
+                        sha256 = "e3611b5a94f397ec4390ce4b485db775ab6396a46e983ae6f8990721ec76d450";
+                    },
+                    {
+                        filename = "verify.sh";
+                        type = "preinstall";
+                        data = "da2f48db1e2f7937dd21f1ea01c425ec57ef44ba5a24f36bc516d51792968b84 4096 27631616 /dev/block/platform/vendor_a";
+                        sha256 = "e3611b5a94f397ec4390ce4b485db775ab6396a46e983ae6f8990721ec76d450";
+                    },
+                    {
+                        filename = "idme_migration_check.sh";
+                        type = "preinstall";
+                        hook = "do_idme_migration_check";
+                        sha256 = "c2bb8b439e6f4881d0279f6051b8417685098be4386e9c5d5fa94d80fc6248ec";
+                    }
+                );
+                images =
+                (
+                    {
+                        filename = "boot.img";
+                        device = "/dev/block/platform/boot_a";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "94e9cc9d86919bbc8d0a9765ec8fd7cbad78771ea88a6770a3904415f648ef39";
+                    },
+                    {
+                        filename = "rootfs-callie.squashfs-lz4.verity.gz";
+                        device = "/dev/block/platform/system_a";
+                        type = "raw";
+                        compressed = "zlib";
+                        installed-directly = True;
+                        sha256 = "94ba7a10f824c12ee113c99cad2770c4f5ed2316c60b238ce465cf50e27be541";
+                    },
+                    {
+                        filename = "amzn-vendor-image-callie.squashfs-lz4.verity.gz";
+                        device = "/dev/block/platform/vendor_a";
+                        type = "raw";
+                        compressed = "zlib";
+                        installed-directly = True;
+                        sha256 = "a12ab816f7c190337ef239f1941c053fa91b68e3f9d0444eb2cfa07a89054125";
+                    },
+                    {
+                        filename = "logo.bin";
+                        device = "/dev/block/platform/logo";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "a92673da2b01cf8ad560663b710c7c5547c11dac972e5f9f0105e520962ff208";
+                    },
+                    {
+                        filename = "dpm-fit.img";
+                        device = "/dev/block/platform/dpm_a";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "fe3e288c22ee79044198f492eadbc1b949844292b1c1c7a1b2a0ae83b725a37d";
+                    },
+                    {
+                        filename = "u-boot-mtk.bin";
+                        device = "/dev/block/platform/uboot_a";
+                        type = "raw";
+                        sha256 = "73de9409cf87bc72355b1aaa53c4f1b777df6dfeabaa0961279c40a7e41e6c92";
+                    },
+                    {
+                        filename = "mcupm-fit.img";
+                        device = "/dev/block/platform/mcupm_a";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "f1cfc9515e147db9a7064f7bb0fd2634f65a6487e25e32e21248678852ba70d7";
+                    },
+                    {
+                        filename = "tee.img";
+                        device = "/dev/block/platform/tee_a";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "67f8978bcc56a9f61785004f9b6ae6be5e2ddd022dd263fa36fbc36fa2a5092d";
+                    },
+                    {
+                        filename = "bl2.img";
+                        device = "/dev/mmcblk0boot0";
+                        type = "raw";
+                        sha256 = "cbb8418fc42236857ce2d5604fc4faab8409176806b1200c1c98ed376dfff583";
+                    }
+                );
+            };
+            copyB =
+            {
+                scripts =
+                (
+                    {
+                        filename = "version_check.sh";
+                        type = "preinstall";
+                        hook = "do_version_check";
+                        sha256 = "5d2383d4b6aa154780afc8bd39767c2588ce5b6e7d6434559f970c0c3fd5eccd";
+                    },
+                    {
+                        filename = "verify.sh";
+                        type = "preinstall";
+                        data = "bba8a11a2db6695f8d6ac85d8080aa9f59fa6732dc645e161a28eac46a5ceba4 4096 1134235648 /dev/block/platform/system_b";
+                        sha256 = "e3611b5a94f397ec4390ce4b485db775ab6396a46e983ae6f8990721ec76d450";
+                    },
+                    {
+                        filename = "verify.sh";
+                        type = "preinstall";
+                        data = "da2f48db1e2f7937dd21f1ea01c425ec57ef44ba5a24f36bc516d51792968b84 4096 27631616 /dev/block/platform/vendor_b";
+                        sha256 = "e3611b5a94f397ec4390ce4b485db775ab6396a46e983ae6f8990721ec76d450";
+                    },
+                    {
+                        filename = "idme_migration_check.sh";
+                        type = "preinstall";
+                        hook = "do_idme_migration_check";
+                        sha256 = "c2bb8b439e6f4881d0279f6051b8417685098be4386e9c5d5fa94d80fc6248ec";
+                    }
+                );
+                images =
+                (
+                    {
+                        filename = "boot.img";
+                        device = "/dev/block/platform/boot_b";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "94e9cc9d86919bbc8d0a9765ec8fd7cbad78771ea88a6770a3904415f648ef39";
+                    },
+                    {
+                        filename = "rootfs-callie.squashfs-lz4.verity.gz";
+                        device = "/dev/block/platform/system_b";
+                        type = "raw";
+                        compressed = "zlib";
+                        installed-directly = True;
+                        sha256 = "94ba7a10f824c12ee113c99cad2770c4f5ed2316c60b238ce465cf50e27be541";
+                    },
+                    {
+                        filename = "amzn-vendor-image-callie.squashfs-lz4.verity.gz";
+                        device = "/dev/block/platform/vendor_b";
+                        type = "raw";
+                        compressed = "zlib";
+                        installed-directly = True;
+                        sha256 = "a12ab816f7c190337ef239f1941c053fa91b68e3f9d0444eb2cfa07a89054125";
+                    },
+                    {
+                        filename = "logo.bin";
+                        device = "/dev/block/platform/logo";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "a92673da2b01cf8ad560663b710c7c5547c11dac972e5f9f0105e520962ff208";
+                    },
+                    {
+                        filename = "dpm-fit.img";
+                        device = "/dev/block/platform/dpm_b";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "fe3e288c22ee79044198f492eadbc1b949844292b1c1c7a1b2a0ae83b725a37d";
+                    },
+                    {
+                        filename = "u-boot-mtk.bin";
+                        device = "/dev/block/platform/uboot_b";
+                        type = "raw";
+                        sha256 = "73de9409cf87bc72355b1aaa53c4f1b777df6dfeabaa0961279c40a7e41e6c92";
+                    },
+                    {
+                        filename = "mcupm-fit.img";
+                        device = "/dev/block/platform/mcupm_b";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "f1cfc9515e147db9a7064f7bb0fd2634f65a6487e25e32e21248678852ba70d7";
+                    },
+                    {
+                        filename = "tee.img";
+                        device = "/dev/block/platform/tee_b";
+                        type = "raw";
+                        installed-directly = True;
+                        sha256 = "67f8978bcc56a9f61785004f9b6ae6be5e2ddd022dd263fa36fbc36fa2a5092d";
+                    },
+                    {
+                        filename = "bl2.img";
+                        device = "/dev/mmcblk0boot1";
+                        type = "raw";
+                        sha256 = "cbb8418fc42236857ce2d5604fc4faab8409176806b1200c1c98ed376dfff583";
+                    }
+                );
+            };
+        };
+    };
+};
